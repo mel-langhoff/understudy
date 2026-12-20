@@ -1,13 +1,10 @@
-cat >> .gitignore <<'EOF'
-
-# Python
 .venv/
 __pycache__/
 .pytest_cache/
 *.pyc
 *.egg-info/
 
-# AI models
+# Models
 models/
 *.onnx
 *.safetensors
@@ -15,13 +12,13 @@ models/
 *.pth
 depth-*/
 
-# Personal artwork and generated files
+# Personal files
 input/
 output/
+projects/
 Banjo-Engraving.png
 
 # Archives and secrets
 *.zip
 .env
 .env.*
-EOF
