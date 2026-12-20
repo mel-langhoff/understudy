@@ -4,8 +4,8 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 import unittest
 from PIL import Image
 from PySide6.QtWidgets import QApplication
-from desktop.app import Window
-from desktop.core import Project
+from understudy2.app import Window
+from understudy2.core import Project
 
 
 class GuiTests(unittest.TestCase):

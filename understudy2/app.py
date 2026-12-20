@@ -46,53 +46,8 @@ from .core import Project, load_image, adjust, transform, export_pdf
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 FILTER = "Images (*.png *.jpg *.jpeg *.webp *.bmp *.tif *.tiff)"
-STYLE = """
-* {font-family:'Segoe UI',sans-serif;font-size:13px;color:#fff1ff;}
-QMainWindow,QWidget#root,QWidget {background:#160a22;}
-QFrame#header {background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #310b38,stop:0.5 #241038,stop:1 #470c46);border-bottom:1px solid #ff269f;}
-QFrame#panel {background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #32183f,stop:1 #1e102f);border:2px solid #d646bd;border-top:2px solid #ff71d5;border-bottom:4px solid #75136e;border-radius:8px;}
-QFrame#panel QLabel,QFrame#panel QCheckBox {background:transparent;}
-QLabel#brand {font-size:25px;font-weight:800;letter-spacing:3px;color:#ff8ed9;background:transparent;}
-QLabel#subtitle {font-size:11px;font-weight:600;letter-spacing:2px;color:#e1bcff;background:transparent;}
-QLabel#heading {font-family:'Consolas',monospace;font-size:14px;font-weight:700;color:#ff8edc;background:transparent;}
-QLabel#muted {color:#e1b9ed;font-size:12px;background:transparent;}
-QPushButton {
-    font-family:'Segoe UI',sans-serif;font-weight:600;
-    background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #813263,stop:.13 #673057,stop:.74 #412043,stop:1 #481e45);
-    color:#fff2ff;border:1px solid #ee62c6;border-top:2px solid #ffabdf;border-bottom:5px solid #d91693;
-    border-radius:7px;padding:6px 11px;
-}
-QPushButton:hover {background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #bd448e,stop:1 #733263);border-top:2px solid #ffe0f7;border-bottom:5px solid #ff36b0;}
-QPushButton:pressed {background:#c12b88;border-top:2px solid #712054;border-bottom:2px solid #ff4fbd;padding-top:9px;}
-QPushButton[accent="violet"] {background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #6e469e,stop:.2 #523374,stop:1 #372253);border:1px solid #bb86ff;border-top:2px solid #e5caff;border-bottom:5px solid #a34cff;}
-QPushButton[accent="violet"]:hover {background:#7047a0;border-bottom:5px solid #d49dff;}
-QPushButton[accent="violet"]:pressed {background:#8958bd;border-top:2px solid #402961;border-bottom:2px solid #ad6fff;}
-QPushButton#primary,QPushButton:checked {
-    background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #ff80d1,stop:.12 #ff46b4,stop:.8 #e70e8e,stop:1 #af086f);
-    color:#fff8ff;font-weight:800;border:1px solid #ff9bdc;border-top:2px solid #ffd1ed;border-bottom:5px solid #ff14a8;
-}
-QPushButton#primary:hover,QPushButton:checked:hover {background:#ff45b5;border-bottom:5px solid #ffb3e5;}
-QPushButton#primary:pressed,QPushButton:checked:pressed {background:#b81379;border-top:2px solid #a10a62;border-bottom:2px solid #ff75c8;}
-QPushButton:disabled {color:#997ba8;background:#292039;border:1px solid #533b60;border-bottom:4px solid #3e294d;}
-QTabWidget::pane {border:2px solid #bf36b5;border-radius:8px;top:-1px;background:#190e27;}
-QTabBar::tab {background:#432651;color:#e5caf8;padding:10px 21px;border:1px solid #8953b2;border-top:3px solid #b784fb;border-bottom:4px solid #8750d1;border-top-left-radius:7px;border-top-right-radius:7px;margin-right:3px;font-weight:600;}
-QTabBar::tab:selected {color:#fff;background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #ee2aab,stop:1 #951066);border:1px solid #ff87d6;border-top:3px solid #ffb7e9;border-bottom:4px solid #ff3ba9;}
-QTabBar::tab:hover {background:#773c86;}
-QSlider::groove:horizontal {height:8px;background:#170d23;border:1px solid #a0449a;border-radius:4px;}
-QSlider::sub-page:horizontal {background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #a64bfc,stop:.55 #ed37d0,stop:1 #ff248d);border-radius:4px;}
-QSlider::handle:horizontal {background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #ffc3e8,stop:.3 #ff57c4,stop:1 #d70a88);width:16px;margin:-5px 0;border:1px solid #ffc8ed;border-bottom:3px solid #a70e79;border-radius:4px;}
-QComboBox,QSpinBox,QDoubleSpinBox,QListWidget {background:#251334;border:1px solid #d868d5;border-bottom:3px solid #9c4cce;border-radius:5px;padding:5px;}
-QListWidget::item {padding:7px;} QListWidget::item:selected {background:#bd218b;}
-QCheckBox::indicator {width:15px;height:15px;border:1px solid #f36dc9;border-radius:4px;background:#251334;}
-QCheckBox::indicator:checked {background:#ff159b;border:2px solid #ffc3e9;}
-QGraphicsView {background:#17121b;border:1px solid #b76ad6;border-radius:5px;}
-QScrollArea {border:0;background:transparent;}
-QScrollBar:vertical {background:#23102f;width:8px;margin:0;}
-QScrollBar::handle:vertical {background:#d43aa9;min-height:30px;border-radius:4px;}
-QScrollBar::add-line:vertical,QScrollBar::sub-line:vertical {height:0px;}
-QStatusBar {background:#300d37;color:#f0bce8;} QMenuBar,QMenu {background:#35143e;}
-QMenu::item:selected,QMenuBar::item:selected {background:#bd208d;}
-"""
+from .themes.art_deco import STYLE
+from .themes.ornament import DecoPanel, Marquee
 
 
 def label(s, name="muted"):
@@ -113,7 +68,7 @@ def button(s, fn, primary=False, accent=None):
 
 
 def panel():
-    p = QFrame()
+    p = DecoPanel()
     p.setObjectName("panel")
     return p
 
@@ -157,7 +112,7 @@ class Canvas(QGraphicsView):
             self.fit()
         else:
             t = self.scene().addText(self.hint, QFont("Segoe UI", 12))
-            t.setDefaultTextColor(QColor("#ae97c5"))
+            t.setDefaultTextColor(QColor("#B8D4DA"))
             self.scene().setSceneRect(t.boundingRect().adjusted(-25, -25, 25, 25))
             self.centerOn(t)
 
@@ -475,10 +430,10 @@ class LayerPreview(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        p.fillRect(self.rect(), QColor("#100c17"))
+        p.fillRect(self.rect(), QColor("#101418"))
         n = len(self.layers)
         if not n:
-            p.setPen(QColor("#bfa5d4"))
+            p.setPen(QColor("#B8D4DA"))
             p.drawText(
                 self.rect(),
                 Qt.AlignmentFlag.AlignCenter,
@@ -512,8 +467,8 @@ class LayerPreview(QWidget):
                 QPointF(x + max(0, n - 1) * dx - 12, y + h + max(0, n - 1) * dy + 2),
             ]
         )
-        p.setBrush(QColor("#4b2b36"))
-        p.setPen(QPen(QColor("#94617b"), 2))
+        p.setBrush(QColor("#43311C"))
+        p.setPen(QPen(QColor("#BE9659"), 2))
         p.drawPolygon(base)
         for i in reversed(range(n)):
             im = self.layers[i][1]
@@ -522,15 +477,15 @@ class LayerPreview(QWidget):
             p.save()
             p.translate(x0, y0)
             p.shear(0, slant / (w or 1))
-            p.setBrush(QColor(149, 106, 220, 20))
-            p.setPen(QPen(QColor(182, 140, 245, 130), 1.2))
+            p.setBrush(QColor(38, 175, 194, 20))
+            p.setPen(QPen(QColor(99, 225, 235, 130), 1.2))
             p.drawRect(QRectF(0, 0, w, h))
             p.drawPixmap(QRectF(0, 0, w, h), im, QRectF(im.rect()))
             if self.glow:
-                p.setPen(QPen(QColor("#ff4bad"), 2))
+                p.setPen(QPen(QColor("#3CF5DC"), 2))
                 p.drawLine(QPointF(0, h), QPointF(w, h))
             p.restore()
-        p.setPen(QColor("#cbb0df"))
+        p.setPen(QColor("#FFE2A1"))
         p.drawText(
             18, 26, f"{n} PANES   /   4 × 6 in   /   {self.spacing:.2f} mm spacing"
         )
@@ -601,7 +556,7 @@ class LayerLab(QWidget):
         mask = ImageOps.contain(mask, (480, 720))
         canvas = Image.new("L", (480, 720))
         canvas.paste(mask, ((480 - mask.width) // 2, (720 - mask.height) // 2))
-        ink = Image.new("RGBA", canvas.size, (240, 218, 255, 0))
+        ink = Image.new("RGBA", canvas.size, (232, 255, 252, 0))
         ink.putalpha(canvas)
         self.layers.append((name, pixmap(ink)))
         self.refresh()
@@ -643,38 +598,6 @@ class LayerLab(QWidget):
         )
         if p:
             self.preview.grab().save(p if p.endswith(".png") else p + ".png", "PNG")
-
-
-class StarStrip(QWidget):
-    def __init__(self):
-        super().__init__()
-        self.setFixedHeight(13)
-        self.phase = 0
-        self.timer = QTimer(self)
-        self.timer.timeout.connect(self.tick)
-        self.timer.start(65)
-
-    def tick(self):
-        self.phase = (self.phase + 1) % 360
-        self.update()
-
-    def paintEvent(self, e):
-        p = QPainter(self)
-        w = self.width()
-        p.fillRect(self.rect(), QColor("#1d0a28"))
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        for i, x in enumerate(range(4, w, 19)):
-            wave = math.sin(x / 95 - self.phase * math.pi / 90)
-            hue = int((302 + 27 * wave) % 360)
-            spark = max(0, math.sin(i * 2.399 - self.phase * math.pi / 45)) ** 7
-            glow = QColor.fromHsv(hue, 220, int(110 + 90 * (wave + 1) / 2 + 55 * spark))
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(glow.darker(180))
-            p.drawRoundedRect(QRectF(x - 1, 1, 16, 11), 3, 3)
-            p.setBrush(glow)
-            p.drawRoundedRect(QRectF(x, 2, 14, 7), 2, 2)
-            p.setBrush(glow.lighter(155))
-            p.drawRoundedRect(QRectF(x + 2, 3, 10, 2), 1, 1)
 
 
 class Window(QMainWindow):
@@ -721,7 +644,7 @@ class Window(QMainWindow):
         h.addWidget(label("●  LOCAL WORKSPACE"))
         h.addWidget(button("+ New project", self.new_project, True))
         v.addWidget(header)
-        v.addWidget(StarStrip())
+        v.addWidget(Marquee())
         self.stack = QStackedWidget()
         v.addWidget(self.stack, 1)
         page = QWidget()
@@ -867,7 +790,7 @@ class Splash(QWidget):
         sub.setAlignment(Qt.AlignmentFlag.AlignCenter)
         v.addWidget(sub)
         v.addStretch()
-        v.addWidget(StarStrip())
+        v.addWidget(Marquee())
 
 
 def main():
