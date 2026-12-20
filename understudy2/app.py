@@ -46,7 +46,8 @@ from .core import Project, load_image, adjust, transform, export_pdf
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 FILTER = "Images (*.png *.jpg *.jpeg *.webp *.bmp *.tif *.tiff)"
-from .theme import STYLE
+from .themes.art_deco import STYLE
+from .themes.ornament import DecoPanel, Marquee
 
 
 def label(s, name="muted"):
@@ -67,7 +68,7 @@ def button(s, fn, primary=False, accent=None):
 
 
 def panel():
-    p = QFrame()
+    p = DecoPanel()
     p.setObjectName("panel")
     return p
 
@@ -111,7 +112,7 @@ class Canvas(QGraphicsView):
             self.fit()
         else:
             t = self.scene().addText(self.hint, QFont("Segoe UI", 12))
-            t.setDefaultTextColor(QColor("#ae97c5"))
+            t.setDefaultTextColor(QColor("#B8D4DA"))
             self.scene().setSceneRect(t.boundingRect().adjusted(-25, -25, 25, 25))
             self.centerOn(t)
 
@@ -429,10 +430,10 @@ class LayerPreview(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        p.fillRect(self.rect(), QColor("#100c17"))
+        p.fillRect(self.rect(), QColor("#101418"))
         n = len(self.layers)
         if not n:
-            p.setPen(QColor("#bfa5d4"))
+            p.setPen(QColor("#B8D4DA"))
             p.drawText(
                 self.rect(),
                 Qt.AlignmentFlag.AlignCenter,
@@ -466,8 +467,8 @@ class LayerPreview(QWidget):
                 QPointF(x + max(0, n - 1) * dx - 12, y + h + max(0, n - 1) * dy + 2),
             ]
         )
-        p.setBrush(QColor("#4b2b36"))
-        p.setPen(QPen(QColor("#94617b"), 2))
+        p.setBrush(QColor("#43311C"))
+        p.setPen(QPen(QColor("#BE9659"), 2))
         p.drawPolygon(base)
         for i in reversed(range(n)):
             im = self.layers[i][1]
@@ -476,15 +477,15 @@ class LayerPreview(QWidget):
             p.save()
             p.translate(x0, y0)
             p.shear(0, slant / (w or 1))
-            p.setBrush(QColor(149, 106, 220, 20))
-            p.setPen(QPen(QColor(182, 140, 245, 130), 1.2))
+            p.setBrush(QColor(38, 175, 194, 20))
+            p.setPen(QPen(QColor(99, 225, 235, 130), 1.2))
             p.drawRect(QRectF(0, 0, w, h))
             p.drawPixmap(QRectF(0, 0, w, h), im, QRectF(im.rect()))
             if self.glow:
-                p.setPen(QPen(QColor("#ff4bad"), 2))
+                p.setPen(QPen(QColor("#3CF5DC"), 2))
                 p.drawLine(QPointF(0, h), QPointF(w, h))
             p.restore()
-        p.setPen(QColor("#cbb0df"))
+        p.setPen(QColor("#FFE2A1"))
         p.drawText(
             18, 26, f"{n} PANES   /   4 × 6 in   /   {self.spacing:.2f} mm spacing"
         )
@@ -555,7 +556,7 @@ class LayerLab(QWidget):
         mask = ImageOps.contain(mask, (480, 720))
         canvas = Image.new("L", (480, 720))
         canvas.paste(mask, ((480 - mask.width) // 2, (720 - mask.height) // 2))
-        ink = Image.new("RGBA", canvas.size, (240, 218, 255, 0))
+        ink = Image.new("RGBA", canvas.size, (232, 255, 252, 0))
         ink.putalpha(canvas)
         self.layers.append((name, pixmap(ink)))
         self.refresh()
@@ -597,38 +598,6 @@ class LayerLab(QWidget):
         )
         if p:
             self.preview.grab().save(p if p.endswith(".png") else p + ".png", "PNG")
-
-
-class StarStrip(QWidget):
-    def __init__(self):
-        super().__init__()
-        self.setFixedHeight(13)
-        self.phase = 0
-        self.timer = QTimer(self)
-        self.timer.timeout.connect(self.tick)
-        self.timer.start(65)
-
-    def tick(self):
-        self.phase = (self.phase + 1) % 360
-        self.update()
-
-    def paintEvent(self, e):
-        p = QPainter(self)
-        w = self.width()
-        p.fillRect(self.rect(), QColor("#1d0a28"))
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        for i, x in enumerate(range(4, w, 19)):
-            wave = math.sin(x / 95 - self.phase * math.pi / 90)
-            hue = int((302 + 27 * wave) % 360)
-            spark = max(0, math.sin(i * 2.399 - self.phase * math.pi / 45)) ** 7
-            glow = QColor.fromHsv(hue, 220, int(110 + 90 * (wave + 1) / 2 + 55 * spark))
-            p.setPen(Qt.PenStyle.NoPen)
-            p.setBrush(glow.darker(180))
-            p.drawRoundedRect(QRectF(x - 1, 1, 16, 11), 3, 3)
-            p.setBrush(glow)
-            p.drawRoundedRect(QRectF(x, 2, 14, 7), 2, 2)
-            p.setBrush(glow.lighter(155))
-            p.drawRoundedRect(QRectF(x + 2, 3, 10, 2), 1, 1)
 
 
 class Window(QMainWindow):
@@ -675,7 +644,7 @@ class Window(QMainWindow):
         h.addWidget(label("●  LOCAL WORKSPACE"))
         h.addWidget(button("+ New project", self.new_project, True))
         v.addWidget(header)
-        v.addWidget(StarStrip())
+        v.addWidget(Marquee())
         self.stack = QStackedWidget()
         v.addWidget(self.stack, 1)
         page = QWidget()
@@ -821,7 +790,7 @@ class Splash(QWidget):
         sub.setAlignment(Qt.AlignmentFlag.AlignCenter)
         v.addWidget(sub)
         v.addStretch()
-        v.addWidget(StarStrip())
+        v.addWidget(Marquee())
 
 
 def main():
