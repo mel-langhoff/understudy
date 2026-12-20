@@ -1,0 +1,27 @@
+cat >> .gitignore <<'EOF'
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.egg-info/
+
+# AI models
+models/
+*.onnx
+*.safetensors
+*.pt
+*.pth
+depth-*/
+
+# Personal artwork and generated files
+input/
+output/
+Banjo-Engraving.png
+
+# Archives and secrets
+*.zip
+.env
+.env.*
+EOF
