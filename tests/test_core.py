@@ -2,7 +2,7 @@ import unittest
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from PIL import Image
-from desktop.core import Project, adjust, transform, print_image, export_pdf, load_image
+from understudy2.core import Project, adjust, transform, print_image, export_pdf, load_image
 
 
 class CoreTests(unittest.TestCase):
