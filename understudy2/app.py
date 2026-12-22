@@ -1,5 +1,8 @@
 from pathlib import Path
 import math
+import ctypes
+from pathlib import Path
+from PySide6.QtGui import QIcon
 import sys
 from PIL import Image, ImageOps
 from PySide6.QtCore import Qt, QTimer, QRectF, QPointF, Signal
@@ -42,13 +45,20 @@ from PySide6.QtWidgets import (
     QLayout,
 )
 from .core import Project, load_image, adjust, transform, export_pdf
+from .backstage_bridge import generate_for_studio
+from .stencil_lab_ui import open_lab
+from .background_eraser import add_eraser_buttons, sync_eraser
+from .refine_ui import add_tools, connect_size
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "assets"
 FILTER = "Images (*.png *.jpg *.jpeg *.webp *.bmp *.tif *.tiff)"
 from .themes.art_deco import STYLE
-from .themes.ornament import DecoPanel, Marquee
+from .themes.appearance import (ThemedPanel as DecoPanel, ThemedMarquee as Marquee,
+    restore_theme, install_appearance, is_foreman, loading_widgets)
 
+
+from .themes.iced_studio import (build_iced_studio, update_glass, open_backstage, open_gallery, open_report, open_settings)
 
 def label(s, name="muted"):
     x = QLabel(s)
@@ -157,6 +167,17 @@ class Studio(QWidget):
         self.path = None
         self.dirty = False
         self.preview = None
+        self.iced_glass = self.iced_stack = None
+        self._build_layout()
+
+    def _build_layout(self):
+        self._built_iced = is_foreman()
+        self.iced_glass = self.iced_stack = None
+        if self._built_iced:
+            build_iced_studio(self, Canvas, panel, label, button)
+            connect_size(self)
+            self.sync()
+            return
         outer = QHBoxLayout(self)
         outer.setContentsMargins(12, 12, 12, 12)
         outer.setSpacing(12)
@@ -167,8 +188,14 @@ class Studio(QWidget):
         left.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
         left.addWidget(label("IMPORT", "heading"))
         left.addWidget(button("Open photograph", lambda: self.pick("photo")))
+        from .costumes.gallery import show as dress
+        left.addWidget(button("Costume Department", lambda: dress(self), True))
         left.addWidget(button("Import stencil", lambda: self.pick("stencil"), True))
+        add_eraser_buttons(self, left, button)
+        add_tools(self, left, button)
         left.addWidget(button("Copy photo to editor", self.copy_photo))
+        left.addWidget(button("Generate stencil", lambda: open_lab(self), True))
+        left.addWidget(button("Quick generation / Portrait Lab", lambda: generate_for_studio(self)))
         left.addSpacing(12)
         left.addWidget(label("TONE & INK", "heading"))
         self.binary = QCheckBox("Two-tone threshold")
@@ -206,6 +233,7 @@ class Studio(QWidget):
             ["4 × 6", "6 × 4", "8 × 10", "8 × 14", "14 × 8", "10 × 16", "16 × 10"]
         )
         left.addWidget(self.sizebox)
+        connect_size(self)
         left.addWidget(button("Export PNG", self.export_png, accent="violet"))
         left.addWidget(button("Print-ready PDF", self.export_pdf, accent="violet"))
         left.addStretch()
@@ -264,6 +292,30 @@ class Studio(QWidget):
         center.addLayout(footer)
         self.sync()
 
+    def refresh_iced_layout(self):
+        if self._built_iced == is_foreman():
+            return
+        values = {k: v.value() for k, v in self.sliders.items()}
+        threshold = self.binary.isChecked()
+        dimensions = self.sizebox.currentText()
+        dirty = self.dirty
+        old = QWidget()
+        old.setLayout(self.layout())
+        old.hide()
+        old.deleteLater()
+        self._build_layout()
+        self.sizebox.setCurrentText(dimensions)
+        for key, value in values.items():
+            self.sliders[key].blockSignals(True)
+            self.sliders[key].setValue(value)
+            self.sliders[key].blockSignals(False)
+            self.slider_labels[key].setText(str(value))
+        self.binary.blockSignals(True)
+        self.binary.setChecked(threshold)
+        self.binary.blockSignals(False)
+        self.dirty = dirty
+        self.sync()
+
     def message(self, s):
         QMessageBox.information(self, "Understudy", s)
 
@@ -278,7 +330,7 @@ class Studio(QWidget):
         try:
             im = load_image(path)
             if key == "photo":
-                self.project.photo = im
+                self.project.set_photo(im)
                 if self.project.name == "Untitled":
                     self.project.name = Path(path).stem
                     self.renamed.emit(self.project.name)
@@ -293,13 +345,14 @@ class Studio(QWidget):
     def copy_photo(self):
         if self.project.photo is None:
             return self.message("Open a photograph first.")
-        self.project.change(self.project.photo.copy())
+        self.project.change(self.project.generation_photo())
         self.dirty = True
         self.reset_controls()
         self.sync()
 
     def sync(self):
-        self.original.set_image(self.project.photo)
+        self.cutout_tool.setEnabled(self.project.photo is not None)
+        sync_eraser(self)
         self.update_preview()
 
     def update_preview(self, *args):
@@ -316,7 +369,9 @@ class Studio(QWidget):
         else:
             self.preview = None
             self.info.setText("Import a stencil or copy the photograph to edit.")
+        self.ink_tool.setEnabled(self.preview is not None)
         self.result.set_image(self.preview)
+        update_glass(self)
 
     def mark_dirty(self, *args):
         if self.project.stencil is not None:
@@ -606,7 +661,7 @@ class Window(QMainWindow):
         self.setWindowTitle("Understudy — Technically Art")
         self.resize(1450, 860)
         self.setMinimumSize(1050, 650)
-        self.setWindowIcon(QIcon(str(ASSETS / "logo.png")))
+        self.setWindowIcon(QIcon(str(ASSETS / "understudy.ico")))
         root = QWidget()
         root.setObjectName("root")
         self.setCentralWidget(root)
@@ -628,21 +683,40 @@ class Window(QMainWindow):
             )
         )
         logo.setStyleSheet("background:transparent")
+        self.brand_logo = logo
         h.addWidget(logo)
         brand = QVBoxLayout()
         brand.setSpacing(0)
-        brand.addWidget(label("UNDERSTUDY", "brand"))
-        brand.addWidget(label("TECHNICALLY ART", "subtitle"))
+        self.brand_title = label("UNDERSTUDY", "brand")
+        self.brand_subtitle = label("TECHNICALLY ART", "subtitle")
+        self.brand_wordmark = QLabel()
+        self.brand_wordmark.hide()
+        brand.addWidget(self.brand_title)
+        brand.addWidget(self.brand_subtitle)
+        brand.addWidget(self.brand_wordmark)
         h.addLayout(brand)
         h.addSpacing(30)
         self.studio_button = button("The Studio", lambda: self.show_page(0))
         self.layer_button = button("Layer Lab", lambda: self.show_page(1))
-        for b in (self.studio_button, self.layer_button):
-            b.setCheckable(True)
+        self.batch_button = button("Batch", lambda: open_backstage(self))
+        self.gallery_button = button("Gallery", lambda: open_gallery(self))
+        self.dean_button = button("The Director", lambda: open_report(self))
+        self.settings_button = button("Settings", lambda: open_settings(self, self.settings_button))
+        self.iced_nav = [self.batch_button, self.gallery_button, self.dean_button, self.settings_button]
+        self.studio_button.setCheckable(True)
+        self.layer_button.setCheckable(True)
+        for b in (self.studio_button, self.batch_button, self.layer_button, self.gallery_button, self.dean_button, self.settings_button):
             h.addWidget(b)
         h.addStretch()
-        h.addWidget(label("●  LOCAL WORKSPACE"))
-        h.addWidget(button("+ New project", self.new_project, True))
+        self.iced_header_layout = h
+        self.local_label = label("●  LOCAL WORKSPACE")
+        h.addWidget(self.local_label)
+        self.new_button = button("+ New project", self.new_project, True)
+        h.addWidget(self.new_button)
+        # TRAP_BARBIE_BANNER
+        from .themes.trap_banner import TrapBanner
+        self.trap_banner = TrapBanner()
+        v.addWidget(self.trap_banner)
         v.addWidget(header)
         v.addWidget(Marquee())
         self.stack = QStackedWidget()
@@ -671,9 +745,13 @@ class Window(QMainWindow):
             if shortcut:
                 action.setShortcut(shortcut)
             file.addAction(action)
+        install_appearance(self)
+        from .private_tutor import install_tutor
+        install_tutor(self)
+        self.refresh_iced_layout()
         self.show_page(0)
         self.statusBar().showMessage(
-            "Offline editing ready  •  Import generated artwork from Backstage"
+            "Offline workspace  •  Generate with local Backstage / ComfyUI"
         )
         if demo and all(
             (ASSETS / f).is_file() for f in ("demo_photo.webp", "demo_stencil.webp")
@@ -681,6 +759,43 @@ class Window(QMainWindow):
             self.demo()
         else:
             self.new_project()
+
+    def refresh_iced_layout(self):
+        if not hasattr(self, "tabs"):
+            return
+        iced = is_foreman()
+        self.brand_logo.setPixmap(QPixmap(str(ASSETS/"logo.png")).scaled(
+            100 if iced else 65, 100 if iced else 65,
+            Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+        mark = Path(__file__).parent/"themes"/"graphics"/"wordmark.png"
+        has_mark = iced and mark.is_file()
+        self.trap_banner.setVisible(iced)
+        self.brand_logo.setVisible(not iced)
+        self.brand_wordmark.setVisible(False)
+        self.brand_title.setVisible(not has_mark)
+        self.brand_subtitle.setVisible(not has_mark)
+        if has_mark:
+            self.brand_wordmark.setPixmap(QPixmap(str(mark)).scaled(320,106,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
+        self.studio_button.setText("◆\nStudio" if iced else "The Studio")
+        self.layer_button.setText("▣\nLayer Lab" if iced else "Layer Lab")
+        for b, title in zip(self.iced_nav, ("▤\nBatch","▧\nGallery","✓\nThe Director","⚙\nSettings")):
+            b.setVisible(iced)
+            b.setText(title)
+        for b in [self.studio_button,self.layer_button,*self.iced_nav]:
+            b.setObjectName("nav" if iced else "")
+            b.style().unpolish(b)
+            b.style().polish(b)
+            b.setMinimumHeight(68 if iced else 34)
+        for b in [self.studio_button,self.layer_button,*self.iced_nav]:
+            self.iced_header_layout.setStretchFactor(b, 1 if iced else 0)
+        for i in range(self.iced_header_layout.count()):
+            if self.iced_header_layout.itemAt(i).spacerItem() is not None:
+                self.iced_header_layout.setStretch(i, 0 if iced else 1)
+        self.local_label.setVisible(not iced)
+        self.new_button.setText("+" if iced else "+ New project")
+        self.new_button.setToolTip("New project")
+        for i in range(self.tabs.count()):
+            self.tabs.widget(i).refresh_iced_layout()
 
     def show_page(self, i):
         self.stack.setCurrentIndex(i)
@@ -768,7 +883,7 @@ class Splash(QWidget):
         super().__init__(
             None, Qt.WindowType.FramelessWindowHint | Qt.WindowType.SplashScreen
         )
-        self.setFixedSize(510, 370)
+        self.setFixedSize(690, 545) if is_foreman() else self.setFixedSize(510, 370)
         v = QVBoxLayout(self)
         v.setContentsMargins(3, 12, 3, 3)
         v.addStretch()
@@ -776,8 +891,8 @@ class Splash(QWidget):
         logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
         logo.setPixmap(
             QPixmap(str(ASSETS / "logo.png")).scaled(
-                220,
-                220,
+                132 if is_foreman() else 220,
+                132 if is_foreman() else 220,
                 Qt.AspectRatioMode.KeepAspectRatio,
                 Qt.TransformationMode.SmoothTransformation,
             )
@@ -789,14 +904,25 @@ class Splash(QWidget):
         sub = label("TECHNICALLY ART", "subtitle")
         sub.setAlignment(Qt.AlignmentFlag.AlignCenter)
         v.addWidget(sub)
+        self.grill = loading_widgets(v) if is_foreman() else None
         v.addStretch()
         v.addWidget(Marquee())
 
 
 def main():
+    # Understudy Windows icon
+    import ctypes
+    if sys.platform == "win32":
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+            "Understudy.TechnicallyArt.Desktop"
+        )
     app = QApplication(sys.argv)
-    app.setStyleSheet(STYLE)
+    app.setWindowIcon(QIcon(str(ASSETS / "understudy.ico")))
     app.setApplicationName("Understudy")
+    restore_theme(app)
+    if "--george-foreman" in sys.argv or "--trap-barbie" in sys.argv:
+        from .themes.appearance import apply_theme, settings
+        apply_theme(app, "george_foreman", settings())
     if "--no-splash" in sys.argv:
         window = Window()
         window.show()
@@ -804,12 +930,14 @@ def main():
     splash = Splash()
     splash.show()
     window = Window()
+    if splash.grill is not None:
+        splash.grill.setValue(100)
 
     def finish():
         window.show()
         splash.close()
 
-    QTimer.singleShot(1150, finish)
+    QTimer.singleShot(2100 if is_foreman() else 1150, finish)
     return app.exec()
 
 

@@ -5,7 +5,7 @@ from io import BytesIO
 from pathlib import Path
 import json
 import zipfile
-from PIL import Image, ImageOps, ImageEnhance, ImageFilter
+from PIL import Image, ImageOps, ImageEnhance, ImageFilter, ImageDraw
 
 
 def load_image(path):
@@ -71,6 +71,56 @@ class Project:
     stencil: Image.Image | None = None
     undo_stack: list = field(default_factory=list)
     redo_stack: list = field(default_factory=list)
+    isolated_photo: Image.Image | None = None
+    use_isolated: bool = False
+
+    manual_only: bool = False
+    auto_frame: bool = False
+    frame_margin: int = 8
+    frame_size: str = "4 × 6"
+
+    def framed_photo(self):
+        from .refinement import frame
+        if self.auto_frame:
+            return frame(self.isolated_photo, self.frame_size, self.frame_margin)
+        return self.isolated_photo
+
+    def set_photo(self, photo):
+        self.manual_only = False
+        self.auto_frame = False
+        self.photo = photo
+        self.isolated_photo = None
+        self.use_isolated = False
+
+    def set_isolated(self, image):
+        from .background_worker import validate_isolated
+        if self.photo is None:
+            raise ValueError("No source photograph.")
+        self.isolated_photo = validate_isolated(self.photo, image).copy()
+        self.use_isolated = True
+
+    def generation_photo(self):
+        if self.use_isolated and self.isolated_photo is not None:
+            # Never expose invisible RGB pixels in the source to FLUX.
+            cutout = self.framed_photo()
+            white = Image.new("RGBA", cutout.size, "white")
+            return Image.alpha_composite(white, cutout).convert("RGB")
+        return self.photo.copy() if self.photo is not None else None
+
+    def source_preview(self):
+        if not self.use_isolated or self.isolated_photo is None:
+            return self.photo
+        # Checkered transparency is a display convention, not part of the stencil.
+        im = self.framed_photo().copy()
+        im.thumbnail((1800, 1800), Image.Resampling.LANCZOS)
+        canvas = Image.new("RGBA", im.size, "#eeeeee")
+        draw = ImageDraw.Draw(canvas)
+        tile = max(8, min(im.size) // 32)
+        for y in range(0, im.height, tile):
+            for x in range(0, im.width, tile):
+                if (x // tile + y // tile) % 2:
+                    draw.rectangle((x, y, x + tile - 1, y + tile - 1), fill="#bfc2c6")
+        return Image.alpha_composite(canvas, im).convert("RGB")
 
     def change(self, image):
         self.undo_stack.append(self.stencil)
@@ -92,8 +142,8 @@ class Project:
         path = Path(path)
         tmp = path.with_name(path.name + ".tmp")
         with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:
-            z.writestr("project.json", json.dumps({"version": 1, "name": self.name}))
-            for key in ("photo", "stencil"):
+            z.writestr("project.json", json.dumps({"version": 1, "name": self.name, "use_isolated": self.use_isolated, "manual_only": self.manual_only, "auto_frame": self.auto_frame, "frame_margin": self.frame_margin, "frame_size": self.frame_size}))
+            for key in ("photo", "stencil", "isolated_photo"):
                 im = getattr(self, key)
                 if im is not None:
                     stream = BytesIO()
@@ -108,8 +158,17 @@ class Project:
             if data.get("version") != 1:
                 raise ValueError("Unsupported project version.")
             project = cls(data["name"])
-            for key in ("photo", "stencil"):
+            from .refinement import SIZES
+            project.manual_only = bool(data.get("manual_only", False))
+            project.auto_frame = bool(data.get("auto_frame", False))
+            project.frame_margin = max(0, min(35, int(data.get("frame_margin", 8))))
+            if data.get("frame_size") in SIZES:
+                project.frame_size = data["frame_size"]
+            for key in ("photo", "stencil", "isolated_photo"):
                 if key + ".png" in z.namelist():
                     with Image.open(BytesIO(z.read(key + ".png"))) as im:
-                        setattr(project, key, im.convert("RGB"))
+                        setattr(project, key, im.convert("RGBA" if key == "isolated_photo" else "RGB"))
+            if project.isolated_photo is not None:
+                project.set_isolated(project.isolated_photo)
+                project.use_isolated = bool(data.get("use_isolated", False))
             return project

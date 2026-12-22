@@ -1,0 +1,15 @@
+QWidget { background-color:#290D20; color:#FFF9FC; }
+QLabel,QCheckBox,QSlider { background:transparent; }
+QFrame#header {background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #650039,stop:.5 #C60070,stop:1 #650039);border:2px solid #FFD700;}
+QFrame#panel,QFrame#goldFrame {background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #520B35,stop:1 #290D20);border:2px solid #FFD700;border-radius:9px;}
+QPushButton#nav,QPushButton[accent="violet"],QPushButton#primary,QPushButton#generate {background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #FFB5DE,stop:.23 #F42B9E,stop:.49 #B90062,stop:.51 #85004C,stop:1 #E00080);color:white;border:2px solid #FFD700;border-bottom:4px solid #A76B00;border-radius:8px;font-weight:800;}
+QPushButton#nav:hover,QPushButton#primary:hover,QPushButton#generate:hover {border-color:#FFF9FC;background:#C60070;}
+QPushButton#nav:checked {border:3px solid #FFF0AD;}
+QPushButton:disabled,QPushButton#generate:disabled,QPushButton#nav:disabled {background:#442238;color:#C7A8BC;border:1px solid #79576B;}
+QComboBox,QSpinBox,QDoubleSpinBox,QLineEdit,QPlainTextEdit,QTextEdit,QListWidget {background:#21091A;border:1px solid #FFD700;color:#FFF9FC;selection-background-color:#A60060;}
+QGraphicsView {background:#10090F;border:1px solid #C99700;}
+QProgressBar {background:#10090F;border:2px solid #FFD700;border-radius:7px;text-align:center;color:white;}
+QProgressBar::chunk {background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 #FFB5DE,stop:.5 #FF1493,stop:1 #A8005B);border-radius:5px;}
+QMenu,QMenuBar,QStatusBar {background:#10090F;color:#FFF0AD;}
+QMenu::item:selected {background:#A60060;color:white;}
+QScrollArea {background:transparent;border:none;}

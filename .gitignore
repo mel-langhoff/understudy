@@ -11,7 +11,7 @@ models/
 *.pt
 *.pth
 depth-*/
-
+cd ~/Documents/coding_projects/understudy && source .venv/Scripts/activate && python -m zipfile -e ~/Downloads/Understudy-The-Director.zip .venv/director-update && python .venv/director-update/install.py && python -m understudy2cd ~/Documents/coding_projects/understudy && source .venv/Scripts/activate && python -m zipfile -e ~/Downloads/Understudy-The-Director.zip .venv/director-update && python .venv/director-update/install.py && python -m understudy2
 # Personal files
 input/
 output/
