@@ -110,7 +110,7 @@ class Designer(QDialog):
             return c
 
         head = row(outer)
-        title(head, "The Costume Department   /   3", "brand")
+        title(head, "The Costume Department   /   Opening Night", "brand")
         head.addStretch()
         btn(head, "Wardrobe & quick filters", self.open_tools)
         split = QSplitter()
@@ -158,6 +158,9 @@ class Designer(QDialog):
         form = QVBoxLayout(box)
         title(form, "01    /    SUBJECT")
         self.remove = QCheckBox("Remove background with local AI")
+        if self.cutout is not None and studio.project.use_isolated:
+            self.remove.setChecked(True)
+            self.source = self.cutout
         form.addWidget(self.remove)
         self.fit = QCheckBox("Frame isolated subject")
         self.fit.setChecked(True)
@@ -206,7 +209,8 @@ class Designer(QDialog):
         pair = row(form)
         btn(pair, "Style image…", self.reference)
         btn(pair, "Clear", lambda: self.set_ref(None))
-        self.atlas = QCheckBox("Use a Banjo style example")
+        self.atlas = QCheckBox("Send Banjo style image (optional)")
+        self.atlas.setToolTip("Off by default: use the style direction and palette only. A visual reference can leak its composition into a result.")
         form.addWidget(self.atlas)
         self.atlas.toggled.connect(self.choose_atlas)
         self.swatch = QLabel()
@@ -219,6 +223,9 @@ class Designer(QDialog):
         self.seed = QLineEdit()
         self.seed.setPlaceholderText("Random seed each time")
         form.addWidget(self.seed)
+        self.second_pass = QCheckBox("Optional second pass · repaint subject")
+        self.second_pass.setToolTip("Uses a second local GPU generation to correct photo-like faces and style inconsistency. First draft stays in history.")
+        form.addWidget(self.second_pass)
         self.go = btn(form, "Generate with AI", self.generate)
         self.go.setObjectName("go")
         self.status = QLabel("One selected photo per generation. Nothing queued.")
@@ -612,7 +619,16 @@ class Designer(QDialog):
             elif self.ref:
                 with Image.open(self.ref) as im:
                     guide = prepare_source(ImageOps.exif_transpose(im), False)
-            self.run_take(self.input, guide, data)
+            record = self.run_take(self.input, guide, data)
+            if record and self.second_pass.isChecked():
+                path, prior = record
+                correction = ("Repaint every part of the subject in the selected medium, especially faces and hands. "
+                              "Make edge treatment and surface marks consistent; restore likeness and proportions from the source. "
+                              "Remove pasted photographic regions and any template-like composition.")
+                next_data = dict(prior, parent=prior["id"], seed=prior["seed"], guide_name="First draft", correction=correction)
+                next_data["prompt"] = compose(next_data["base"],next_data["mode"],next_data["notes"],False,
+                                               next_data["freedom"],next_data["identity"],next_data["custom"],correction)
+                self.run_take(read(path / "source.png"), read(path / "raw.png"), next_data)
         except Exception as e:
             QMessageBox.warning(self, "AI generation unavailable", str(e))
 
@@ -673,7 +689,12 @@ class Designer(QDialog):
             msg = f"Black ink {coverage:.1%} · Raw + finished shows the conversion."
             if coverage < 0.01 or coverage > 0.65:
                 msg += " Check for missing detail or heavy shadows."
+        if data["mode"] == "Stencil":
+            from ..opening_night.review import evaluate
+            metrics = evaluate(read(record[0] / "art.png"), source)
+            msg += " " + metrics["verdict"] + " (technical checks only)"
         self.status.setText(msg)
+        return record
 
     def download(self):
         if self.output is None:

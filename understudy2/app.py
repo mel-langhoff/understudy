@@ -193,6 +193,8 @@ class Studio(QWidget):
         left.addWidget(button("Import stencil", lambda: self.pick("stencil"), True))
         add_eraser_buttons(self, left, button)
         add_tools(self, left, button)
+        from .opening_night.ui import open_finish
+        left.addWidget(button("Finishing Room", lambda: open_finish(self.window())))
         left.addWidget(button("Copy photo to editor", self.copy_photo))
         left.addWidget(button("Generate stencil", lambda: open_lab(self), True))
         left.addWidget(button("Quick generation / Portrait Lab", lambda: generate_for_studio(self)))
@@ -658,7 +660,7 @@ class LayerLab(QWidget):
 class Window(QMainWindow):
     def __init__(self, demo=True):
         super().__init__()
-        self.setWindowTitle("Understudy — Technically Art")
+        self.setWindowTitle("Understudy 5.0 · Opening Night")
         self.resize(1450, 860)
         self.setMinimumSize(1050, 650)
         self.setWindowIcon(QIcon(str(ASSETS / "understudy.ico")))
@@ -698,9 +700,10 @@ class Window(QMainWindow):
         h.addSpacing(30)
         self.studio_button = button("The Studio", lambda: self.show_page(0))
         self.layer_button = button("Layer Lab", lambda: self.show_page(1))
-        self.batch_button = button("Batch", lambda: open_backstage(self))
+        from .opening_night.ui import open_queue, director
+        self.batch_button = button("Batch", lambda: open_queue(self))
         self.gallery_button = button("Gallery", lambda: open_gallery(self))
-        self.dean_button = button("The Director", lambda: open_report(self))
+        self.dean_button = button("The Director", lambda: director(self))
         self.settings_button = button("Settings", lambda: open_settings(self, self.settings_button))
         self.iced_nav = [self.batch_button, self.gallery_button, self.dean_button, self.settings_button]
         self.studio_button.setCheckable(True)
@@ -748,6 +751,8 @@ class Window(QMainWindow):
         install_appearance(self)
         from .private_tutor import install_tutor
         install_tutor(self)
+        from .opening_night.ui import install as install_opening_night
+        install_opening_night(self)
         self.refresh_iced_layout()
         self.show_page(0)
         self.statusBar().showMessage(

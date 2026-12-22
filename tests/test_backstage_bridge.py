@@ -151,11 +151,11 @@ def test_backend_mocked_comfy_roundtrip(adapter,tmp_path,monkeypatch,capsys,canc
         def json(self):return self.data
     class Session:
         trust_env=True
-        def get(self,url,timeout):
+        def get(self,url,timeout,allow_redirects=True):
             if url.endswith("/system_stats"):return Response({})
             assert url.endswith("/history/job123")
             return Response({"job123":{"status":{"status_str":"success"},"outputs":{"9":{"images":[{"type":"output","filename":"generated.png"}]}}}})
-        def post(self,url,json,timeout):
+        def post(self,url,json,timeout,allow_redirects=True):
             calls.append((url,json))
             if url.endswith("/prompt"):
                 assert json["prompt"]["54"]["inputs"]["image"].startswith("understudy/")

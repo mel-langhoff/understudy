@@ -106,6 +106,11 @@ class GenerationDialog(QDialog):
         self.setWindowTitle("Pimp My Pic" if is_foreman() else "Generating stencil")
         self.resize(620, 330)
         self.python, self.script = backstage_paths(root)
+        # Freeze model choices at submission; the queue may supply its own snapshot.
+        from .opening_night.models import settings
+        options = dict(options)
+        if "model_options" not in options:
+            options["model_options"] = settings()
         self.temp = tempfile.TemporaryDirectory(prefix="understudy-job-")
         self.workdir = Path(self.temp.name)
         photo.convert("RGB").save(self.workdir / "source.png")
@@ -116,6 +121,9 @@ class GenerationDialog(QDialog):
         self.reference_names = []
         self.selected_paths = []
         self.sampler_seed = None
+        self.prompt_id = None
+        self.prompt_base = None
+        self.result_event = {}
         self.cancelled = False
         self.failure = ""
         self._done = False
@@ -188,7 +196,11 @@ class GenerationDialog(QDialog):
                 self.bar.show()
                 self.bar.setValue(int(100 * step / total))
                 self.status.setText(f"Sampling step {step} of {total}" + (" · decoding next" if step == total else ""))
+        elif kind == "submitted":
+            self.prompt_id = event.get("prompt_id")
+            self.prompt_base = event.get("base")
         elif kind == "result":
+            self.result_event = event
             self.result_seen = True
         elif kind == "error":
             self.failure = event.get("message", "Generation failed.")

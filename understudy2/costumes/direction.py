@@ -119,16 +119,16 @@ def compose(
         STUDIES[base - 1] if base > 0 else PLATES[-base - 1]
     ).partition("|")
     parts = [
-        "Image 1 determines every subject. Preserve count, positions, pose, anatomy, existing accessories and what each hand holds. Keep empty hands empty."
+        "Use the first reference, <ref_image_0>, as the sole authority for subject identity and composition. Preserve exact subject count, face shape, expression, eye spacing, age, positions, pose, anatomy, existing accessories and what each hand holds. Keep empty hands empty. Do not substitute a generic face."
     ]
     if correction:
         parts += [
-            "Edit the artwork in image 2. Use image 1 to restore likeness. Preserve unaffected design elements.",
+            "Edit <ref_image_1>, the first draft, using <ref_image_0> as the sole authority for likeness, pose and anatomy. Preserve unaffected design elements and do not import unrelated subjects.",
             "Required correction: " + correction,
         ]
     elif reference:
         parts += [
-            "Borrow only the mark shapes and edge treatment of image 2. Ignore its subjects, species, props and layout."
+            "Use <ref_image_1> only as a visual sample of mark making, palette and edge treatment. Invent an original arrangement appropriate to the first photograph. Never trace or copy its subjects, species, props, floral arrangement, frame or layout."
         ]
     parts += [IDENTITY[identity], FREEDOM[freedom]]
     if mode == "Stencil":
@@ -139,6 +139,8 @@ def compose(
         parts += [f"Rebuild the subject itself in the {medium} technique.", brief]
         if mode == "Artistic" and palette:
             parts.append(palette)
+        if mode == "Artistic":
+            parts.append("Redraw the face, eyes, hair, hands, clothing and accessories in this medium too. Do not paste an unchanged photograph inside a decorative border. Style the entire subject. Build decorative forms to suit this particular composition, not a stock template.")
     if notes.strip():
         parts.append("Artist direction: " + notes.strip())
     if mode == "Stencil":
@@ -146,7 +148,7 @@ def compose(
             "Translate all decoration and tonal effects into sparse black marks on white. Protect the eyes and separate the jaw from the collar."
         )
     parts.append(
-        "One finished artwork. No added objects, lettering, panels or watermarks."
+        "One finished artwork filling the canvas. No added subjects, invented accessories, text, panels, print borders or watermarks. Ornament is allowed only where the selected medium calls for it."
     )
     return " ".join(parts)
 
