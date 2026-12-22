@@ -1,0 +1,1 @@
+{"app.py": "        from .atlas57.gallery import show as open_babies\r\n        left.addWidget(button(\"57 Babies\", lambda: open_babies(self), True))\r\n", "themes/iced_studio.py": "    from ..atlas57.gallery import show as open_babies\r\n    left.addWidget(button(\"57 Babies\", lambda: open_babies(s), True))\r\n"}

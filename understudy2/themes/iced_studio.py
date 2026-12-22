@@ -1,4 +1,4 @@
-"""Alternate live Studio layout for the optional George Foreman theme."""
+"""Alternate live Studio layout for the optional Trap Barbie theme."""
 from pathlib import Path
 from PIL import Image, ImageOps
 from PySide6.QtCore import Qt, QRectF, QPointF, QUrl
@@ -7,6 +7,10 @@ from PySide6.QtWidgets import (QWidget,QVBoxLayout,QHBoxLayout,QGridLayout,QFram
     QComboBox,QCheckBox,QSlider,QScrollArea,QFileDialog,QMessageBox,QDialog,QPlainTextEdit,QSpinBox,
     QGraphicsDropShadowEffect,QMenu,QApplication,QTabWidget,QSplitter)
 from .appearance import is_foreman
+from ..backstage_bridge import generate_for_studio
+from ..stencil_lab_ui import open_lab
+from ..background_eraser import add_eraser_buttons
+from ..refine_ui import add_tools
 
 def shadow(w, color="#FF22B2", radius=15):
     effect=QGraphicsDropShadowEffect(w)
@@ -66,12 +70,17 @@ def build_iced_studio(s, Canvas, panel, label, button):
     tools=panel();left=QVBoxLayout(tools);left.setContentsMargins(12,12,12,12);left.setSpacing(7)
     left.addWidget(plaque("ARTIST TOOLBOX"))
     left.addWidget(button("Open photograph",lambda:s.pick("photo"),accent="violet"))
+    from ..costumes.gallery import show as dress
+    left.addWidget(button("Costume Department", lambda: dress(s), True))
     left.addWidget(button("Import stencil",lambda:s.pick("stencil"),accent="violet"))
+    add_eraser_buttons(s, left, button)
+    add_tools(s, left, button)
     left.addWidget(button("Copy photo to editor",s.copy_photo,accent="violet"))
     left.addWidget(label("Dimensions","heading"))
     s.sizebox=QComboBox();s.sizebox.addItems(["4 × 6","6 × 4","8 × 10","8 × 14","14 × 8","10 × 16","16 × 10"]);left.addWidget(s.sizebox)
-    gen=QPushButton("GENERATE");gen.setObjectName("generate");gen.setMinimumHeight(48);gen.setEnabled(False);gen.setToolTip("Backstage generation is not connected to the desktop UI yet.");left.addWidget(gen)
-    info=label("AI generation not connected");info.setWordWrap(True);left.addWidget(info)
+    gen=QPushButton("GENERATE");gen.setObjectName("primary");gen.setMinimumHeight(48);gen.clicked.connect(lambda:open_lab(s));left.addWidget(gen)
+    left.addWidget(button("Quick generation / Portrait Lab",lambda:generate_for_studio(s)))
+    info=label("Local Backstage generation");info.setWordWrap(True);left.addWidget(info)
     left.addSpacing(4);left.addWidget(plaque("EDITING"))
     grid=QGridLayout();grid.setSpacing(5)
     for i,(title,action) in enumerate([("Crop",lambda:s.operation("crop")),("Rotate",lambda:s.operation("rotate")),("Mirror",lambda:s.operation("mirror")),("Invert",lambda:s.operation("invert")),("Thicker",lambda:s.operation("bold")),("Thinner",lambda:s.operation("thin")),("Undo",s.undo),("Redo",s.redo),("Fit",s.fit)]):
@@ -141,11 +150,8 @@ def open_gallery(window):
     if folder.is_dir():QDesktopServices.openUrl(QUrl.fromLocalFile(str(folder)))
 
 def open_report(window):
-    path,_=QFileDialog.getOpenFileName(window,"Open Dean evaluation report","","JSON reports (*.json)")
-    if path:
-        try:
-            d=QDialog(window);d.setWindowTitle("The Dean — evaluation report");d.resize(660,450);v=QVBoxLayout(d);txt=QPlainTextEdit();txt.setReadOnly(True);txt.setPlainText(Path(path).read_text(encoding="utf-8"));v.addWidget(txt);d.exec()
-        except OSError as e:QMessageBox.warning(window,"Report",str(e))
+    from ..director_ui import open_report as show_director
+    return show_director(window)
 
 def open_settings(window,button):
     menu=next((a.menu() for a in window.menuBar().actions() if a.text()=="Appearance"),None)

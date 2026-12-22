@@ -10,7 +10,7 @@ from . import art_deco, george_foreman
 from .ornament import DecoPanel, Marquee
 
 THEMES = {"art_deco": ("Electric Palace", art_deco.STYLE),
-          "george_foreman": ("George Foreman", george_foreman.STYLE)}
+          "george_foreman": ("Trap Barbie", george_foreman.STYLE)}
 KEY = "appearance/theme"
 
 def settings():
@@ -133,7 +133,7 @@ class SpinnerEscalade(QWidget):
     def paintEvent(self,event):
         p = QPainter(self)
         p.setRenderHints(QPainter.RenderHint.Antialiasing | QPainter.RenderHint.SmoothPixmapTransform)
-        p.fillRect(self.rect(),QColor("#20132E"))
+        p.fillRect(self.rect(),QColor("#290D20"))
         if self.car.isNull():
             return
         w = min(self.width()-24,(self.height()-14)*self.car.width()/self.car.height())
@@ -181,7 +181,7 @@ class GrillProgress(QProgressBar):
             return super().paintEvent(event)
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.fillRect(self.rect(),QColor("#20132E"))
+        p.fillRect(self.rect(),QColor("#290D20"))
         frac = (self.value()-self.minimum())/(self.maximum()-self.minimum())
         width = min(48,(self.width()-30)/8)
         left = (self.width()-width*8)/2
@@ -195,7 +195,7 @@ class GrillProgress(QProgressBar):
             path.quadTo(x+5,52,x+3,39)
             path.closeSubpath()
             p.setPen(QPen(QColor("#93602C"),1.2))
-            p.setBrush(QColor("#392A42"))
+            p.setBrush(QColor("#3B142D"))
             p.drawPath(path)
             portion = max(0,min(1,frac*8-i))
             if portion:
@@ -221,7 +221,7 @@ def loading_widgets(layout):
 
 def preview(parent):
     dialog = QDialog(parent)
-    dialog.setWindowTitle("George Foreman — loading animation")
+    dialog.setWindowTitle("Trap Barbie — loading animation")
     dialog.resize(720,360)
     layout = QVBoxLayout(dialog)
     layout.addWidget(QLabel("Preview loading animation"))
