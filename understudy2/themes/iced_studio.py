@@ -72,6 +72,8 @@ def build_iced_studio(s, Canvas, panel, label, button):
     left.addWidget(button("Open photograph",lambda:s.pick("photo"),accent="violet"))
     from ..costumes.gallery import show as dress
     left.addWidget(button("Costume Department", lambda: dress(s), True))
+    from ..opening_night.ui import open_finish
+    left.addWidget(button("Finishing Room", lambda: open_finish(s.window())))
     left.addWidget(button("Import stencil",lambda:s.pick("stencil"),accent="violet"))
     add_eraser_buttons(s, left, button)
     add_tools(s, left, button)

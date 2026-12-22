@@ -149,6 +149,14 @@ class Project:
                     stream = BytesIO()
                     im.save(stream, "PNG")
                     z.writestr(key + ".png", stream.getvalue())
+            for stack_name in ("undo_stack", "redo_stack"):
+                stack = getattr(self, stack_name)[-12:]
+                z.writestr(stack_name + ".json", json.dumps([im is not None for im in stack]))
+                for idx, im in enumerate(stack):
+                    if im is not None:
+                        stream = BytesIO()
+                        im.save(stream, "PNG")
+                        z.writestr(f"{stack_name}/{idx}.png", stream.getvalue())
         tmp.replace(path)
 
     @classmethod
@@ -171,4 +179,17 @@ class Project:
             if project.isolated_photo is not None:
                 project.set_isolated(project.isolated_photo)
                 project.use_isolated = bool(data.get("use_isolated", False))
+            for stack_name in ("undo_stack", "redo_stack"):
+                if stack_name + ".json" in z.namelist():
+                    entries = json.loads(z.read(stack_name + ".json"))
+                    if not isinstance(entries,list) or len(entries)>12:
+                        raise ValueError("Invalid project edit history.")
+                    stack = []
+                    for idx, present in enumerate(entries):
+                        if present:
+                            with Image.open(BytesIO(z.read(f"{stack_name}/{idx}.png"))) as im:
+                                stack.append(im.convert("RGB"))
+                        else:
+                            stack.append(None)
+                    setattr(project,stack_name,stack)
             return project

@@ -203,6 +203,8 @@ def run(request_path):
             emit("cancelled", message="Cancelled before submitting.")
             return
 
+        from understudy_model_options import apply as model_options
+        model_options(workflow, request.get("model_options"), COMFY)
         sampler = workflow["7"]["inputs"]
         seed_key = next(
             (k for k in ("seed", "noise_seed") if type(sampler.get(k)) is int), None
@@ -254,11 +256,12 @@ def run(request_path):
         response = session.post(
             base + "/prompt",
             json={"prompt": workflow, "client_id": client_id},
-            timeout=30,
+            timeout=30, allow_redirects=False,
         )
         if not response.ok:
             raise RuntimeError("ComfyUI rejected the workflow: " + response.text[:1600])
         job = response.json()["prompt_id"]
+        emit("submitted", prompt_id=job, base=base)
         emit("status", message="Queued / loading model…")
         last_poll = 0
         started = time.monotonic()
@@ -267,7 +270,7 @@ def run(request_path):
                 # Delete only this job if still pending. Never interrupt another client's GPU work.
                 try:
                     session.post(
-                        base + "/queue", json={"delete": [job]}, timeout=5
+                        base + "/queue", json={"delete": [job]}, timeout=5, allow_redirects=False
                     ).raise_for_status()
                 except requests.RequestException:
                     pass
@@ -300,7 +303,7 @@ def run(request_path):
             if now - last_poll < 1.5:
                 continue
             last_poll = now
-            response = session.get(base + "/history/" + job, timeout=10)
+            response = session.get(base + "/history/" + job, timeout=10, allow_redirects=False)
             response.raise_for_status()
             result = response.json().get(job)
             if not result:
