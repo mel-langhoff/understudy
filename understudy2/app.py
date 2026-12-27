@@ -171,152 +171,12 @@ class Studio(QWidget):
         self._build_layout()
 
     def _build_layout(self):
-        self._built_iced = is_foreman()
-        self.iced_glass = self.iced_stack = None
-        if self._built_iced:
-            build_iced_studio(self, Canvas, panel, label, button)
-            connect_size(self)
-            self.sync()
-            return
-        outer = QHBoxLayout(self)
-        outer.setContentsMargins(12, 12, 12, 12)
-        outer.setSpacing(12)
-        tools = panel()
-        left = QVBoxLayout(tools)
-        left.setContentsMargins(12, 12, 12, 12)
-        left.setSpacing(5)
-        left.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
-        left.addWidget(label("IMPORT", "heading"))
-        left.addWidget(button("Open photograph", lambda: self.pick("photo")))
-        from .costumes.gallery import show as dress
-        left.addWidget(button("Costume Department", lambda: dress(self), True))
-        left.addWidget(button("Import stencil", lambda: self.pick("stencil"), True))
-        add_eraser_buttons(self, left, button)
-        add_tools(self, left, button)
-        from .opening_night.ui import open_finish
-        left.addWidget(button("Finishing Room", lambda: open_finish(self.window())))
-        left.addWidget(button("Copy photo to editor", self.copy_photo))
-        left.addWidget(button("Generate stencil", lambda: open_lab(self), True))
-        left.addWidget(button("Quick generation / Portrait Lab", lambda: generate_for_studio(self)))
-        left.addSpacing(12)
-        left.addWidget(label("TONE & INK", "heading"))
-        self.binary = QCheckBox("Two-tone threshold")
-        self.binary.toggled.connect(self.update_preview)
-        self.binary.toggled.connect(self.mark_dirty)
-        left.addWidget(self.binary)
-        self.sliders = {}
-        self.slider_labels = {}
-        for title, key, minval, maxval, val in [
-            ("Threshold", "threshold", 0, 255, 128),
-            ("Contrast", "contrast", 30, 230, 100),
-            ("Brightness", "brightness", 30, 200, 100),
-        ]:
-            row = QHBoxLayout()
-            row.addWidget(label(title))
-            v = label(str(val))
-            row.addStretch()
-            row.addWidget(v)
-            left.addLayout(row)
-            s = QSlider(Qt.Orientation.Horizontal)
-            s.setRange(minval, maxval)
-            s.setValue(val)
-            s.valueChanged.connect(lambda n, v=v: v.setText(str(n)))
-            s.valueChanged.connect(self.update_preview)
-            left.addWidget(s)
-            self.sliders[key] = s
-            self.slider_labels[key] = v
-            s.valueChanged.connect(self.mark_dirty)
-        left.addWidget(button("Apply adjustments", self.apply_preview, True))
-        left.addWidget(button("Reset adjustments", self.reset_controls))
-        left.addSpacing(10)
-        left.addWidget(label("OUTPUT SIZE", "heading"))
-        self.sizebox = QComboBox()
-        self.sizebox.addItems(
-            ["4 × 6", "6 × 4", "8 × 10", "8 × 14", "14 × 8", "10 × 16", "16 × 10"]
-        )
-        left.addWidget(self.sizebox)
-        connect_size(self)
-        left.addWidget(button("Export PNG", self.export_png, accent="violet"))
-        left.addWidget(button("Print-ready PDF", self.export_pdf, accent="violet"))
-        left.addStretch()
-        tool_scroll = QScrollArea()
-        tool_scroll.setWidgetResizable(True)
-        tool_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        tool_scroll.setFixedWidth(241)
-        tool_scroll.setWidget(tools)
-        outer.addWidget(tool_scroll)
-        center = QVBoxLayout()
-        center.setSpacing(9)
-        outer.addLayout(center, 1)
-        bar = QHBoxLayout()
-        bar.setSpacing(6)
-        for title, key in [
-            ("Invert", "invert"),
-            ("Mirror", "mirror"),
-            ("Rotate ↻", "rotate"),
-            ("Crop margins", "crop"),
-            ("Thicker", "bold"),
-            ("Thinner", "thin"),
-        ]:
-            bar.addWidget(
-                button(
-                    title,
-                    lambda checked=False, k=key: self.operation(k),
-                    accent="violet" if key in {"mirror", "crop", "thin"} else None,
-                )
-            )
-        bar.addStretch()
-        bar.addWidget(button("Undo", self.undo, accent="violet"))
-        bar.addWidget(button("Redo", self.redo, accent="violet"))
-        bar.addWidget(button("Fit", self.fit, accent="violet"))
-        center.addLayout(bar)
-        split = QSplitter(Qt.Orientation.Horizontal)
-        self.original = Canvas("Drop source photograph")
-        self.result = Canvas("Drop a generated stencil")
-        for title, canvas, key in [
-            ("SOURCE PHOTOGRAPH", self.original, "photo"),
-            ("STENCIL / WORKING CANVAS", self.result, "stencil"),
-        ]:
-            card = panel()
-            layout = QVBoxLayout(card)
-            layout.setContentsMargins(12, 12, 12, 12)
-            layout.addWidget(label(title, "heading"))
-            layout.addWidget(canvas, 1)
-            canvas.dropped.connect(lambda path, k=key: self.import_file(k, path))
-            split.addWidget(card)
-        split.setSizes([500, 500])
-        center.addWidget(split, 1)
-        footer = QHBoxLayout()
-        self.info = label("")
-        footer.addWidget(self.info)
-        footer.addStretch()
-        footer.addWidget(label("Scroll to zoom  •  Drag to pan"))
-        center.addLayout(footer)
-        self.sync()
+        from .themes.atelier_workspace import build_workspace
+        build_workspace(self, Canvas, open_lab, generate_for_studio, add_eraser_buttons, add_tools, connect_size)
 
     def refresh_iced_layout(self):
-        if self._built_iced == is_foreman():
-            return
-        values = {k: v.value() for k, v in self.sliders.items()}
-        threshold = self.binary.isChecked()
-        dimensions = self.sizebox.currentText()
-        dirty = self.dirty
-        old = QWidget()
-        old.setLayout(self.layout())
-        old.hide()
-        old.deleteLater()
-        self._build_layout()
-        self.sizebox.setCurrentText(dimensions)
-        for key, value in values.items():
-            self.sliders[key].blockSignals(True)
-            self.sliders[key].setValue(value)
-            self.sliders[key].blockSignals(False)
-            self.slider_labels[key].setText(str(value))
-        self.binary.blockSignals(True)
-        self.binary.setChecked(threshold)
-        self.binary.blockSignals(False)
-        self.dirty = dirty
-        self.sync()
+        # One persistent editor; theme switching never rebuilds its widgets.
+        self.update()
 
     def message(self, s):
         QMessageBox.information(self, "Understudy", s)
@@ -697,7 +557,7 @@ class Window(QMainWindow):
         brand.addWidget(self.brand_subtitle)
         brand.addWidget(self.brand_wordmark)
         h.addLayout(brand)
-        h.addSpacing(30)
+        h.addSpacing(8)
         self.studio_button = button("The Studio", lambda: self.show_page(0))
         self.layer_button = button("Layer Lab", lambda: self.show_page(1))
         from .opening_night.ui import open_queue, director
@@ -716,14 +576,11 @@ class Window(QMainWindow):
         h.addWidget(self.local_label)
         self.new_button = button("+ New project", self.new_project, True)
         h.addWidget(self.new_button)
-        # TRAP_BARBIE_BANNER
-        from .themes.trap_banner import TrapBanner
-        self.trap_banner = TrapBanner()
-        v.addWidget(self.trap_banner)
+        self._atelier_header = header
         v.addWidget(header)
-        v.addWidget(Marquee())
         self.stack = QStackedWidget()
-        v.addWidget(self.stack, 1)
+        from .themes.atelier_chat import install_sidebar
+        install_sidebar(self, v, self.stack, h)
         page = QWidget()
         pv = QVBoxLayout(page)
         pv.setContentsMargins(12, 12, 12, 12)
@@ -768,39 +625,8 @@ class Window(QMainWindow):
     def refresh_iced_layout(self):
         if not hasattr(self, "tabs"):
             return
-        iced = is_foreman()
-        self.brand_logo.setPixmap(QPixmap(str(ASSETS/"logo.png")).scaled(
-            100 if iced else 65, 100 if iced else 65,
-            Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
-        mark = Path(__file__).parent/"themes"/"graphics"/"wordmark.png"
-        has_mark = iced and mark.is_file()
-        self.trap_banner.setVisible(iced)
-        self.brand_logo.setVisible(not iced)
-        self.brand_wordmark.setVisible(False)
-        self.brand_title.setVisible(not has_mark)
-        self.brand_subtitle.setVisible(not has_mark)
-        if has_mark:
-            self.brand_wordmark.setPixmap(QPixmap(str(mark)).scaled(320,106,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
-        self.studio_button.setText("◆\nStudio" if iced else "The Studio")
-        self.layer_button.setText("▣\nLayer Lab" if iced else "Layer Lab")
-        for b, title in zip(self.iced_nav, ("▤\nBatch","▧\nGallery","✓\nThe Director","⚙\nSettings")):
-            b.setVisible(iced)
-            b.setText(title)
-        for b in [self.studio_button,self.layer_button,*self.iced_nav]:
-            b.setObjectName("nav" if iced else "")
-            b.style().unpolish(b)
-            b.style().polish(b)
-            b.setMinimumHeight(68 if iced else 34)
-        for b in [self.studio_button,self.layer_button,*self.iced_nav]:
-            self.iced_header_layout.setStretchFactor(b, 1 if iced else 0)
-        for i in range(self.iced_header_layout.count()):
-            if self.iced_header_layout.itemAt(i).spacerItem() is not None:
-                self.iced_header_layout.setStretch(i, 0 if iced else 1)
-        self.local_label.setVisible(not iced)
-        self.new_button.setText("+" if iced else "+ New project")
-        self.new_button.setToolTip("New project")
-        for i in range(self.tabs.count()):
-            self.tabs.widget(i).refresh_iced_layout()
+        from .themes.atelier_workspace import compact_window
+        compact_window(self, ASSETS / "logo.png")
 
     def show_page(self, i):
         self.stack.setCurrentIndex(i)
@@ -885,33 +711,9 @@ class Window(QMainWindow):
 
 class Splash(QWidget):
     def __init__(self):
-        super().__init__(
-            None, Qt.WindowType.FramelessWindowHint | Qt.WindowType.SplashScreen
-        )
-        self.setFixedSize(690, 545) if is_foreman() else self.setFixedSize(510, 370)
-        v = QVBoxLayout(self)
-        v.setContentsMargins(3, 12, 3, 3)
-        v.addStretch()
-        logo = QLabel()
-        logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        logo.setPixmap(
-            QPixmap(str(ASSETS / "logo.png")).scaled(
-                132 if is_foreman() else 220,
-                132 if is_foreman() else 220,
-                Qt.AspectRatioMode.KeepAspectRatio,
-                Qt.TransformationMode.SmoothTransformation,
-            )
-        )
-        v.addWidget(logo)
-        t = label("U N D E R S T U D Y", "brand")
-        t.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        v.addWidget(t)
-        sub = label("TECHNICALLY ART", "subtitle")
-        sub.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        v.addWidget(sub)
-        self.grill = loading_widgets(v) if is_foreman() else None
-        v.addStretch()
-        v.addWidget(Marquee())
+        super().__init__(None, Qt.WindowType.FramelessWindowHint | Qt.WindowType.SplashScreen)
+        from .themes.atelier_splash import build_splash
+        build_splash(self)
 
 
 def main():
@@ -928,22 +730,15 @@ def main():
     if "--george-foreman" in sys.argv or "--trap-barbie" in sys.argv:
         from .themes.appearance import apply_theme, settings
         apply_theme(app, "george_foreman", settings())
+    if "--art-deco" in sys.argv:
+        from .themes.appearance import apply_theme, settings
+        apply_theme(app, "art_deco", settings())
     if "--no-splash" in sys.argv:
         window = Window()
         window.show()
         return app.exec()
-    splash = Splash()
-    splash.show()
-    window = Window()
-    if splash.grill is not None:
-        splash.grill.setValue(100)
-
-    def finish():
-        window.show()
-        splash.close()
-
-    QTimer.singleShot(2100 if is_foreman() else 1150, finish)
-    return app.exec()
+    from .themes.atelier_splash import launch_splash
+    return launch_splash(app, Splash, Window)
 
 
 if __name__ == "__main__":

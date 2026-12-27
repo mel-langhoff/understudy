@@ -1,0 +1,32 @@
+[
+  {
+    "path": "understudy2/app.py",
+    "original": "8be86b225fe8c8936e47958f40a8fdb851591b5a1b7974c80a487553b1a2eac8",
+    "installed": "a6415af9090e0d78ffd44302fc430ddabe9346212732d63727b9133e6cecca12"
+  },
+  {
+    "path": "understudy2/themes/appearance.py",
+    "original": "9717e6200f6dfb3f8174bc5557289c7dbb181d5d918a6762ffd003058f81571c",
+    "installed": "60d347530f5e32dda8917d8a85cff78d24b4c8ef1e63130e4af9b4fb9f0bc27c"
+  },
+  {
+    "path": "understudy2/themes/trap_alphonse.py",
+    "original": null,
+    "installed": "6749459f527c15e0d7d31705b079ba156b34e2463f59ab825f7f6a3fe5c1ef6e"
+  },
+  {
+    "path": "understudy2/themes/graphics/alphonse_trap/chair.png",
+    "original": null,
+    "installed": "163e48ebfd21d8990ac360633ab6870dae7c7c6c424daff455fa78e509e698e1"
+  },
+  {
+    "path": "understudy2/themes/graphics/alphonse_trap/escalade.gif",
+    "original": null,
+    "installed": "b78dc2d6fca47796b9f61d31e6536c78b37df2f8e407c63f8e513579193fcbc8"
+  },
+  {
+    "path": "understudy2/themes/graphics/alphonse_trap/escalade.png",
+    "original": null,
+    "installed": "af992dbd63889a53740546acd32e82032d7cd796e9b43a6d8d9d0f1871e85964"
+  }
+]
