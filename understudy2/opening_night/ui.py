@@ -377,6 +377,14 @@ class QueueDialog(QDialog):
                     break
                 img=d.result_image
                 tmp=folder/"result.tmp.png"; img.save(tmp); tmp.replace(folder/"result.png")
+                # Export completed batch image to accessible folder.
+                import re
+                output = Path.home() / "Documents" / "Understudy" / "Batch Output"
+                output.mkdir(parents=True, exist_ok=True)
+                name = re.sub(r"[^a-zA-Z0-9_-]+", "_", r["name"]).strip("_")
+                destination = output / f"{name}_{job[:8]}.png"
+                img.save(destination)
+
                 self.queue.save(job,status="complete",message="Saved result",review=review.evaluate(img,load_image(folder/"source.png")),
                                 prompt_id=d.prompt_id,worker_seed=d.sampler_seed)
             except Exception as exc:

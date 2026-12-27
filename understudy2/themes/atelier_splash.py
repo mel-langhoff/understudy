@@ -4,21 +4,31 @@ from PySide6.QtGui import QMovie,QPixmap
 from PySide6.QtWidgets import QDialog,QFrame,QLabel,QVBoxLayout,QProgressBar,QPushButton
 from .atelier_style import ASSETS
 from .appearance import is_foreman
+from .atelier_pet import PetState
 
 def build_splash(splash,preview=False):
-    splash.setFixedSize(540,465)
+    pink=is_foreman()
+    motion=PetState().flag('motion')
+    if pink:splash.setFixedSize(540,465)
+    else:splash.setFixedSize(600,525)
     lay=QVBoxLayout(splash);lay.setContentsMargins(10,10,10,10)
     card=QFrame();card.setObjectName("atelierCard");box=QVBoxLayout(card);box.setContentsMargins(16,10,16,10)
     lay.addWidget(card)
     title=QLabel("Understudy");title.setObjectName("atelierTitle");title.setAlignment(Qt.AlignmentFlag.AlignCenter);box.addWidget(title)
-    art=QLabel();art.setAlignment(Qt.AlignmentFlag.AlignCenter);art.setMinimumHeight(300);box.addWidget(art,1)
+    art=QLabel();art.setAlignment(Qt.AlignmentFlag.AlignCenter);art.setMinimumHeight(300 if pink else 355);box.addWidget(art,1)
+    if not pink:art.setObjectName("atelierEntranceArt")
     if is_foreman():
         movie=QMovie(str(ASSETS/"escalade.gif"))
-        if movie.isValid():
+        if motion and movie.isValid():
             movie.setScaledSize(QSize(300,300));art.setMovie(movie);splash._atelier_movie=movie;movie.start()
         else:art.setPixmap(QPixmap(str(ASSETS/"escalade.png")).scaled(300,300,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
     else:
-        art.setPixmap(QPixmap(str(ASSETS/"classic.png")).scaled(300,300,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
+        movie=QMovie(str(ASSETS/"alphonse_camera_wave.gif"))
+        if motion and movie.isValid():
+            movie.setScaledSize(QSize(290,290));art.setMovie(movie)
+            splash._atelier_camera_movie=movie;movie.start()
+        else:
+            art.setPixmap(QPixmap(str(ASSETS/"classic.png")).scaled(300,300,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
     caption=QLabel("Places, darling! Alphonse is pulling up." if is_foreman() else "Places, darling. The curtain is rising.")
     caption.setAlignment(Qt.AlignmentFlag.AlignCenter);box.addWidget(caption)
     splash.grill=QProgressBar();splash.grill.setRange(0,0 if not preview else 100)
@@ -29,6 +39,7 @@ def build_splash(splash,preview=False):
 
 def stop_movie(splash):
     if hasattr(splash,"_atelier_movie"):splash._atelier_movie.stop()
+    if hasattr(splash,"_atelier_camera_movie"):splash._atelier_camera_movie.stop()
 
 def preview_entrance(parent):
     d=QDialog(parent);d.setWindowTitle("Entrance preview")
@@ -47,5 +58,12 @@ def launch_splash(app,Splash,Window):
         if shown:return
         shown=True;stop_movie(splash);window.show();splash.close()
     splash._atelier_skip.clicked.connect(finish)
-    QTimer.singleShot(1250 if is_foreman() else 250,finish)
+    if hasattr(splash,"_atelier_camera_movie"):
+        # Once the real window is ready, let the greeting play once. Open workspace
+        # remains enabled so the user can skip without waiting.
+        movie=splash._atelier_camera_movie
+        movie.stop();movie.jumpToFrame(0);movie.start()
+        delay=2560
+    else:delay=1250 if is_foreman() and PetState().flag('motion') else 250
+    QTimer.singleShot(delay,finish)
     return app.exec()

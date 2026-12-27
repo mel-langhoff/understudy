@@ -1,13 +1,142 @@
 """Shared Understudy Studio presentation; all work delegates to existing slots."""
 from pathlib import Path
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QPixmap
+import math
+import time
+from PySide6.QtCore import Qt,QEvent,QRectF,QTimer,QPointF
+from PySide6.QtGui import QPixmap,QPainter,QColor,QPen,QCursor,QLinearGradient,QPolygonF
 from PySide6.QtWidgets import (
     QWidget,QFrame,QLabel,QPushButton,QVBoxLayout,QHBoxLayout,QGridLayout,
     QScrollArea,QSplitter,QCheckBox,QSlider,QComboBox,QSpinBox,QStackedWidget,
     QButtonGroup,QToolButton,QSizePolicy
 )
 from .iced_studio import GlassView, print_stencil
+from .atelier_pet import PetState,install_observers,notify
+
+class StageCurtain(QWidget):
+    """A brief decorative reveal, mouse-transparent and never a progress indicator."""
+    def __init__(self,parent):
+        super().__init__(parent)
+        self.setObjectName("atelierTransparent")
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self.hide();self.started=0
+    def paintEvent(self,event):
+        t=min(1,max(0,(time.monotonic()-self.started)/.75))
+        width=self.width()*.5*(1-t)*(1-t)
+        if width<1:return
+        p=QPainter(self)
+        for x in (0,self.width()-width):
+            grad=QLinearGradient(x,0,x+width,0)
+            for i in range(13):
+                grad.setColorAt(i/12,QColor("#761C36" if i%2 else "#2B0D20"))
+            p.fillRect(QRectF(x,0,width,self.height()),grad)
+            p.fillRect(QRectF(x,0,width,3),QColor("#DAB66E"))
+            p.fillRect(QRectF(x,self.height()-3,width,3),QColor("#DAB66E"))
+        p.end()
+
+class TheatreStage(QFrame):
+    """Presentation-only proscenium around the existing canvas stack."""
+    def __init__(self,parent=None):
+        super().__init__(parent)
+        self.setObjectName("atelierTransparent")
+        self.setFrameShape(QFrame.Shape.NoFrame)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding,QSizePolicy.Policy.Expanding)
+        self._stage_layout=QVBoxLayout(self)
+        self._stage_layout.setSpacing(0)
+        self._stage_layout.setContentsMargins(0,0,0,0)
+        from .atelier_style import ASSETS
+        self._stage_pix=QPixmap(str(ASSETS/"theatre_proscenium.png"))
+        self._trap_pix=QPixmap(str(ASSETS/"trap_marquee.png"))
+        self._walking=[QPixmap(str(ASSETS/name)) for name in ("chair.png","classic.png")]
+        self._curtain=StageCurtain(self)
+        self._timer=QTimer(self);self._timer.setInterval(100);self._timer.timeout.connect(self._tick)
+        self._prefs={}
+        self._shown_once=False
+        self._sync_theme();self.refresh_preferences()
+    def _is_art_deco(self):
+        from .appearance import is_foreman
+        return not is_foreman()
+    def refresh_preferences(self):
+        state=PetState()
+        self._prefs={k:state.flag(k) for k in ("motion","lights","roam","cursor","curtains")}
+        if not self._prefs["motion"] or not self._prefs["curtains"]:self._curtain.hide()
+        self._schedule()
+        # Cursor is deliberately assigned to this frame only, not globally.
+        if self._prefs["cursor"]:
+            pix=QPixmap(28,28);pix.fill(Qt.GlobalColor.transparent)
+            painter=QPainter(pix);painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setPen(QPen(QColor("#2B0D20"),1.5))
+            painter.setBrush(QColor("#F9D98C" if self._is_art_deco() else "#FF59B1"))
+            painter.drawPolygon(QPolygonF([QPointF(2,2),QPointF(21,12),QPointF(12,15),QPointF(8,25)]))
+            painter.end();self.setCursor(QCursor(pix,2,2))
+        else:self.unsetCursor()
+        self.update()
+    def _schedule(self):
+        if self.isVisible() and self._prefs.get("motion") and (self._prefs.get("lights") or self._prefs.get("roam") or self._curtain.isVisible()):
+            if not self._timer.isActive():self._timer.start()
+        else:self._timer.stop()
+    def _tick(self):
+        if self._curtain.isVisible():
+            if time.monotonic()-self._curtain.started>=.75:self._curtain.hide();self._schedule()
+            else:self._curtain.update()
+        self.update()
+    def reveal(self):
+        if self._is_art_deco() and self.isVisible() and self._prefs.get("motion") and self._prefs.get("curtains"):
+            self._curtain.setGeometry(self.rect().marginsRemoved(self._stage_layout.contentsMargins()))
+            self._curtain.started=time.monotonic();self._curtain.raise_();self._curtain.show()
+            self._schedule()
+    def _sync_theme(self):
+        if not hasattr(self,"_curtain"):return
+        if self._is_art_deco():
+            side=min(78,max(16,round(self.width()*.077)))
+            top=min(96,max(24,round(self.height()*.15)))
+            bottom=min(52,max(15,round(self.height()*.077)))
+        else:
+            side=min(60,max(18,round(self.width()*.075)))
+            top=min(60,max(17,round(self.height()*.102)))
+            bottom=min(54,max(16,round(self.height()*.088)))
+            self._curtain.hide()
+        margins=(side,top,side,bottom)
+        m=self._stage_layout.contentsMargins()
+        if (m.left(),m.top(),m.right(),m.bottom())!=margins:self._stage_layout.setContentsMargins(*margins)
+        self._curtain.setGeometry(self.rect().marginsRemoved(self._stage_layout.contentsMargins()))
+        self.update()
+    def changeEvent(self,event):
+        super().changeEvent(event)
+        if event.type()==QEvent.Type.StyleChange and hasattr(self,"_curtain"):
+            QTimer.singleShot(0,self._sync_theme)
+    def resizeEvent(self,event):
+        super().resizeEvent(event);self._sync_theme()
+    def showEvent(self,event):
+        super().showEvent(event);self._sync_theme();self.refresh_preferences()
+        if not self._shown_once:
+            self._shown_once=True
+            QTimer.singleShot(0,self.reveal)
+    def hideEvent(self,event):
+        self._timer.stop();self._curtain.hide();super().hideEvent(event)
+    def paintEvent(self,event):
+        super().paintEvent(event)
+        art=self._is_art_deco()
+        pix=self._stage_pix if art else self._trap_pix
+        if pix.isNull():return
+        p=QPainter(self);p.setRenderHints(QPainter.RenderHint.SmoothPixmapTransform|QPainter.RenderHint.Antialiasing)
+        p.drawPixmap(QRectF(self.rect()),pix,QRectF(pix.rect()))
+        m=self._stage_layout.contentsMargins()
+        t=time.monotonic()
+        if self._prefs.get("motion") and self._prefs.get("lights"):
+            p.setPen(Qt.PenStyle.NoPen)
+            for i in range(11):
+                c=QColor("#FFD998" if art else "#FF97EA")
+                c.setAlpha(int(45+70*(1+math.sin(t*3+i*.85))))
+                p.setBrush(c)
+                x=m.left()+10+i*max(1,self.width()-2*m.left()-20)/10
+                p.drawEllipse(QPointF(x,m.top()*.34),2.8,2.8)
+        if self._prefs.get("motion") and self._prefs.get("roam"):
+            bird=self._walking[int(art)];h=min(40,max(0,m.bottom()-3))
+            if not bird.isNull() and h>5:
+                w=h*bird.width()/bird.height();pos=(t%14)/7
+                x=m.left()+max(0,self.width()-2*m.left()-w)*(pos if pos<=1 else 2-pos)
+                p.drawPixmap(QRectF(x,self.height()-h-1,w,h),bird,QRectF(bird.rect()))
+        p.end()
 
 def frame(name="atelierCard"):
     f=QFrame();f.setObjectName(name);return f
@@ -60,16 +189,18 @@ def compact_window(w,logo_path):
         b.show();b.setMinimumHeight(30);h.setStretchFactor(b,0)
     w.local_label.hide();w.new_button.setText("+ New")
     if hasattr(w,"alphonse"):w.alphonse.refresh()
+    for stage in w.findChildren(TheatreStage):stage._sync_theme();stage.refresh_preferences()
     h.invalidate()
 
 def build_workspace(s,Canvas,open_lab,generate_for_studio,add_eraser_buttons,add_tools,connect_size):
     """Build once, regardless of theme. Preserve Studio's expected widget names."""
+    install_observers(s)
     s._built_iced=False
     s.iced_glass=s.iced_stack=None
     outer=QVBoxLayout(s);outer.setContentsMargins(5,5,5,5);outer.setSpacing(5)
     main=QSplitter(Qt.Orientation.Horizontal);main.setChildrenCollapsible(False)
     outer.addWidget(main,1)
-    shell=frame("atelierRail");shell.setMinimumWidth(208);shell.setMaximumWidth(340)
+    shell=frame("atelierRail");shell.setProperty("stageRole","wings");shell.setMinimumWidth(208);shell.setMaximumWidth(340)
     shell_box=column(shell,7,5)
     title=frame();title_box=column(title,8,2)
     title_box.addWidget(heading("Your project"));title_box.addWidget(muted("Import → Create → Refine → Export"))
@@ -83,7 +214,11 @@ def build_workspace(s,Canvas,open_lab,generate_for_studio,add_eraser_buttons,add
     # Background tools are the original callbacks, not replacements.
     add_eraser_buttons(s,imp,button)
     create=section(left,"2  Create")
-    create.addWidget(button("Create stencil",lambda:open_lab(s),True))
+    def enter_lab():
+        notify(s,"lab_opened")
+        from ..director8.ui import launch_for_studio
+        return launch_for_studio(s,fresh=True)
+    create.addWidget(button("Create stencil",enter_lab,True))
     package=Path(__file__).resolve().parents[1]
     if (package/"costumes/gallery.py").is_file():
         def costumes():
@@ -113,7 +248,7 @@ def build_workspace(s,Canvas,open_lab,generate_for_studio,add_eraser_buttons,add
         refine.addWidget(button("Finishing Room",finish))
     advanced,s.advanced_body,more=disclosure("Advanced tools",left)
     s.advanced_toggle=advanced
-    more.addWidget(button("Quick generation / Portrait Lab",lambda:generate_for_studio(s)))
+    # Retired Portrait Lab: no second generation route.
     more.addWidget(button("Copy photo to editor",s.copy_photo))
     grid=QGridLayout();grid.setSpacing(4)
     for i,(title,key) in enumerate([("Crop","crop"),("Rotate","rotate"),("Mirror","mirror"),("Invert","invert"),("Thicker","bold"),("Thinner","thin")]):
@@ -130,19 +265,23 @@ def build_workspace(s,Canvas,open_lab,generate_for_studio,add_eraser_buttons,add
     # Central canvas. The original and result objects never get recreated on theme switch.
     center=QWidget();center_box=column(center,1,6);center.setMinimumWidth(300)
     main.addWidget(center);main.setStretchFactor(0,0);main.setStretchFactor(1,1);main.setSizes([240,780])
-    toolbar=frame();bar=QHBoxLayout(toolbar);bar.setContentsMargins(5,4,5,4);bar.setSpacing(4)
+    toolbar=frame();toolbar.setProperty("stageRole","toolbar");bar=QHBoxLayout(toolbar);bar.setContentsMargins(5,4,5,4);bar.setSpacing(4)
     tools_toggle=QPushButton("Tools");tools_toggle.setCheckable(True);tools_toggle.setChecked(True)
     tools_toggle.toggled.connect(shell.setVisible);bar.addWidget(tools_toggle)
     modes=QButtonGroup(center);modes.setExclusive(True);s.canvas_modes={}
     for name in ("Original","Stencil","Compare","Glass"):
         b=QPushButton(name);b.setCheckable(True);modes.addButton(b);s.canvas_modes[name]=b;bar.addWidget(b)
     bar.addStretch();center_box.addWidget(toolbar)
-    stack=QStackedWidget();center_box.addWidget(stack,1)
+    stage=TheatreStage(center);center_box.addWidget(stage,1)
+    stack=QStackedWidget();stage._stage_layout.addWidget(stack,1)
     image_split=QSplitter(Qt.Orientation.Horizontal);image_split.setChildrenCollapsible(False);stack.addWidget(image_split)
     class ResultCanvas(Canvas):
         def set_image(self,im):
             existed=bool(getattr(self,"_has_result",False));super().set_image(im);self._has_result=im is not None
-            if im is not None and not existed and hasattr(s,"_atelier_set_view"):s._atelier_set_view("Stencil")
+            if im is not None and not existed and hasattr(s,"_atelier_set_view"):
+                s._atelier_set_view("Stencil")
+                if not getattr(s,"_cabaret_seen_stencil",False):
+                    s._cabaret_seen_stencil=True;notify(s,"stencil")
     s.original=Canvas("Drop a photograph here")
     s.result=ResultCanvas("Create or import a stencil")
     cards=[]
@@ -180,7 +319,7 @@ def build_workspace(s,Canvas,open_lab,generate_for_studio,add_eraser_buttons,add
     s._atelier_set_view=select
     for name,b in s.canvas_modes.items():b.clicked.connect(lambda checked=False,n=name:select(n))
     select("Compare" if s.project.stencil is not None else "Original")
-    footer=frame();foot=QHBoxLayout(footer);foot.setContentsMargins(6,4,6,4)
+    footer=frame();footer.setProperty("stageRole","footer");foot=QHBoxLayout(footer);foot.setContentsMargins(6,4,6,4)
     for title,fn in [("Undo",s.undo),("Redo",s.redo),("Fit",s.fit)]:
         foot.addWidget(button(title,fn))
     foot.addStretch();center_box.addWidget(footer)
