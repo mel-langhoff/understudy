@@ -288,6 +288,8 @@ class Studio(QWidget):
                 self.preview.save(
                     p if p.lower().endswith(".png") else p + ".png", "PNG"
                 )
+                from .themes.atelier_reactions import studio_react
+                studio_react(self,'export_png')
             except Exception as e:
                 self.message(str(e))
 
@@ -303,6 +305,8 @@ class Studio(QWidget):
                 export_pdf(
                     self.preview, p if p.lower().endswith(".pdf") else p + ".pdf", w, h
                 )
+                from .themes.atelier_reactions import studio_react
+                studio_react(self,'export_pdf')
             except Exception as e:
                 self.message(str(e))
 
@@ -334,187 +338,8 @@ class Studio(QWidget):
             return False
 
 
-class LayerPreview(QWidget):
-    def __init__(self):
-        super().__init__()
-        self.layers = []
-        self.angle = 35
-        self.spacing = 3.175
-        self.glow = True
-        self.setMinimumSize(340, 350)
-
-    def paintEvent(self, event):
-        p = QPainter(self)
-        p.setRenderHint(QPainter.RenderHint.Antialiasing)
-        p.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
-        p.fillRect(self.rect(), QColor("#101418"))
-        n = len(self.layers)
-        if not n:
-            p.setPen(QColor("#B8D4DA"))
-            p.drawText(
-                self.rect(),
-                Qt.AlignmentFlag.AlignCenter,
-                "Add individual engraving panes.",
-            )
-            return
-        theta = math.radians(self.angle)
-        s = min(
-            (self.width() - 90)
-            / (
-                4 * math.cos(theta)
-                + max(0, n - 1) * self.spacing / 25.4 * math.sin(theta)
-                + 0.8
-            ),
-            (self.height() - 100) / 7,
-        )
-        h = 6 * s
-        w = 4 * s * math.cos(theta)
-        slant = 0.36 * w * math.sin(theta)
-        dx = self.spacing / 25.4 * s * math.sin(theta)
-        dy = -dx * 0.32
-        total = w + max(0, n - 1) * dx
-        x = (self.width() - total) / 2
-        y = (self.height() - h) / 2
-        # Orthographic, transparent pane approximation.
-        base = QPolygonF(
-            [
-                QPointF(x - 18, y + h + 18),
-                QPointF(x + w + 20, y + h + slant / 2 + 18),
-                QPointF(x + total + 24, y + h + max(0, n - 1) * dy + slant / 2 + 5),
-                QPointF(x + max(0, n - 1) * dx - 12, y + h + max(0, n - 1) * dy + 2),
-            ]
-        )
-        p.setBrush(QColor("#43311C"))
-        p.setPen(QPen(QColor("#BE9659"), 2))
-        p.drawPolygon(base)
-        for i in reversed(range(n)):
-            im = self.layers[i][1]
-            x0 = x + i * dx
-            y0 = y + i * dy
-            p.save()
-            p.translate(x0, y0)
-            p.shear(0, slant / (w or 1))
-            p.setBrush(QColor(38, 175, 194, 20))
-            p.setPen(QPen(QColor(99, 225, 235, 130), 1.2))
-            p.drawRect(QRectF(0, 0, w, h))
-            p.drawPixmap(QRectF(0, 0, w, h), im, QRectF(im.rect()))
-            if self.glow:
-                p.setPen(QPen(QColor("#3CF5DC"), 2))
-                p.drawLine(QPointF(0, h), QPointF(w, h))
-            p.restore()
-        p.setPen(QColor("#FFE2A1"))
-        p.drawText(
-            18, 26, f"{n} PANES   /   4 × 6 in   /   {self.spacing:.2f} mm spacing"
-        )
 
 
-class LayerLab(QWidget):
-    def __init__(self):
-        super().__init__()
-        self.layers = []
-        layout = QHBoxLayout(self)
-        left = panel()
-        left.setFixedWidth(255)
-        v = QVBoxLayout(left)
-        v.addWidget(label("PANE STACK", "heading"))
-        v.addWidget(label("Front to back"))
-        self.list = QListWidget()
-        v.addWidget(self.list, 1)
-        v.addWidget(button("Import engraving panes", self.add, True))
-        v.addWidget(button("Add blank pane", self.blank))
-        row = QHBoxLayout()
-        row.addWidget(button("↑ Up", lambda: self.move(-1)))
-        row.addWidget(button("↓ Down", lambda: self.move(1)))
-        v.addLayout(row)
-        v.addWidget(button("Remove pane", self.remove))
-        v.addWidget(label("Viewing angle"))
-        self.angle = QSlider(Qt.Orientation.Horizontal)
-        self.angle.setRange(0, 70)
-        self.angle.setValue(35)
-        v.addWidget(self.angle)
-        v.addWidget(label("Pane spacing (mm)"))
-        self.spacing = QDoubleSpinBox()
-        self.spacing.setDecimals(3)
-        self.spacing.setRange(1, 30)
-        self.spacing.setSingleStep(0.125)
-        self.spacing.setValue(3.175)
-        v.addWidget(self.spacing)
-        self.glow = QCheckBox("LED edge preview")
-        self.glow.setChecked(True)
-        v.addWidget(self.glow)
-        v.addWidget(button("Export preview PNG", self.export))
-        layout.addWidget(left)
-        right = QVBoxLayout()
-        right.addWidget(label("LAYER LAB  /  TRANSPARENT PANE PREVIEW", "heading"))
-        self.preview = LayerPreview()
-        right.addWidget(self.preview, 1)
-        right.addWidget(
-            label(
-                "Approximate 3D composition • white is transparent; dark ink becomes light etching."
-            )
-        )
-        layout.addLayout(right, 1)
-        self.angle.valueChanged.connect(self.refresh_preview)
-        self.spacing.valueChanged.connect(self.refresh_preview)
-        self.glow.toggled.connect(self.refresh_preview)
-
-    def add(self):
-        paths, _ = QFileDialog.getOpenFileNames(self, "Import panes", "", FILTER)
-        for path in paths:
-            try:
-                self.add_image(Path(path).stem, load_image(path))
-            except Exception as e:
-                QMessageBox.warning(self, "Import failed", str(e))
-
-    def add_image(self, name, im):
-        if len(self.layers) >= 20:
-            return
-        mask = ImageOps.invert(im.convert("L"))
-        mask = ImageOps.contain(mask, (480, 720))
-        canvas = Image.new("L", (480, 720))
-        canvas.paste(mask, ((480 - mask.width) // 2, (720 - mask.height) // 2))
-        ink = Image.new("RGBA", canvas.size, (232, 255, 252, 0))
-        ink.putalpha(canvas)
-        self.layers.append((name, pixmap(ink)))
-        self.refresh()
-
-    def blank(self):
-        self.add_image(
-            f"Blank pane {len(self.layers)+1}", Image.new("RGB", (400, 600), "white")
-        )
-
-    def move(self, d):
-        i = self.list.currentRow()
-        j = i + d
-        if 0 <= i < len(self.layers) and 0 <= j < len(self.layers):
-            self.layers[i], self.layers[j] = self.layers[j], self.layers[i]
-            self.refresh()
-            self.list.setCurrentRow(j)
-
-    def remove(self):
-        i = self.list.currentRow()
-        if 0 <= i < len(self.layers):
-            self.layers.pop(i)
-            self.refresh()
-
-    def refresh(self):
-        self.list.clear()
-        self.list.addItems([name for name, _ in self.layers])
-        self.refresh_preview()
-
-    def refresh_preview(self, *args):
-        self.preview.layers = self.layers
-        self.preview.angle = self.angle.value()
-        self.preview.spacing = self.spacing.value()
-        self.preview.glow = self.glow.isChecked()
-        self.preview.update()
-
-    def export(self):
-        p, _ = QFileDialog.getSaveFileName(
-            self, "Save layer preview", "layers.png", "PNG (*.png)"
-        )
-        if p:
-            self.preview.grab().save(p if p.endswith(".png") else p + ".png", "PNG")
 
 
 class Window(QMainWindow):
@@ -559,7 +384,7 @@ class Window(QMainWindow):
         h.addLayout(brand)
         h.addSpacing(8)
         self.studio_button = button("The Studio", lambda: self.show_page(0))
-        self.layer_button = button("Layer Lab", lambda: self.show_page(1))
+        self.layer_button = button("Fourth Wall", lambda: self.show_page(1))
         from .opening_night.ui import open_queue, director
         self.batch_button = button("Batch", lambda: open_queue(self))
         self.gallery_button = button("Gallery", lambda: open_gallery(self))
@@ -590,7 +415,8 @@ class Window(QMainWindow):
         self.tabs.tabCloseRequested.connect(self.close_tab)
         pv.addWidget(self.tabs)
         self.stack.addWidget(page)
-        self.lab = LayerLab()
+        from .fourth_wall_page import FourthWallPage
+        self.lab = FourthWallPage()
         self.stack.addWidget(self.lab)
         file = self.menuBar().addMenu("File")
         for title, shortcut, fn in [
@@ -598,7 +424,7 @@ class Window(QMainWindow):
             ("Open project", "Ctrl+O", self.open_project),
             ("Save project", "Ctrl+S", self.save_project),
             ("Save project as", "Ctrl+Shift+S", lambda: self.save_project(True)),
-            ("Send current stencil to Layer Lab", "", self.send_layer),
+            ("Send current stencil to Fourth Wall", "", self.send_layer),
         ]:
             action = QAction(title, self)
             action.triggered.connect(fn)
@@ -632,6 +458,8 @@ class Window(QMainWindow):
         self.stack.setCurrentIndex(i)
         self.studio_button.setChecked(i == 0)
         self.layer_button.setChecked(i == 1)
+        from .themes.atelier_reactions import window_react
+        window_react(self,'opening_tools')
 
     def add_project(self, p):
         widget = Studio(p)
@@ -641,6 +469,8 @@ class Window(QMainWindow):
             lambda name: self.tabs.setTabText(self.tabs.indexOf(widget), name)
         )
         self.show_page(0)
+        from .themes.atelier_reactions import window_react
+        window_react(self,'opened')
         return widget
 
     def new_project(self):
@@ -659,10 +489,14 @@ class Window(QMainWindow):
         return self.tabs.currentWidget()
 
     def save_project(self, as_new=False):
+        if self.stack.currentWidget() is self.lab:
+            return self.lab.save(as_new)
         if self.stack.currentIndex() == 0 and self.current():
             self.current().save(as_new)
 
     def open_project(self):
+        if self.stack.currentWidget() is self.lab:
+            return self.lab.open_file()
         p, _ = QFileDialog.getOpenFileName(
             self, "Open project", "", "Understudy (*.understudy)"
         )
@@ -676,6 +510,8 @@ class Window(QMainWindow):
         c = self.current()
         if c and c.preview is not None:
             self.lab.add_image(c.project.name, c.preview)
+            self.show_page(1)
+        else:
             self.show_page(1)
 
     def confirm(self, w):
@@ -702,6 +538,9 @@ class Window(QMainWindow):
                 self.new_project()
 
     def closeEvent(self, e):
+        if not self.lab.confirm():
+            e.ignore()
+            return
         for i in range(self.tabs.count()):
             if not self.confirm(self.tabs.widget(i)):
                 e.ignore()

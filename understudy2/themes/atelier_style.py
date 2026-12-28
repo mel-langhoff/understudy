@@ -1,8 +1,12 @@
 """One layout, two palettes. All assets are packaged beside the module."""
 from pathlib import Path
+from .atelier_beach import BEACH_PALETTE,palette_css
+from .atelier_cottage import COTTAGE_PALETTE,cottage_css
 
 ASSETS = Path(__file__).resolve().parent / "atelier_assets"
 PALETTES = {
+    "cottagecore": COTTAGE_PALETTE,
+    "beach_day": BEACH_PALETTE,
     "art_deco": dict(bg="#160F12", panel="#28191C", raised="#392226", text="#FFF0D9",
                      muted="#D2BDA7", accent="#E6BE74", ink="#321610", hover="#F6D99C",
                      border="#937044", focus="#FFE2A1", field="#302326", field_text="#FFF0D9",
@@ -18,7 +22,7 @@ def stylesheet(name):
     pink=name=="george_foreman"
     shell = f'background-color:{p["panel"]};'
     if pink:
-        shell += f'background-image:url("{(ASSETS / "leopard.jpg").as_posix()}");background-repeat:repeat;'
+        shell += f'border-image:url("{(ASSETS / "leopard_large.jpg").as_posix()}") 0 0 0 0 repeat repeat;'
     control_bg=p["field"] if pink else p["raised"]
     control_text=p["field_text"] if pink else p["text"]
     base = f"""
@@ -64,11 +68,14 @@ def stylesheet(name):
     QToolTip {{background:{p['panel']};color:{p['text']};border:1px solid {p['border']};}}
     """
 
+    if name=="beach_day":return base+palette_css()
+    if name=="cottagecore":return base+cottage_css()
     if pink:
-        leopard=(ASSETS/"leopard.jpg").as_posix()
+        leopard=(ASSETS/"leopard_large.jpg").as_posix()
         return base + f"""
+        QScrollArea#atelierRailScroll,QWidget#atelierRailViewport {{background:transparent;border:none;}}
         QFrame#header,QFrame[stageRole="toolbar"],QFrame[stageRole="footer"] {{
-            background-color:#4D143E;background-image:url("{leopard}");background-repeat:repeat;
+            background-color:#4D143E;border-image:url("{leopard}") 0 0 0 0 repeat repeat;
             border:2px solid #DAB66E;border-radius:5px;
         }}
         QLabel#brand {{background:#3B1034;color:#FFD1E9;padding:4px 7px;border:1px solid #EABF75;border-radius:5px;}}

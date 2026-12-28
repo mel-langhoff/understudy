@@ -25,7 +25,35 @@ BASE="Create professional black ink stencil artwork. Preserve the source subject
 def digest(path):
     with Path(path).open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def write(path,obj):
-    path=Path(path);tmp=path.with_suffix(".tmp");tmp.write_text(json.dumps(obj,indent=2,ensure_ascii=False),encoding="utf8");tmp.replace(path)
+    import os
+    import time
+    import uuid
+
+    path = Path(path)
+    tmp = path.with_name(
+        f".{path.name}.{uuid.uuid4().hex}.tmp"
+    )
+
+    tmp.write_text(
+        json.dumps(obj, indent=2, ensure_ascii=False),
+        encoding="utf8"
+    )
+
+    try:
+        for attempt in range(40):
+            try:
+                os.replace(tmp, path)
+                break
+            except PermissionError:
+                if attempt == 39:
+                    raise
+                time.sleep(0.1)
+    finally:
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
+
 def load_image(path):
     with Image.open(path) as im:
         im=ImageOps.exif_transpose(im).convert("RGBA");white=Image.new("RGBA",im.size,"white");white.alpha_composite(im);return white.convert("RGB")

@@ -7,28 +7,34 @@ from .appearance import is_foreman
 from .atelier_pet import PetState
 
 def build_splash(splash,preview=False):
+    from .atelier_beach import is_beach,build_beach_splash
+    from .atelier_cottage import is_cottage
+    from .atelier_cinema import entrance_available,build_entrance
+    if is_cottage() and entrance_available("cottage"):return build_entrance(splash,"cottage",preview)
+    if is_beach() and entrance_available("beach"):return build_entrance(splash,"beach",preview)
+    if is_beach():return build_beach_splash(splash,preview)
     pink=is_foreman()
     motion=PetState().flag('motion')
-    if pink:splash.setFixedSize(540,465)
-    else:splash.setFixedSize(600,525)
+    if pink:splash.setFixedSize(650,565)
+    else:splash.setFixedSize(690,605)
     lay=QVBoxLayout(splash);lay.setContentsMargins(10,10,10,10)
     card=QFrame();card.setObjectName("atelierCard");box=QVBoxLayout(card);box.setContentsMargins(16,10,16,10)
     lay.addWidget(card)
     title=QLabel("Understudy");title.setObjectName("atelierTitle");title.setAlignment(Qt.AlignmentFlag.AlignCenter);box.addWidget(title)
-    art=QLabel();art.setAlignment(Qt.AlignmentFlag.AlignCenter);art.setMinimumHeight(300 if pink else 355);box.addWidget(art,1)
+    art=QLabel();art.setAlignment(Qt.AlignmentFlag.AlignCenter);art.setMinimumHeight(405 if pink else 435);box.addWidget(art,1)
     if not pink:art.setObjectName("atelierEntranceArt")
     if is_foreman():
         movie=QMovie(str(ASSETS/"escalade.gif"))
         if motion and movie.isValid():
-            movie.setScaledSize(QSize(300,300));art.setMovie(movie);splash._atelier_movie=movie;movie.start()
-        else:art.setPixmap(QPixmap(str(ASSETS/"escalade.png")).scaled(300,300,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
+            movie.setScaledSize(QSize(410,410));art.setMovie(movie);splash._atelier_movie=movie;movie.start()
+        else:art.setPixmap(QPixmap(str(ASSETS/"escalade.png")).scaled(410,410,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
     else:
         movie=QMovie(str(ASSETS/"alphonse_camera_wave.gif"))
         if motion and movie.isValid():
-            movie.setScaledSize(QSize(290,290));art.setMovie(movie)
+            movie.setScaledSize(QSize(420,420));art.setMovie(movie)
             splash._atelier_camera_movie=movie;movie.start()
         else:
-            art.setPixmap(QPixmap(str(ASSETS/"classic.png")).scaled(300,300,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
+            art.setPixmap(QPixmap(str(ASSETS/"classic.png")).scaled(410,410,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
     caption=QLabel("Places, darling! Alphonse is pulling up." if is_foreman() else "Places, darling. The curtain is rising.")
     caption.setAlignment(Qt.AlignmentFlag.AlignCenter);box.addWidget(caption)
     splash.grill=QProgressBar();splash.grill.setRange(0,0 if not preview else 100)
@@ -65,5 +71,16 @@ def launch_splash(app,Splash,Window):
         movie.stop();movie.jumpToFrame(0);movie.start()
         delay=2560
     else:delay=1250 if is_foreman() and PetState().flag('motion') else 250
+    if getattr(splash,"_beach_entrance",False):delay=1600 if PetState().flag("motion") else 250
+    if getattr(splash,"_cinema_entrance",False):
+        art=getattr(splash,"_cinema_art",None)
+        delay=1600 if art is not None and art.motion else 250
+        # Once startup is complete, give the optional gardening movie one play.
+        # Open workspace is already enabled; this delay is always skippable.
+        if getattr(splash,"_cinema_theme",None)=="cottage" and art is not None and art.motion and art.clip:
+            import time
+            art.start=time.monotonic()
+            art.update()
+            delay=min(3200,round(art.clip.total*1000))
     QTimer.singleShot(delay,finish)
     return app.exec()

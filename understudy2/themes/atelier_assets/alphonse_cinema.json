@@ -1,0 +1,474 @@
+{
+  "version": 1,
+  "clips": {
+    "deco_tea": {
+      "file": "al_cinema_deco_tea.gif",
+      "frames": 16,
+      "unique_frames": 16,
+      "duration_ms": 1920,
+      "width": 312,
+      "height": 312,
+      "sha256": "f264d04f08dc1325ef3c4e242d4b6ce35c1ee0d7a4d7baaa388f11bd5a6dc37e"
+    },
+    "trap_rain": {
+      "file": "al_cinema_trap_rain.gif",
+      "frames": 16,
+      "unique_frames": 16,
+      "duration_ms": 1920,
+      "width": 312,
+      "height": 312,
+      "sha256": "38a71094d6e3ff2af4c78ab1039885d8f48dc8b8249c29749c6d9657eb019ed3"
+    },
+    "beach_lemonade": {
+      "file": "al_cinema_beach_lemonade.gif",
+      "frames": 16,
+      "unique_frames": 16,
+      "duration_ms": 1920,
+      "width": 312,
+      "height": 312,
+      "sha256": "7722d82a8cf2f64e3f97fd4432d8cdc53fe620b5a78a7ff9445518dff3d1ce70"
+    },
+    "beach_bounce": {
+      "file": "al_cinema_beach_bounce.gif",
+      "frames": 16,
+      "unique_frames": 16,
+      "duration_ms": 1920,
+      "width": 312,
+      "height": 312,
+      "sha256": "c749d63d0883a6fbc95a3536be46e5335451defd3de4bc8ac1bbcd8412598290"
+    },
+    "beach_swim": {
+      "file": "al_cinema_beach_swim.gif",
+      "frames": 16,
+      "unique_frames": 16,
+      "duration_ms": 1920,
+      "width": 312,
+      "height": 312,
+      "sha256": "cd382f0b5076e2663dfa528faf66685456faf7e03971e1091d65e5afafc764d1"
+    },
+    "cottage_garden": {
+      "file": "al_cinema_cottage_garden.gif",
+      "frames": 16,
+      "unique_frames": 16,
+      "duration_ms": 1920,
+      "width": 312,
+      "height": 312,
+      "sha256": "18e8b0954516ee00a6dd7bdaa4cd3df3f64a069ca6d2f38870fce10466e0243a"
+    },
+    "cottage_tea": {
+      "file": "al_cinema_cottage_tea.gif",
+      "frames": 16,
+      "unique_frames": 16,
+      "duration_ms": 1920,
+      "width": 312,
+      "height": 312,
+      "sha256": "348bd348f3ce66a737a62e01ba0c21b4b72edcea025ad7b6e7d5a25db772113b"
+    },
+    "cottage_knit": {
+      "file": "al_cinema_cottage_knit.gif",
+      "frames": 16,
+      "unique_frames": 16,
+      "duration_ms": 1920,
+      "width": 312,
+      "height": 312,
+      "sha256": "cdef256f594b3e60b1600c895cb22fff2968f47e617c30982a0c08319fc98bb7"
+    },
+    "date": {
+      "file": "al_cinema_date.gif",
+      "frames": 16,
+      "unique_frames": 16,
+      "duration_ms": 1920,
+      "width": 312,
+      "height": 312,
+      "sha256": "5ac2a655f8f5ebe472f7f55281f839e8d0fa5368098d48da3da89a0b2b81242c"
+    },
+    "graduate": {
+      "file": "al_cinema_graduate.gif",
+      "frames": 16,
+      "unique_frames": 16,
+      "duration_ms": 1920,
+      "width": 312,
+      "height": 312,
+      "sha256": "01d127f237c8a809a08fa59fc662d62c5c59d9e1fc8a2f7f9594e16607680603"
+    },
+    "deco_book": {
+      "file": "al_cinema_deco_book.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "952d2f852406f9f1b48e87272c6962aaf1b36f6301e7fdf2fec74d0a7f45041c"
+    },
+    "deco_bonsai": {
+      "file": "al_cinema_deco_bonsai.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "0ef268fe9f6166b088baa0bb038298ef2ce6d0618def62b0848f106e50f4692c"
+    },
+    "deco_paint": {
+      "file": "al_cinema_deco_paint.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "437f880db8c09b183e059174cae0f711ced14786e58fc5d502782060f0ffac60"
+    },
+    "deco_conduct": {
+      "file": "al_cinema_deco_conduct.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "5f935b1ab539cf75a94dfdc9ba51f59f6275622ce7753b07491017bc28043713"
+    },
+    "trap_phone": {
+      "file": "al_cinema_trap_phone.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "ccf401ad143f82bd1b3971dcb78d1026afdab8a9a5721093177d47911749975c"
+    },
+    "trap_cash": {
+      "file": "al_cinema_trap_cash.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "8dd7a936f0bec8c5c0a2a6533f0f913334cf3dc9c238d3d6af036603cc4f1fd1"
+    },
+    "trap_chain": {
+      "file": "al_cinema_trap_chain.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "69a5d526269177c89c69d7f2a60dcda7fc2407bb3f3875deeda3cf895a4c40e7"
+    },
+    "trap_mirror": {
+      "file": "al_cinema_trap_mirror.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "49b1711f0dd091ae8a10ddaa5e22661661dace23d676ba206e06e0e13406176a"
+    },
+    "beach_castle": {
+      "file": "al_cinema_beach_castle.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "bb2b9714c722d77cea05382531059755310bc234b41e862b91e6615c8ffbcdd7"
+    },
+    "beach_shell": {
+      "file": "al_cinema_beach_shell.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "ebce853b3e5f830c264179c191e9be700944d357dc3a14ba0bfd698a58296b93"
+    },
+    "beach_crab": {
+      "file": "al_cinema_beach_crab.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "6a517ccde358b67988b547d083b7b5b4fdcaca9b105f005b6656bf8463642462"
+    },
+    "beach_float": {
+      "file": "al_cinema_beach_float.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "7eb839b629b172da185c62a0537c21bafbbd09d2be39bdad7b743ded526f21af"
+    },
+    "paris": {
+      "file": "al_cinema_paris.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "3674c85500dfbd7bbbd462b8e08c554ebfec027a8d82702e617f497c5c494623"
+    },
+    "tokyo": {
+      "file": "al_cinema_tokyo.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "29f71906b78004e39c97caa2f032fb1bfb192013117513a03c7f6a70fb803fb7"
+    },
+    "cairo": {
+      "file": "al_cinema_cairo.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "bff469da2fcad40104732777e88862759a601059dfeef2fda923559e51f3fad6"
+    },
+    "venice": {
+      "file": "al_cinema_venice.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "e0c8f41af84313ced130367a4a2d7cb8c7653b92f394720e86e44905be563b42"
+    },
+    "halloween": {
+      "file": "al_cinema_halloween.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "18b22b80032f0bccf95ee2896e4b406b877ce8ada1a340f4d3a82f8a3fa92a9d"
+    },
+    "christmas": {
+      "file": "al_cinema_christmas.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "7e00bb255f4a26d34306e95f365188639a2aecf0f25f4f840bad419b7598d2d3"
+    },
+    "dot": {
+      "file": "al_cinema_dot.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "4d91fb5dc002b3f92158357bdd6b47087a96c31b51cbeb8b938034bcdceefa76"
+    },
+    "baby": {
+      "file": "al_cinema_baby.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "4fd5b20c3aef41b37eb2c74b678789add27fe13c6f070f5c781bb017c1de2a72"
+    },
+    "nap": {
+      "file": "al_cinema_nap.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "878c7f8902453d6209809d8cb80eb5a26a356083bab4ec263f8d550834cdf350"
+    },
+    "kiss": {
+      "file": "al_cinema_kiss.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "f7e433d4e81c392f60102a0e67de97cab4e9ec402ab8bc0848b879bcb628d3b1"
+    },
+    "sketch": {
+      "file": "al_cinema_sketch.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "f7483ec94c1378c78871e6e73024c12e6b11fcb8494a5331cc1b75e6bf07b28b"
+    },
+    "cake": {
+      "file": "al_cinema_cake.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "4f88905a9bb2b1d2e7a8027c255a28bcf905aee00d903b71878da4b8a57d13f0"
+    },
+    "deco_idle": {
+      "file": "al_cinema_deco_idle.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "0b5fdff3d0363721ff3b3519b4420841a056c9b99b42f1dd64715746f073f08f"
+    },
+    "trap_idle": {
+      "file": "al_cinema_trap_idle.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "1e6eb5ec69c7295b656ca1e49a863c6b284fc0d3e6127f6a96e169dac56991c2"
+    },
+    "beach_idle": {
+      "file": "al_cinema_beach_idle.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "327c1e73d25a53db4d26455e2e9d7d85fb9a95e90aac6ad758c944ec80d057c9"
+    },
+    "cottage_idle": {
+      "file": "al_cinema_cottage_idle.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "2c6a79d056aef7f7f5604ec538e3fb3f34e971b4aeaa373c8a915a2db11f6472"
+    },
+    "cottage_bake": {
+      "file": "al_cinema_cottage_bake.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "3224c2d56d8dd18b3dadd464309e0fd0913c9085e17634773c6670077ab962ce"
+    },
+    "cottage_bunny": {
+      "file": "al_cinema_cottage_bunny.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "ca6b54f1592efc9e0f2ab56701deface6a0a856dd47c4b5f7a5c4618efaf9ab1"
+    },
+    "cottage_forage": {
+      "file": "al_cinema_cottage_forage.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "6a96a63536a0fa3a30ec6f0ce4fbdd9f66c364adb2c43af6d54f711d3fe63071"
+    },
+    "beach_lifeguard": {
+      "file": "al_cinema_beach_lifeguard.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "90d5a0ced6b9ba2da55246568aa2397d8e1c43bda1f9d4d381db8e9444c6c048"
+    },
+    "beach_shade": {
+      "file": "al_cinema_beach_shade.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "96528e31108c6cea411a616df159441615d701f5cdb3cade9a18bb7b459d0662"
+    },
+    "beach_sunscreen": {
+      "file": "al_cinema_beach_sunscreen.gif",
+      "frames": 12,
+      "unique_frames": 12,
+      "duration_ms": 1920,
+      "width": 352,
+      "height": 352,
+      "sha256": "77c0d409ae479d0c6a8eaf3fda1c1d9d1a52d621bfe53aaed2a2327bbbea997e"
+    },
+    "cottage_entrance": {
+      "file": "al_cinema_cottage_entrance.gif",
+      "frames": 16,
+      "unique_frames": 16,
+      "duration_ms": 2880,
+      "width": 312,
+      "height": 312,
+      "sha256": "823d67d0c0fc5a330a52829f87d0e6932c995251dda4f4ec555b46e289a9b844"
+    }
+  },
+  "themes": {
+    "deco": {
+      "idle": "deco_idle",
+      "tea": "deco_tea",
+      "life_espresso": "deco_tea",
+      "life_book": "deco_book",
+      "life_study": "deco_book",
+      "life_bonsai": "deco_bonsai",
+      "life_paint": "deco_paint",
+      "life_conduct": "deco_conduct",
+      "life_sketch": "sketch",
+      "work": "sketch",
+      "life_nap": "nap",
+      "sleep": "nap",
+      "life_kiss": "kiss",
+      "life_cake": "cake"
+    },
+    "trap": {
+      "idle": "trap_idle",
+      "rain": "trap_rain",
+      "life_flip": "trap_phone",
+      "phone": "trap_phone",
+      "life_cash": "trap_cash",
+      "life_chain": "trap_chain",
+      "chain": "trap_chain",
+      "life_mirror": "trap_mirror"
+    },
+    "beach": {
+      "idle": "beach_idle",
+      "bounce": "beach_bounce",
+      "lemonade": "beach_lemonade",
+      "swim": "beach_swim",
+      "sunhat": "beach_shade",
+      "umbrella": "beach_shade",
+      "life_castle": "beach_castle",
+      "life_shell": "beach_shell",
+      "life_crab": "beach_crab",
+      "life_float": "beach_float",
+      "life_sunscreen": "beach_sunscreen",
+      "life_date": "date",
+      "life_dot": "dot",
+      "life_baby": "baby",
+      "entrance": "beach_lifeguard"
+    },
+    "cottage": {
+      "idle": "cottage_idle",
+      "entrance": "cottage_entrance",
+      "life_cottage_garden": "cottage_garden",
+      "life_cottage_tea": "cottage_tea",
+      "life_cottage_knit": "cottage_knit",
+      "life_cottage_bake": "cottage_bake",
+      "life_cottage_bunny": "cottage_bunny",
+      "life_cottage_forage": "cottage_forage"
+    },
+    "shared": {
+      "life_graduate": "graduate",
+      "life_paris": "paris",
+      "life_tokyo": "tokyo",
+      "life_cairo": "cairo",
+      "life_venice": "venice",
+      "life_halloween": "halloween",
+      "life_christmas": "christmas"
+    }
+  }
+}

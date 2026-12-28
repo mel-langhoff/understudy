@@ -122,7 +122,7 @@ def build_iced_studio(s, Canvas, panel, label, button):
         if stack:
             s.iced_stack=view
             count=QSpinBox();count.setRange(1,20);count.setValue(10);count.setSuffix(" panes");v.insertWidget(1,count);count.valueChanged.connect(lambda n:(setattr(view,"panes",n),view.update()))
-            v.addWidget(button("Open Layer Lab",lambda: s.window().send_layer(),accent="violet"))
+            v.addWidget(button("Open Fourth Wall",lambda: s.window().send_layer(),accent="violet"))
         else:
             s.iced_glass=view
             combo=QComboBox();combo.addItems(["Engraved glass · Ruby","Engraved glass · Amethyst","Engraved glass · Emerald","Engraved glass · Ice"]);v.insertWidget(1,combo)

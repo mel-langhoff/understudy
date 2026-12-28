@@ -718,3 +718,8 @@ class Designer(QDialog):
     def open_tools(self):
         self.tools = True
         self.reject()
+
+
+# COSTUME_DEPARTMENT_4_ENTRY
+_wardrobe3_legacy_designer = Designer
+from .wardrobe4_ui import Designer

@@ -12,6 +12,13 @@ from .ornament import DecoPanel, Marquee
 from .atelier_style import stylesheet
 THEMES = {"art_deco": ("Art Deco", stylesheet("art_deco")),
           "george_foreman": ("Trap Barbie", stylesheet("george_foreman"))}
+
+# BEACH DAY: preserve the existing theme picker and add one palette.
+from .atelier_beach import set_beach as _beach_set_theme
+THEMES["beach_day"] = ("Beach Day", stylesheet("beach_day"))
+
+from .atelier_cottage import set_cottage as _cottage_set_theme
+THEMES["cottagecore"] = ("Cottagecore", stylesheet("cottagecore"))
 KEY = "appearance/theme"
 
 def settings():
@@ -22,6 +29,8 @@ def is_foreman():
     return bool(app and app.property("understudy_theme") == "george_foreman")
 
 def apply_theme(app, name, store=None):
+    _beach_set_theme(name == "beach_day")
+    _cottage_set_theme(name == "cottagecore")
     if name not in THEMES:
         raise ValueError("Unknown Understudy theme: " + str(name))
     app.setProperty("understudy_theme", name)

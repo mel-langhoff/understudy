@@ -493,37 +493,18 @@ def print_room(window):
     button(layout,"Export print-ready PDF",export);button(layout,"Close",d.reject);d.exec()
 
 def fourth_wall(window, source="photo"):
-    root=Path(__file__).resolve().parents[3]/"fourth_wall"
     try:
-        python=next((p for p in [root/".venv/Scripts/python.exe",root/".venv/bin/python"] if p.is_file()),None)
-        if python is None:raise FileNotFoundError("Fourth Wall environment is not installed in the sibling fourth_wall repository.")
-        args=[str(python),"-m","fourth_wall"]
-        folder=None
         if source:
-            s=active(window,photo=source=="photo")
-            im=s.project.generation_photo() if source=="photo" else s.preview
-            handoffs=home()/"fourth-wall-handoffs";handoffs.mkdir(parents=True,exist_ok=True)
-            folder=Path(tempfile.mkdtemp(prefix="handoff-",dir=handoffs))
-            path=folder/"source.png"
-            if source=="stencil":
-                stencil=s.preview
-                photo=s.project.generation_photo()
-                if photo is not None and abs((photo.width/photo.height)/(stencil.width/stencil.height)-1)<=.02:
-                    ans=QMessageBox.question(window,"Fourth Wall","Use the source photo for depth and the current stencil for linework? Choose Yes only if both have the same framing. No uses the stencil for both.")
-                    im=photo if ans==QMessageBox.StandardButton.Yes else stencil
-                else: im=stencil
-                stencil_path=folder/"stencil.png";stencil.save(stencil_path)
-                im.save(path);args+=["--photo",str(path),"--stencil",str(stencil_path)]
+            s=window.current()
+            if s is None:raise ValueError("Open a Studio project first.")
+            if source=="photo":
+                image=s.project.generation_photo()
+                if image is None:raise ValueError("Open a photograph first.")
+                window.lab.add_photo(s.project.name,image)
             else:
-                im.save(path);args+=["--photo",str(path)]
-        try: proc=subprocess.Popen(args,cwd=root)
-        except Exception:
-            if folder is not None:shutil.rmtree(folder,ignore_errors=True)
-            raise
-        if folder is not None:
-            def cleanup():
-                proc.wait();shutil.rmtree(folder,ignore_errors=True)
-            threading.Thread(target=cleanup,daemon=True).start()
+                if s.preview is None:raise ValueError("Create or import a stencil first.")
+                window.lab.add_image(s.project.name,s.preview)
+        window.show_page(1)
     except Exception as exc:message(window,"Fourth Wall",exc)
 
 def install(window):
@@ -539,7 +520,7 @@ def install(window):
         menu.addAction(title).triggered.connect(fn)
     wall=window.menuBar().addMenu("Fourth Wall")
     wall.addAction("Send current photograph").triggered.connect(lambda:fourth_wall(window,"photo"))
-    wall.addAction("Send working stencil + depth source").triggered.connect(lambda:fourth_wall(window,"stencil"))
+    wall.addAction("Separate current stencil").triggered.connect(lambda:fourth_wall(window,"stencil"))
     wall.addAction("Open Fourth Wall").triggered.connect(lambda:fourth_wall(window,None))
 
 def compare_current(window):

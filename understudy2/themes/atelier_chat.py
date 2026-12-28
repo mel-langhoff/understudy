@@ -246,6 +246,9 @@ class Mascot(QWidget):
             p.drawText(QPointF(self.width()*.79,22),"z Z")
         p.end()
 
+from .atelier_free_range import build_stage_mascot, mount_stage_controls
+Mascot = build_stage_mascot(Mascot)
+
 class DirectorPanel(QFrame):
     message_submitted=Signal(str)  # Future Director controller may connect explicitly.
     close_requested=Signal()
@@ -319,7 +322,7 @@ class DirectorPanel(QFrame):
         self.input.textChanged.connect(lambda:self.send.setEnabled(bool(self.input.toPlainText().strip())))
         self.shortcut=QShortcut(QKeySequence("Ctrl+Return"),self.input)
         self.shortcut.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut);self.shortcut.activated.connect(self.submit)
-        outer.addWidget(card,3)
+        mount_stage_controls(self,card,outer)
     def update_controls(self):
         on=self.pet.flag("motion")
         for b in [self.tea,self.tip,*self.surprise_buttons]:b.setEnabled(on)
@@ -372,7 +375,6 @@ class DirectorPanel(QFrame):
             self.pet.set_costume(value);self.refresh()
         costume.currentTextChanged.connect(dress)
         for key,label in (("idle_surprises","Discover surprises while idle (Beta mode)"),
-                          ("roam","Alphonse prowls the stage border"),
                           ("sound","Windows sound cues"),("cursor","Stage-border jewel cursor"),
                           ("curtains","Art Deco curtain reveals"),("lights","Animated marquee lights")):
             c=QCheckBox(label);c.setChecked(self.pet.flag(key));l.addWidget(c)
@@ -422,9 +424,14 @@ def install_sidebar(window, layout, stack, header_layout):
         window.alphonse.status.setText("Director 8.0 unavailable: "+str(exc))
 
     splitter.setStretchFactor(0,1);splitter.setStretchFactor(1,0)
-    splitter.setSizes([1120,320])
+    splitter.setSizes([1160,280])
     layout.addWidget(splitter,1)
     window._atelier_split=splitter
+    def _chair_rail_initial_size():
+        if splitter.isVisible() and window.alphonse.isVisible() and splitter.width()>0:
+            side=min(280,max(240,splitter.width()-300))
+            splitter.setSizes([max(300,splitter.width()-side),side])
+    QTimer.singleShot(0,_chair_rail_initial_size)
     toggle=QPushButton("Alphonse")
     toggle.setCheckable(True);toggle.setChecked(True);toggle.setToolTip("Show or hide the Director sidebar")
     header_layout.addWidget(toggle)
@@ -432,10 +439,30 @@ def install_sidebar(window, layout, stack, header_layout):
     def changed(on):
         if on:
             window.alphonse.show()
-            total=max(600,splitter.width());side=getattr(window,"_atelier_chat_width",320)
+            total=max(600,splitter.width());side=getattr(window,"_atelier_chat_width",280)
             splitter.setSizes([max(300,total-side),side])
         else:
             window._atelier_chat_width=max(240,window.alphonse.width())
             window.alphonse.hide()
     toggle.toggled.connect(changed)
     window.alphonse.close_requested.connect(lambda:toggle.setChecked(False))
+
+
+# ALPHONSE_LIVE_CHAT_1
+from .alphonse_live_chat import upgrade_panel as _live_upgrade, ready_after_attach as _live_ready
+_live_upgrade(DirectorPanel)
+_live_previous_sidebar = install_sidebar
+def install_sidebar(window, layout, stack, header_layout):
+    result = _live_previous_sidebar(window, layout, stack, header_layout)
+    _live_ready(window.alphonse)
+    return result
+
+
+# ALPHONSE_GRADUATE_1
+from .alphonse_graduate import upgrade_panel as _graduate_upgrade, ready as _graduate_ready
+_graduate_upgrade(DirectorPanel)
+_graduate_previous_sidebar = install_sidebar
+def install_sidebar(window, layout, stack, header_layout):
+    result = _graduate_previous_sidebar(window, layout, stack, header_layout)
+    _graduate_ready(window.alphonse)
+    return result

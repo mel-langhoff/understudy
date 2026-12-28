@@ -1,0 +1,121 @@
+"""Costume Department 4: single-reference, native Director engine orchestration."""
+from pathlib import Path
+import time, hashlib, json, uuid
+from PIL import Image
+from .direction import STUDIES, PLATES, FREEDOM, IDENTITY, prepare_source
+from .render import label
+
+MAGE = "Mage-Flow-Edit Turbo"
+KLEIN = "Klein 4B FP8"
+AUTO = "Alphonse chooses"
+COMPARE = "Compare Mage + Klein"
+ENGINES = (MAGE, KLEIN, AUTO, COMPARE)
+
+def fingerprint(image):
+    image = image.convert("RGB")
+    return hashlib.sha256(str(image.size).encode() + image.tobytes()).hexdigest()
+
+def prompt_for(data, revision=False):
+    base, mode = data["base"], data["mode"]
+    if type(base) is not int or not 1 <= abs(base) <= 57 or mode not in ("Artistic","Stencil"):
+        raise ValueError("Choose a valid style and output mode.")
+    notes = data.get("notes","").strip()
+    if data.get("custom") and not notes:
+        raise ValueError("Enter your custom direction.")
+    correction = data.get("correction","").strip()
+    if revision and not correction:
+        raise ValueError("Describe the revision.")
+    medium = label(base).split("  ",1)[1]
+    recipe, _, palette = (STUDIES[base-1] if base>0 else PLATES[-base-1]).partition("|")
+    parts = [
+        "Edit the supplied image. It is the only visual reference. Preserve its actual subjects, count, individual identities, expressions, proportions, poses, accessories, visible lettering and arrangement. Do not add subjects, props or replace faces."
+    ]
+    if revision:
+        parts += ["This reference is the selected finished take. Preserve all unaffected areas and its visual style.", "Requested revision: "+correction]
+    else:
+        parts += [IDENTITY[data["identity"]], FREEDOM[data["freedom"]]]
+    if not data.get("custom") and not revision:
+        parts += ["Render the whole subject in "+medium+".", recipe]
+        if mode=="Artistic" and palette: parts.append("Palette: "+palette)
+    if notes and not revision: parts.append("Artist direction: "+notes)
+    if mode=="Stencil":
+        parts += ["Create pure black ink on clean white. Use selective solid shadows, clear contours, readable detail, open face highlights and clean white gaps. No grayscale washes or gradients."]
+    else:
+        parts += ["Create a finished artwork in the requested medium. Preserve intentional color when the style calls for it; do not leave photographic patches."]
+    parts += ["No invented text, watermark, panel, or frame."]
+    prompt = " ".join(parts)
+    if len(prompt)>4000: raise ValueError("Art direction is too long; shorten it to fit the 4000-character prompt.")
+    return prompt
+
+def choose(engine, available):
+    if engine==COMPARE:
+        if not all(e in available for e in (MAGE,KLEIN)): raise RuntimeError("Comparison requires both installed workflows.")
+        return [MAGE,KLEIN]
+    if engine==AUTO:
+        for e in (MAGE,KLEIN):
+            if e in available: return [e]
+        raise RuntimeError("Neither Mage nor Klein is available in ComfyUI.")
+    if engine not in (MAGE,KLEIN) or engine not in available:
+        raise RuntimeError("Selected workflow is unavailable: "+engine)
+    return [engine]
+
+def run(source, reference, data, archive, root, emit, cancel, native_factory=None, local_factory=None, lock_factory=None):
+    """Only reference pixels reach Native; source remains the archive's original prepared photo.
+    No atlas image, guide image, or previous source is loaded by an engine here.
+    """
+    from ..director8.native import Native, check
+    from ..director8.ensemble import shared_lock
+    from ..director8.legacy.local import Local
+    root=Path(root)
+    source=source.convert("RGB").copy()
+    reference=reference.convert("RGB").copy()
+    revision=bool(data.get("parent"))
+    if not revision and fingerprint(source)!=fingerprint(reference):
+        raise ValueError("Fresh generation must use the current prepared photo, not a style reference.")
+    prompt=prompt_for(data,revision)
+    if type(data["seed"]) is not int or not 0<=data["seed"]<2**63: raise ValueError("Invalid seed.")
+    if data["edge"] not in (512,640,768,1024): raise ValueError("Invalid size.")
+    folder=root/"output"/"costume4"/uuid.uuid4().hex
+    folder.mkdir(parents=True)
+    source.save(folder/"source.png"); reference.save(folder/"reference.png")
+    manifest={"version":4,"source_sha256":fingerprint(source),"reference_sha256":fingerprint(reference),"reference_role":"selected_take" if revision else "selected_photo","style_reference_count":0,"prompt":prompt,"takes":[],"status":"running"}
+    def save_report():
+        temp=folder/"report.tmp";temp.write_text(json.dumps(manifest,indent=2,ensure_ascii=False),encoding="utf8");temp.replace(folder/"report.json")
+    save_report()
+    records=[]
+    try:
+        check(cancel)
+        with (lock_factory or shared_lock)(root):
+            emit("Checking available Mage / Klein workflows",0,0)
+            native=(native_factory or Native)(root.parent/"ComfyUI_windows_portable/ComfyUI")
+            local=(local_factory or Local)()
+            chosen=choose(data["engine"],[e for e in (MAGE,KLEIN) if native.available(e)])
+            for index,engine in enumerate(chosen):
+                check(cancel);local.require_idle()
+                if index: local.free_comfy()
+                emit(f"{engine} · take {index+1}/{len(chosen)}",0,0)
+                start=time.monotonic()
+                def progress(stage,msg,value=0,total=0):
+                    emit(f"{index+1}/{len(chosen)} · {msg}",value,total)
+                path,meta=native.run(engine,reference,prompt,data["seed"],data["edge"],folder/f"take-{index+1}",cancel,progress,root/"output"/"costume4-cache" if data.get("cache") else None)
+                check(cancel)
+                with Image.open(path) as im: raw=im.convert("RGB")
+                detail=dict(data, engine=engine, requested_engine=data["engine"], prompt=prompt, guide_name="", operation="Costume 4 native edit", generated_mode=data["mode"], source_sha256=manifest["source_sha256"], reference_sha256=manifest["reference_sha256"], reference_role=manifest["reference_role"], style_reference_count=0, workflow=meta, seconds=round(time.monotonic()-start,2), run_folder=str(folder))
+                if data["mode"]=="Stencil":
+                    from .takes import finish
+                    proof=finish(raw,data["threshold"])
+                    ink=proof.convert("L").histogram()[0]/(proof.width*proof.height)
+                    detail["ink_fraction"]=ink
+                    detail["technical_warning"]="Check missing detail or heavy shadows." if not .01<=ink<=.65 else ""
+                record=archive.add(source,raw,None,detail)
+                records.append(record)
+                manifest["takes"].append({"id":record[1]["id"],"engine":engine,"archive":str(record[0])})
+                save_report()
+                emit(f"Saved {engine} take",1,1)
+        manifest["status"]="complete"
+    except Exception as exc:
+        from ..director8.native import Cancelled
+        manifest["status"]="cancelled" if isinstance(exc,Cancelled) else "failed"
+        manifest["error"]=str(exc)
+    finally: save_report()
+    return records,manifest

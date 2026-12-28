@@ -1,0 +1,32 @@
+[
+  {
+    "path": "understudy2\\icon_live\\core.py",
+    "backup": "0.bak",
+    "old": "ba1e05a4d2e5a96cb63f81698e92f76c3f547e68ad194e872e93c8e5fd8911bc",
+    "new": "e9cfcfb0446f3cc82ce28e8db6bc0b10c525579e811e8c85aca86fffaf9fcc8f"
+  },
+  {
+    "path": "understudy2\\icon_live\\landmark_geometry.py",
+    "backup": null,
+    "old": null,
+    "new": "00fa2701b755313b63b863739e050ece3b7cedd1b0d2be1a66ec273c96dd2edd"
+  },
+  {
+    "path": "understudy2\\icon_live\\landmark_worker.py",
+    "backup": null,
+    "old": null,
+    "new": "290ef7f37b552e858513dc370c71fa398e8d6e0c78965450870952ce61ea17e9"
+  },
+  {
+    "path": "understudy2\\icon_live\\likeness.py",
+    "backup": null,
+    "old": null,
+    "new": "1b3e9ad7e08fb1144f2f4082c47da94788ec6f34f84bba66a2b43acc589dafd8"
+  },
+  {
+    "path": "understudy2\\icon_live\\ui.py",
+    "backup": "4.bak",
+    "old": "7fbe7877d5c544f03c6e5bfeb22c1fdfa594ef2b573353531a7dc82bb6fb2acb",
+    "new": "5afc7064d4ce1bc143ec13722ea9a8ed86ad5ed98ac64cbbd465d02d4edfe764"
+  }
+]

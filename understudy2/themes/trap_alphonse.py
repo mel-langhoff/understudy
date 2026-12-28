@@ -84,7 +84,7 @@ def compact_header(window, enabled):
         window.brand_title.show()
         window.brand_subtitle.hide()
         window.studio_button.setText("Studio")
-        window.layer_button.setText("Layer Lab")
+        window.layer_button.setText("Fourth Wall")
         for b in window.iced_nav:
             b.setText(b.text().split("\n")[-1])
             b.show()

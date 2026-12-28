@@ -11,6 +11,9 @@ from PySide6.QtWidgets import (
 )
 from .iced_studio import GlassView, print_stencil
 from .atelier_pet import PetState,install_observers,notify
+from .atelier_reactions import studio_react
+from .atelier_beach import is_beach,paint_stage
+from .atelier_cottage import is_cottage,paint_cottage_stage
 
 class StageCurtain(QWidget):
     """A brief decorative reveal, mouse-transparent and never a progress indicator."""
@@ -54,7 +57,7 @@ class TheatreStage(QFrame):
         self._sync_theme();self.refresh_preferences()
     def _is_art_deco(self):
         from .appearance import is_foreman
-        return not is_foreman()
+        return not is_foreman() and not is_beach() and not is_cottage()
     def refresh_preferences(self):
         state=PetState()
         self._prefs={k:state.flag(k) for k in ("motion","lights","roam","cursor","curtains")}
@@ -86,7 +89,10 @@ class TheatreStage(QFrame):
             self._schedule()
     def _sync_theme(self):
         if not hasattr(self,"_curtain"):return
-        if self._is_art_deco():
+        if is_beach() or is_cottage():
+            side=top=bottom=14
+            self._curtain.hide()
+        elif self._is_art_deco():
             side=min(78,max(16,round(self.width()*.077)))
             top=min(96,max(24,round(self.height()*.15)))
             bottom=min(52,max(15,round(self.height()*.077)))
@@ -115,6 +121,8 @@ class TheatreStage(QFrame):
         self._timer.stop();self._curtain.hide();super().hideEvent(event)
     def paintEvent(self,event):
         super().paintEvent(event)
+        if is_cottage():return paint_cottage_stage(self)
+        if is_beach():return paint_stage(self)
         art=self._is_art_deco()
         pix=self._stage_pix if art else self._trap_pix
         if pix.isNull():return
@@ -184,7 +192,7 @@ def compact_window(w,logo_path):
     w._atelier_header.setMaximumHeight(58)
     w.brand_logo.setPixmap(QPixmap(str(logo_path)).scaled(28,28,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
     w.brand_logo.show();w.brand_title.show();w.brand_subtitle.hide();w.brand_wordmark.hide()
-    w.studio_button.setText("Studio");w.layer_button.setText("Layer Lab")
+    w.studio_button.setText("Studio");w.layer_button.setText("Fourth Wall")
     for b in [w.studio_button,w.layer_button,*w.iced_nav,w.new_button]:
         b.show();b.setMinimumHeight(30);h.setStretchFactor(b,0)
     w.local_label.hide();w.new_button.setText("+ New")
@@ -201,11 +209,11 @@ def build_workspace(s,Canvas,open_lab,generate_for_studio,add_eraser_buttons,add
     main=QSplitter(Qt.Orientation.Horizontal);main.setChildrenCollapsible(False)
     outer.addWidget(main,1)
     shell=frame("atelierRail");shell.setProperty("stageRole","wings");shell.setMinimumWidth(208);shell.setMaximumWidth(340)
-    shell_box=column(shell,7,5)
+    shell_box=column(shell,12,5)
     title=frame();title_box=column(title,8,2)
     title_box.addWidget(heading("Your project"));title_box.addWidget(muted("Import → Create → Refine → Export"))
     shell_box.addWidget(title)
-    scroll=QScrollArea();scroll.setWidgetResizable(True);scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+    scroll=QScrollArea();scroll.setObjectName("atelierRailScroll");scroll.viewport().setObjectName("atelierRailViewport");scroll.setWidgetResizable(True);scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
     rail=QWidget();rail.setObjectName("atelierTransparent");left=column(rail,1,7);scroll.setWidget(rail);shell_box.addWidget(scroll,1)
     main.addWidget(shell)
     imp=section(left,"1  Import")
@@ -216,9 +224,15 @@ def build_workspace(s,Canvas,open_lab,generate_for_studio,add_eraser_buttons,add
     create=section(left,"2  Create")
     def enter_lab():
         notify(s,"lab_opened")
+        studio_react(s,"opening_tools")
         from ..director8.ui import launch_for_studio
         return launch_for_studio(s,fresh=True)
-    create.addWidget(button("Create stencil",enter_lab,True))
+    from ..icon_live import show as show_icon_specialist
+    def enter_icon_specialist():
+        notify(s,"lab_opened")
+        return show_icon_specialist(s)
+    create.addWidget(button("Create stencil · Icon",enter_icon_specialist,True))
+    create.addWidget(button("Stencil Lab · other engines",enter_lab))
     package=Path(__file__).resolve().parents[1]
     if (package/"costumes/gallery.py").is_file():
         def costumes():
@@ -229,6 +243,10 @@ def build_workspace(s,Canvas,open_lab,generate_for_studio,add_eraser_buttons,add
         create.addWidget(muted("Style references are selected in Stencil Lab."))
     refine=section(left,"3  Refine")
     add_tools(s,refine,button)
+    from ..fourth_wall_bridge import send_stencil
+    refine.addWidget(button('Separate into layers · Fourth Wall',lambda:send_stencil(s)))
+    from ..icon_workshop import show as open_icon_workshop
+    refine.addWidget(button('Icon Workshop · Toolroom',lambda:open_icon_workshop(s)))
     _,_,tone=disclosure("Tone && ink",refine)
     s.binary=QCheckBox("Two-tone threshold");s.binary.toggled.connect(s.update_preview);s.binary.toggled.connect(s.mark_dirty)
     tone.addWidget(s.binary)
@@ -299,7 +317,7 @@ def build_workspace(s,Canvas,open_lab,generate_for_studio,add_eraser_buttons,add
             s.iced_stack=view
             n=QSpinBox();n.setRange(1,20);n.setValue(10);n.setSuffix(" panes");box.insertWidget(1,n)
             n.valueChanged.connect(lambda value,v=view:(setattr(v,"panes",value),v.update()))
-            box.addWidget(button("Open Layer Lab",lambda:s.window().send_layer()))
+            box.addWidget(button("Open Fourth Wall",lambda:s.window().send_layer()))
         else:
             from PySide6.QtGui import QColor
             s.iced_glass=view
@@ -317,7 +335,10 @@ def build_workspace(s,Canvas,open_lab,generate_for_studio,add_eraser_buttons,add
             if name=="Compare":image_split.setSizes([400,400])
             s.fit()
     s._atelier_set_view=select
-    for name,b in s.canvas_modes.items():b.clicked.connect(lambda checked=False,n=name:select(n))
+    def selected(name):
+        select(name)
+        studio_react(s,"compare" if name=="Compare" else "selected")
+    for name,b in s.canvas_modes.items():b.clicked.connect(lambda checked=False,n=name:selected(n))
     select("Compare" if s.project.stencil is not None else "Original")
     footer=frame();footer.setProperty("stageRole","footer");foot=QHBoxLayout(footer);foot.setContentsMargins(6,4,6,4)
     for title,fn in [("Undo",s.undo),("Redo",s.redo),("Fit",s.fit)]:

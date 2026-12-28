@@ -22,6 +22,7 @@ class PetState:
     def __init__(self,store=None):
         self.store=settings() if store is None else store
     def flag(self,key):
+        if key == "roam":return False  # BB3 stays seated
         return self.store.value("preferences/"+key,DEFAULTS[key],type=bool)
     def set_flag(self,key,on):
         if key not in DEFAULTS:raise ValueError(key)
@@ -74,7 +75,11 @@ def notify(studio,event):
     """Mascot presentation must never interrupt editing or inference."""
     try:
         panel=getattr(studio.window(),"alphonse",None)
-        if panel is not None:panel.notify_event(event)
+        if panel is not None:
+            panel.notify_event(event)
+            from .atelier_reactions import react
+            mapped={"import":"import","save":"saved","undo":"undo","redo":"redo","notice":"notice","stencil":"selected"}
+            if event in mapped:react(panel,mapped[event])
     except Exception:pass
 
 def install_observers(studio):

@@ -1,0 +1,22 @@
+{
+  "gallery.py": {
+    "original": "aae4cd17ecc5c2661b7ad025822a48b5a4199a35be1801d3f0bfb73857b41484",
+    "installed": "e175687a8314ccb5917e1d60ff690a6122fae2acb4e44dae05e15c7a8bfcce0d"
+  },
+  "designer.py": {
+    "original": "5669104477b837e3c94143f87018ccc3ff76af8760c3060368125a059a37a980",
+    "installed": "bf66be9c6bdbce53d0bebeacf1282a74419d1a55b8262462a591c2a0b02e4f7d"
+  },
+  "wardrobe4.py": {
+    "original": null,
+    "installed": "fb0f31b37ffab6ddd1614ee5b4a9e57fb8c9cb8c536e95bac252fe1902e32549"
+  },
+  "wardrobe4_job.py": {
+    "original": null,
+    "installed": "8f27aa7f1a98017f5c87adf25c4c6ac35443e694552814f48971df6b7593ea8e"
+  },
+  "wardrobe4_ui.py": {
+    "original": null,
+    "installed": "dbec5ecf90f98e32fd4050ee1cfdc6676a2900bd221fb2c2c43cac256cfd015c"
+  }
+}

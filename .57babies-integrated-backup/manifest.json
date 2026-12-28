@@ -1,0 +1,130 @@
+{
+  "understudy2/babies57/__init__.py": {
+    "original": null,
+    "installed": "436569a9c6d14b314c06232b3f16a9a2883822344e70eeff61447f2656292666"
+  },
+  "understudy2/babies57/__main__.py": {
+    "original": null,
+    "installed": "dd96f02ff6cf43ed2348e368ee58bc325547979dae5b71bea9b25fafb9351b98"
+  },
+  "understudy2/babies57/academy.py": {
+    "original": null,
+    "installed": "c5d88066506c5033fadafc6a743da7a4280aec65addce31d2a938198d05b0e70"
+  },
+  "understudy2/babies57/academy_ui.py": {
+    "original": null,
+    "installed": "aefd6e38dabacd5bb38b8f2f8f91295379934875630db62bc31e5f71835e3f9d"
+  },
+  "understudy2/babies57/assets/beach_bounce.gif": {
+    "original": null,
+    "installed": "c749d63d0883a6fbc95a3536be46e5335451defd3de4bc8ac1bbcd8412598290"
+  },
+  "understudy2/babies57/assets/beach_idle.gif": {
+    "original": null,
+    "installed": "327c1e73d25a53db4d26455e2e9d7d85fb9a95e90aac6ad758c944ec80d057c9"
+  },
+  "understudy2/babies57/assets/beach_swim.gif": {
+    "original": null,
+    "installed": "cd382f0b5076e2663dfa528faf66685456faf7e03971e1091d65e5afafc764d1"
+  },
+  "understudy2/babies57/assets/cottage_entrance.gif": {
+    "original": null,
+    "installed": "823d67d0c0fc5a330a52829f87d0e6932c995251dda4f4ec555b46e289a9b844"
+  },
+  "understudy2/babies57/assets/cottage_garden.gif": {
+    "original": null,
+    "installed": "18e8b0954516ee00a6dd7bdaa4cd3df3f64a069ca6d2f38870fce10466e0243a"
+  },
+  "understudy2/babies57/assets/cottage_idle.gif": {
+    "original": null,
+    "installed": "2c6a79d056aef7f7f5604ec538e3fb3f34e971b4aeaa373c8a915a2db11f6472"
+  },
+  "understudy2/babies57/assets/cottage_tea.gif": {
+    "original": null,
+    "installed": "348bd348f3ce66a737a62e01ba0c21b4b72edcea025ad7b6e7d5a25db772113b"
+  },
+  "understudy2/babies57/assets/deco_idle.gif": {
+    "original": null,
+    "installed": "0b5fdff3d0363721ff3b3519b4420841a056c9b99b42f1dd64715746f073f08f"
+  },
+  "understudy2/babies57/assets/deco_paint.gif": {
+    "original": null,
+    "installed": "437f880db8c09b183e059174cae0f711ced14786e58fc5d502782060f0ffac60"
+  },
+  "understudy2/babies57/assets/deco_tea.gif": {
+    "original": null,
+    "installed": "f264d04f08dc1325ef3c4e242d4b6ce35c1ee0d7a4d7baaa388f11bd5a6dc37e"
+  },
+  "understudy2/babies57/assets/graduate.gif": {
+    "original": null,
+    "installed": "01d127f237c8a809a08fa59fc662d62c5c59d9e1fc8a2f7f9594e16607680603"
+  },
+  "understudy2/babies57/assets/kiss.gif": {
+    "original": null,
+    "installed": "f7e433d4e81c392f60102a0e67de97cab4e9ec402ab8bc0848b879bcb628d3b1"
+  },
+  "understudy2/babies57/assets/nap.gif": {
+    "original": null,
+    "installed": "878c7f8902453d6209809d8cb80eb5a26a356083bab4ec263f8d550834cdf350"
+  },
+  "understudy2/babies57/assets/sketch.gif": {
+    "original": null,
+    "installed": "f7483ec94c1378c78871e6e73024c12e6b11fcb8494a5331cc1b75e6bf07b28b"
+  },
+  "understudy2/babies57/assets/trap_cash.gif": {
+    "original": null,
+    "installed": "8dd7a936f0bec8c5c0a2a6533f0f913334cf3dc9c238d3d6af036603cc4f1fd1"
+  },
+  "understudy2/babies57/assets/trap_idle.gif": {
+    "original": null,
+    "installed": "1e6eb5ec69c7295b656ca1e49a863c6b284fc0d3e6127f6a96e169dac56991c2"
+  },
+  "understudy2/babies57/assets/trap_mirror.gif": {
+    "original": null,
+    "installed": "49b1711f0dd091ae8a10ddaa5e22661661dace23d676ba206e06e0e13406176a"
+  },
+  "understudy2/babies57/bridge.py": {
+    "original": null,
+    "installed": "2a7a257781fb44a64ba9f5ce4ba5688b62461cd99f7d02edc3ed503b64dff5f3"
+  },
+  "understudy2/babies57/convert_native.py": {
+    "original": null,
+    "installed": "1266db0a5cd6a2b542a7a3475fcb29ba40bc65991cc793c65e42cd8f1f71307d"
+  },
+  "understudy2/babies57/embedded.py": {
+    "original": null,
+    "installed": "4798ac24805d2e71187d29cccd625a9e336c43eeb34581ffa5eb82b6ea3045a8"
+  },
+  "understudy2/babies57/fitting.py": {
+    "original": null,
+    "installed": "2721044590bf46987a83466ec7fe694da5e51fcbba53721d346a8a255744fba8"
+  },
+  "understudy2/babies57/jobs.py": {
+    "original": null,
+    "installed": "ab0fddcb49d024760f4ce33e8bdfd11e48f566a79b31e2dbd46177a374fb23e0"
+  },
+  "understudy2/babies57/mascot.py": {
+    "original": null,
+    "installed": "b1e4c1ef8e854228e1b973c7dc89c03b5147fdaf641ea548b1ef0aba3ea790bb"
+  },
+  "understudy2/babies57/studio.py": {
+    "original": null,
+    "installed": "866eddfb4fe07c45d7db3b6b784896e78e4c727df29ad66a1aca9896d57c01bd"
+  },
+  "understudy2/babies57/trained.py": {
+    "original": null,
+    "installed": "e9682607203b13a90fe64895a787cd45c4f942556e841c0223b4428a86545935"
+  },
+  "understudy2/babies57/trained_styles.json": {
+    "original": null,
+    "installed": "9b11282ecc047c8e356e67f2bbe44965c84077790821b68afc005175080d4d1e"
+  },
+  "understudy2/babies57/widgets.py": {
+    "original": null,
+    "installed": "c03d0168db4f73b73e01fe5e58f0286f43ac7035789c1247d4f3fe5e22f4cf47"
+  },
+  "understudy2/costumes/gallery.py": {
+    "original": "e175687a8314ccb5917e1d60ff690a6122fae2acb4e44dae05e15c7a8bfcce0d",
+    "installed": "e57fa633dca97fca4649f54fc3809a6717d06a25452c15832a234607233930a1"
+  }
+}

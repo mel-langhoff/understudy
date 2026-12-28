@@ -1,0 +1,44 @@
+[
+  {
+    "path": "understudy2\\icon_live\\core.py",
+    "backup": "0.bak",
+    "old": "e9cfcfb0446f3cc82ce28e8db6bc0b10c525579e811e8c85aca86fffaf9fcc8f",
+    "new": "c71e73d15e522c2fc0ceddef982eb5fbceb40aae258eb1daaac6f1451cad0055"
+  },
+  {
+    "path": "understudy2\\icon_live\\crop_recovery.py",
+    "backup": null,
+    "old": null,
+    "new": "c43580f134623e17f6c887d0d3f47434f7f8d6e67097b8b0adbabbe0a5cae154"
+  },
+  {
+    "path": "understudy2\\icon_live\\guide_slot.py",
+    "backup": null,
+    "old": null,
+    "new": "0b702bf4e45c53fcc60f236bdaf906b5e4537187d0f463e5c360f7a27a934aaa"
+  },
+  {
+    "path": "understudy2\\icon_live\\landmark_worker.py",
+    "backup": "3.bak",
+    "old": "290ef7f37b552e858513dc370c71fa398e8d6e0c78965450870952ce61ea17e9",
+    "new": "145191729abf572f4e5e5bce5b60079a20dc66d8ec9d7dc5e87a1e66cd9e2135"
+  },
+  {
+    "path": "understudy2\\icon_live\\likeness.py",
+    "backup": "4.bak",
+    "old": "1b3e9ad7e08fb1144f2f4082c47da94788ec6f34f84bba66a2b43acc589dafd8",
+    "new": "ec160d9db5b6f76ec6b618db0726f0d39964e2c9dc775797f51f272ebdcf2a0d"
+  },
+  {
+    "path": "understudy2\\icon_live\\ui.py",
+    "backup": "5.bak",
+    "old": "5afc7064d4ce1bc143ec13722ea9a8ed86ad5ed98ac64cbbd465d02d4edfe764",
+    "new": "0d779c964fc7532705eb8b7e6342f0e0644e986f6b06b046c83f40438b7c2429"
+  },
+  {
+    "path": "understudy2\\babies57\\trained.py",
+    "backup": "6.bak",
+    "old": "42a665c3f96101dba556d520e2f782902f0b87dd50f3134bd93b4b768326dfb8",
+    "new": "4527923c40e11bc1372e6a535f010ea92429ca0e6f77a157705f403aa4601d09"
+  }
+]

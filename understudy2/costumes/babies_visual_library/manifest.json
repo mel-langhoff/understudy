@@ -1,0 +1,5197 @@
+{
+  "version": 1,
+  "verified_images": 684,
+  "complete_volumes": [
+    1,
+    2
+  ],
+  "styles": {
+    "1": {
+      "name": "Art Nouveau",
+      "file": "01.png",
+      "sha256": "9b8b3fc4795ed093342512cd214c41a10daa75b2cc4d767d60416b31b1ebb1b6",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/01-art-nouveau/architecture.png",
+          "sha256": "01bcf7c71ead9fbdf05f349412b80a3853a709eb08b21965686097a28ec8c61f",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            165,
+            165,
+            266,
+            266
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/01-art-nouveau/botanical.png",
+          "sha256": "1e625987d5ce79f28b7bf739bc0d75531a468e6210425d94dd946653e01f4c24",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            231,
+            165,
+            332,
+            266
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/01-art-nouveau/still-life.png",
+          "sha256": "c760b5b9718b53315981197bb21781651539f968fcf42ed90e0c6a8d5b4089fe",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            99,
+            330,
+            200,
+            431
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/01-art-nouveau/architecture.png",
+          "sha256": "89905d24b4364d90f4fc4bcf3350cf30759418c9292a571e9200f8db4786b105",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            306,
+            374,
+            408,
+            476
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/01-art-nouveau/botanical.png",
+          "sha256": "64c67655369ecef6addfc1da98a199b378502f4f609518babdb62a02dce96fd0",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            170,
+            102,
+            272,
+            204
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/01-art-nouveau/still-life.png",
+          "sha256": "965249f47f17a45b6f17e43d6514432bcb1121d3ef44f050b48c10e180a1a68b",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            340,
+            306,
+            442,
+            408
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "2": {
+      "name": "Icon",
+      "file": "02.png",
+      "sha256": "5f4fbe050d696a81f124ed6f61757b54efb01e4eab2b85430da313e0bbc8a443",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/02-icon/architecture.png",
+          "sha256": "ef5906d0dca8594c8837ed6af2444fcfae598084b4168e7e36cea3ffd3ffc8a5",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            68,
+            238,
+            170
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/02-icon/botanical.png",
+          "sha256": "3c62f14a2dac7f0905178809a9f62ea2bd5f584cc9b16d376357e715c15d4f2c",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            136,
+            68,
+            238,
+            170
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/02-icon/still-life.png",
+          "sha256": "3d86f1c663f7c167601469e122a013facd5f83ab58175721a863199b565eec7e",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            204,
+            34,
+            306,
+            136
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/02-icon/architecture.png",
+          "sha256": "7ed82aac4b5ba21593771c24bdfc827723efd091de3a9ffb492b736480b7cb01",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            136,
+            170,
+            238,
+            272
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/02-icon/botanical.png",
+          "sha256": "7fac3f18a801f8d5120d9a1c051cdd49413ca872013dcc28b81c5df10b3e2fa4",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            204,
+            34,
+            306,
+            136
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/02-icon/still-life.png",
+          "sha256": "abd27c911fd49cf6668ddb9d58f837fb2547e1f09fa5b4a4b012b63bf8ed8530",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            204,
+            374,
+            306,
+            476
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "3": {
+      "name": "Posterized",
+      "file": "03.png",
+      "sha256": "46902096e2b824ff12fa5f70c547eb85c79abbfb68bf18d5d909864c81153725",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/03-posterized/architecture.png",
+          "sha256": "372dc97d347eccfdc26cffa57fb8b5b739ecd589870e69bba998565920e25a12",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            330,
+            66,
+            431,
+            167
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/03-posterized/botanical.png",
+          "sha256": "a03bbc69732d7a152b3a2eb0df1e518036d5b4c94be580437db882c0b45588e3",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            231,
+            198,
+            332,
+            299
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/03-posterized/still-life.png",
+          "sha256": "62ee26c577eb5e02c710c268dfbb84deda9acc5f9c8a800f4776f98076b33ba0",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            0,
+            330,
+            101,
+            431
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/03-posterized/architecture.png",
+          "sha256": "0d255755dd2b43a4f0c46324703b088fde5013c8e3a43b324a0a50db37ca2b8f",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            238,
+            136,
+            340,
+            238
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/03-posterized/botanical.png",
+          "sha256": "7612bd9d008fd9c9feb53f809d0cac9c15e9a28ba694509db520e3947da38959",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            238,
+            68,
+            340,
+            170
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/03-posterized/still-life.png",
+          "sha256": "a34285216f0cc161ee132fbadfbf82f5eaac0f11266c13fbe9d6263c9dc6543b",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            136,
+            374,
+            238,
+            476
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "4": {
+      "name": "Inked",
+      "file": "04.png",
+      "sha256": "7ce68f48e10d075b2ffe407c06fcaa1ae4f4c5dbd133a5482242f2542697187b",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/04-inked/architecture.png",
+          "sha256": "bc73a6489ad284512ae059cb4af1fc57a19149a944e72c98d30393dac6388d74",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            272,
+            136,
+            374,
+            238
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/04-inked/botanical.png",
+          "sha256": "cdec82d9f9e18164c0737702a67d529bbf2fa5ce4531c945d597fb1e0d5548d6",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            306,
+            306,
+            408,
+            408
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/04-inked/still-life.png",
+          "sha256": "d3748b4f0c809ee9934c2bf3bda7c841952365554983cc3e90587c933f2b8724",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            340,
+            374,
+            442,
+            476
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/04-inked/architecture.png",
+          "sha256": "78aedb9c444094c3e038ac856288164a247e76652d75259084b93246a5657697",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            238,
+            170,
+            340,
+            272
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/04-inked/botanical.png",
+          "sha256": "a631442005c1fb8a4d03cf21b609f17f6272902bb81fff6227cc05210be771eb",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            306,
+            102,
+            408,
+            204
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/04-inked/still-life.png",
+          "sha256": "6219fb582dcd2b3e8f777a2bc5e17710b054ce53bb6d67aa7731b5a347132742",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            136,
+            374,
+            238,
+            476
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "5": {
+      "name": "Storybook",
+      "file": "05.png",
+      "sha256": "a08f7e010971876e9fe96a4b74e8400e97aa8daa3e852189de531b099ab05f03",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/05-storybook/architecture.png",
+          "sha256": "13287c4a0d25b827d78cd68adfdf68d77d245d25187eac446414633919531432",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            396,
+            396,
+            497,
+            497
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/05-storybook/botanical.png",
+          "sha256": "8e029e81647a9c59e2e623750055b4f7dbfc33bcb9fd5e7670ba07cc5cbe6396",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            33,
+            396,
+            134,
+            497
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/05-storybook/still-life.png",
+          "sha256": "2a2d6903662a24029ad0bbfbc7a11856a6de6eb36aa36c28c3045b557a93e53a",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            198,
+            297,
+            299,
+            398
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/05-storybook/architecture.png",
+          "sha256": "e02a468caee53060ac3352a5fb1484dcd6730d01349f38a80813686d21ad39d0",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            136,
+            238,
+            238,
+            340
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/05-storybook/botanical.png",
+          "sha256": "0fb042c38641968183e0af7c200a26f90413ae2a67b267019e99c235012abc3d",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            238,
+            68,
+            340,
+            170
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/05-storybook/still-life.png",
+          "sha256": "c311561183887a6d011d3815cd1051be1f0091598721d2ad0a44d3e5ccfaaf86",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            170,
+            238,
+            272,
+            340
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "6": {
+      "name": "Woodcut",
+      "file": "06.png",
+      "sha256": "7b89b5c14b9b23feff1afdf3593c5a928e348b0f8fb95b721ec6c7eb1453d666",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/06-woodcut/architecture.png",
+          "sha256": "25252de566de1706a833dfdd60ffee71c1514b0e9a1683806b39f49bbb97e533",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            204,
+            408,
+            306,
+            510
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/06-woodcut/botanical.png",
+          "sha256": "28ede84be8784eb5b32e4938917f84ee6b071140ab9e899e25f66b50e84d8375",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            238,
+            306,
+            340
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/06-woodcut/still-life.png",
+          "sha256": "e857f35f9dd84b294ac96667b0b08d66660c4a22b3f0da7f17826df8a54b6454",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            238,
+            170,
+            340,
+            272
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/06-woodcut/architecture.png",
+          "sha256": "a5683770fbeb9c6f7c45d4b20051cbbf8f55a1d4ef3585998136b26c67ef5d48",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            306,
+            204,
+            408,
+            306
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/06-woodcut/botanical.png",
+          "sha256": "f5ff3d531bc426b194af5892baf8e1715d1ddaa99d7227e7210cf05a804179c3",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            204,
+            34,
+            306,
+            136
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/06-woodcut/still-life.png",
+          "sha256": "7a763cab4194a4ffe58b5502490a29fcec7f1349658c063f39073209a5667e35",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            238,
+            374,
+            340,
+            476
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "7": {
+      "name": "Etched",
+      "file": "07.png",
+      "sha256": "13059fa9b9c39111dbbd3e373589f6819fc41822d0db69da323e84266eab19fb",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/07-etched/architecture.png",
+          "sha256": "5fdda6a76c57c857eed9d5ab2142d4c8aa6a43c982100e3189aee97dfdbd272d",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            374,
+            238,
+            476
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/07-etched/botanical.png",
+          "sha256": "237f07a267c36fac5e19908659bb30a81ad9f10edb180f9f37b57c23369ef664",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            272,
+            272,
+            374,
+            374
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/07-etched/still-life.png",
+          "sha256": "9791a1f2f833d020c56ec755097ee4d406daccd98485adfeb35fc560b5eab7dd",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            374,
+            374,
+            476,
+            476
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/07-etched/architecture.png",
+          "sha256": "146be504ecd26f02173c9c3a4ff13bf20a6ebd511fa721ff2137b9e0b65c7f1d",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            136,
+            340,
+            238,
+            442
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/07-etched/botanical.png",
+          "sha256": "3352b9ac8f66922ff922be5a3a3eebbed2a05913a3596810aec2c366ec20e9b3",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            68,
+            340,
+            170,
+            442
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/07-etched/still-life.png",
+          "sha256": "10f4fef0a104e5475bb4ed0b60d9847343fe0857d8aea31763cf7f4e2c3d2b48",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            0,
+            272,
+            102,
+            374
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "8": {
+      "name": "Pointillist",
+      "file": "08.png",
+      "sha256": "912de0e3f64dcb44b8f112140f0e7675c02a8fcc814c2971cf1d7fa7aa572614",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/08-pointillist/architecture.png",
+          "sha256": "2556bdddeedd5137df1115c91031af9fac219f8647590ff1a3b7c3c765fc0de4",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            102,
+            272,
+            204,
+            374
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/08-pointillist/botanical.png",
+          "sha256": "1e8264a3f7d4239544c4fc669ce1bed34b2f598d95d25be42da64f2bfc783afb",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            306,
+            306,
+            408
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/08-pointillist/still-life.png",
+          "sha256": "73dcf0ded11000f3e0da34cfc3ef8a3f8f8542bc03b502e7e079769eadd088a4",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            136,
+            340,
+            238,
+            442
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/08-pointillist/architecture.png",
+          "sha256": "a851bc4129434a88f4d05b8d22c9a3620132751a75ebde920b2a95b6826fd407",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            170,
+            306,
+            272,
+            408
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/08-pointillist/botanical.png",
+          "sha256": "895be2d7d6c1d97d4e07f165365556bd5b7f0bcfb0b3802a15ad64357f09071c",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            340,
+            374,
+            442,
+            476
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/08-pointillist/still-life.png",
+          "sha256": "a49d04c1ddea1d42f95a5ec93f5db817b57d24137bebc7308f45aed021c9ce83",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            136,
+            306,
+            238,
+            408
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "9": {
+      "name": "Anatomical",
+      "file": "09.png",
+      "sha256": "573068f0f6d0a92a509b5d38c75bb4781d82121adbc94fcdb3f4f28440ab5afb",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/09-anatomical/architecture.png",
+          "sha256": "7c097edef672d719e5fda9a455007dec2e1cb38b7d8ac9327e7a21de1b397cf6",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            34,
+            340,
+            136,
+            442
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/09-anatomical/botanical.png",
+          "sha256": "b32aa6ae1e1e450cffa2865184931afecd1b2c350641564707e245a65f83417e",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            272,
+            136,
+            374,
+            238
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/09-anatomical/still-life.png",
+          "sha256": "7ca1c4a6ec568ba0e0fc1432b356bb87a4b52871a9a5d3700c7915b266959eaf",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            204,
+            238,
+            306,
+            340
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/09-anatomical/architecture.png",
+          "sha256": "ac854955e49b065af9569d510752736fafe7ef7c272b771187b807e746399155",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            306,
+            238,
+            408,
+            340
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/09-anatomical/botanical.png",
+          "sha256": "f48ad3ef29e892e1ba3b3a8bdb26c5a0fdd3e8cae5bf57b099802b9380e2b3bc",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            272,
+            170,
+            374,
+            272
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/09-anatomical/still-life.png",
+          "sha256": "e87f30c57eb0e3a1c82153bfece59819d11cc7ed3051a60de12d78dfb27a2a4a",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            136,
+            204,
+            238,
+            306
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "10": {
+      "name": "Sketchy",
+      "file": "10.png",
+      "sha256": "4cbec323abb6c4d1f1b65def833e00d1979e6c0a04d54f38588e5cefdf378578",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/10-sketchy/architecture.png",
+          "sha256": "7a6bbc1522898748e317c8a5438c15597af5f2b65d6a15045517a2be64586f20",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            238,
+            238,
+            340
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/10-sketchy/botanical.png",
+          "sha256": "b31f9537a0d258d523bff8da75ca38c99b69431a00d62ae164731ab1583a6f25",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            136,
+            170,
+            238,
+            272
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/10-sketchy/still-life.png",
+          "sha256": "ac7ab83d6fdfe5e3b59c17bc2c5a6e6b81e24de4bd2a64b2122713a5939ca6f1",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            204,
+            272,
+            306,
+            374
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/10-sketchy/architecture.png",
+          "sha256": "7e8457fea603d189b471f84a23bbd6df276a6312a92dfd98856a4bb177fd75c7",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            68,
+            340,
+            170,
+            442
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/10-sketchy/botanical.png",
+          "sha256": "2b591253b94f5e978a7f8244c8197451e9c88edce2142ebcfb9b3cb0403c4b8c",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            170,
+            170,
+            272,
+            272
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-01-Styles-01-10.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/10-sketchy/still-life.png",
+          "sha256": "5c829171aec32621cc1fbbc4dcb4429c3cb7bbb729528964194b83afffd6e990",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            102,
+            340,
+            204,
+            442
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "11": {
+      "name": "Contour",
+      "file": "11.png",
+      "sha256": "89e8bcaca87f1efb7175e8e7e45ad085640fd38d80b95df97dd28b1adcbbf316",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/11-contour/architecture.png",
+          "sha256": "4837e036016ffba1d09d9ed57d8378b9e6388414044b30474307df768d2d4803",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            340,
+            170,
+            442,
+            272
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/11-contour/botanical.png",
+          "sha256": "f022bd5b8c4255bed0ecd61302091f469dbaddb9aaad9f6c12ba613ab60981be",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            204,
+            306,
+            306
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/11-contour/still-life.png",
+          "sha256": "13ffd142ffafac32f2624f8009de6795df211f2d9166b286a56ca56ea4917897",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            340,
+            204,
+            442,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/11-contour/architecture.png",
+          "sha256": "0760ec190e7d5b07c93acbe4a5b13523b4aa84471722bdceff6e88216e83fd4e",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            102,
+            68,
+            204,
+            170
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/11-contour/botanical.png",
+          "sha256": "0a9aa37450b00b10cd1f1a17a672dfb030c1687e222280a4776e807b1bd215e7",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            170,
+            238,
+            272,
+            340
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/11-contour/still-life.png",
+          "sha256": "a50e8bab003cf2b3b3d64aaa0e059c075d95b6a486537b3943cbdaf0dd67909b",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            136,
+            170,
+            238,
+            272
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "12": {
+      "name": "Coloring Book",
+      "file": "12.png",
+      "sha256": "5131ef759585767825f93e16e70242d080dd4109ccdfc9be722acfef16459c1d",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/12-coloring-book/architecture.png",
+          "sha256": "b225a7e1254d39ffc90152f554bdc22e222d532e258cae25ad4da51afb848c0d",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            272,
+            340,
+            374,
+            442
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/12-coloring-book/botanical.png",
+          "sha256": "1f1f000fd68718e22eb0ba9d66409d82043122d013a1ed14f1c0d41d2579f50f",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            136,
+            306,
+            238
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/12-coloring-book/still-life.png",
+          "sha256": "0c5a003cb1c78245c4adda78a973155e8def0aa57089816351661083a2294ab2",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            68,
+            340,
+            170,
+            442
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/12-coloring-book/architecture.png",
+          "sha256": "f83359c29a990928106da62a5d825b633a18d6c1c05ff457c128a0a712657622",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            272,
+            238,
+            374,
+            340
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/12-coloring-book/botanical.png",
+          "sha256": "df604faff9e32bc365a3c120493eebca1484a9b42b09b22c2ced201f77975597",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            272,
+            136,
+            374,
+            238
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/12-coloring-book/still-life.png",
+          "sha256": "cd05eb89e512ea4fbbacf8d26a8b1f16336f331ad6be3a054dc872610f10ab6b",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            102,
+            204,
+            204,
+            306
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "13": {
+      "name": "Noir",
+      "file": "13.png",
+      "sha256": "a505c644a617cf4a2c5380d101ce76a2e156ad9ee55d73b263599ea55020884d",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/13-noir/architecture.png",
+          "sha256": "812c003455d6731a3fe47852402c733b240fc29f0a16dfb7fe85a4b18bde8d7b",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            170,
+            374,
+            272,
+            476
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/13-noir/botanical.png",
+          "sha256": "118568ae1c18c7586953a96af63fb753ea24f38b2c8a67dc0729899307188072",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            136,
+            68,
+            238,
+            170
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/13-noir/still-life.png",
+          "sha256": "4486d2fb1c02c90c7523100fe480925cced542f16d6b58a5c5238923e46f7c74",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            170,
+            170,
+            272,
+            272
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/13-noir/architecture.png",
+          "sha256": "ca1d9baa00d0074816699f74fac4da2aa9ffc7d85da40b2e903cb597c2a8ebb2",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            204,
+            272,
+            306,
+            374
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/13-noir/botanical.png",
+          "sha256": "b38369d703c42b2cb3b376eab19f22528ec39489e962561916abd7687b9d4759",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            340,
+            204,
+            442,
+            306
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/13-noir/still-life.png",
+          "sha256": "7f19dffe643fbe3ed281dff8707da1b5253affa3754be81a83e89a19951a532a",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            306,
+            272,
+            408,
+            374
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "14": {
+      "name": "Scratchboard",
+      "file": "14.png",
+      "sha256": "a99b487ec9e125e2f0ae2ac2b1776b7fb0a9e7a1105397d48e8b3349f5fae432",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/14-scratchboard/architecture.png",
+          "sha256": "946b05644d91fc4f483eb10eb28dc574e5eab8a16446804454d1aee404e7b9b1",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            306,
+            170,
+            408,
+            272
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/14-scratchboard/botanical.png",
+          "sha256": "7eb775c1707279bbc2dbbcef21232d6866dd6f46dc78e40022860435d48d53e8",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            102,
+            102,
+            204,
+            204
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/14-scratchboard/still-life.png",
+          "sha256": "15b02311e0a447e5e0427b052981db1874b52451c3303ed219b15e8c7abe8b00",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            204,
+            68,
+            306,
+            170
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/14-scratchboard/architecture.png",
+          "sha256": "1f96512e38c21f3a30904eb3647671cf202790239dfa85f944184980aa66d1b1",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            136,
+            170,
+            238,
+            272
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/14-scratchboard/botanical.png",
+          "sha256": "5b82beb5117f7c04a3127a36b5c32a5dabb925f810881a4362d63092c2a21125",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            306,
+            238,
+            408,
+            340
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/14-scratchboard/still-life.png",
+          "sha256": "68f1420c3a2dc514bd81671ac2cdd687ca3b78e5e968206a77473e1670b8cb83",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            272,
+            238,
+            374,
+            340
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "15": {
+      "name": "Blueprint",
+      "file": "15.png",
+      "sha256": "c4d8617e311d4ecc3e01b40d17d2a92ee4753f412f135dc7833bf42f6efd147a",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/15-blueprint/architecture.png",
+          "sha256": "4187c18d8d19f7e0300a4117f6caf4fb093af82af71be5a4ada74072eb63389e",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            340,
+            238,
+            442
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/15-blueprint/botanical.png",
+          "sha256": "0cac4cc0a7a5bb8312aef3196378d2caea02492ea4e35d2a916c626c115c08a6",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            238,
+            68,
+            340,
+            170
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/15-blueprint/still-life.png",
+          "sha256": "b01f7b9bc4e8f9c61b29a6bd41544b1a4f6f472a21c255163ce17f28eab9a78d",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            102,
+            238,
+            204,
+            340
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/15-blueprint/architecture.png",
+          "sha256": "9a468c31ec2a0facebbb8e73350f602d5f8f155acac5728adf79561bb59fb478",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            170,
+            340,
+            272,
+            442
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/15-blueprint/botanical.png",
+          "sha256": "55372ad732076090b234d51b1629777865fac9d156f464144afe65c4b89e9655",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            238,
+            170,
+            340,
+            272
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/15-blueprint/still-life.png",
+          "sha256": "7e34450acb910cb4b94b8a21ff19208b359b794483f64dbd98a84d8991171f3b",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            68,
+            374,
+            170,
+            476
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "16": {
+      "name": "Pop Art",
+      "file": "16.png",
+      "sha256": "729a2d9030b4dc9bf6148355b010f537a3d1541ddea069a5a1c819f434883107",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/16-pop-art/architecture.png",
+          "sha256": "f5f43a977ab5349f0234a0bc2df2287a57584cd70fe6bc06f876897a7f5b9051",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            170,
+            102,
+            272,
+            204
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/16-pop-art/botanical.png",
+          "sha256": "a6bcff306e05b83e0712de26bef5ecbe3c0b320587ecc2cb3ab0357bd7f11068",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            238,
+            272,
+            340,
+            374
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/16-pop-art/still-life.png",
+          "sha256": "145be66365d57ab852d53c3debde47de4ba2ef7bb04e82864ac01bbbe2a62d55",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            408,
+            272,
+            510,
+            374
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/16-pop-art/architecture.png",
+          "sha256": "22afd3d24723d8141835e4f017442eeac057d538f4fc8abaa0a8668286ec6f47",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            102,
+            272,
+            204,
+            374
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/16-pop-art/botanical.png",
+          "sha256": "7862595224ed1c75985b4ddd0efd7f83eac7c0bd7b7a1708c584c4f9344e7fdd",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            204,
+            68,
+            306,
+            170
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/16-pop-art/still-life.png",
+          "sha256": "1df81db5b22e9c9613945dd8063fb415867f01cd8bda9cc8af54171f4eae28d4",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            34,
+            306,
+            136,
+            408
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "17": {
+      "name": "Tattoo",
+      "file": "17.png",
+      "sha256": "29f65b8d3fd8ca114a9829dc8318f9f7febefdf99e30eb0e56769a7288e499a1",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/17-tattoo/architecture.png",
+          "sha256": "a8bfcb0f759b105e2f35133341e86c99a0fbd788a669b629b9f8b24281b8d731",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            136,
+            238,
+            238
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/17-tattoo/botanical.png",
+          "sha256": "f6f3ef71628c0c47adc81f46c526394e2a2c1f1dfcfd67ef4b1e31433256e928",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            102,
+            170,
+            204,
+            272
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/17-tattoo/still-life.png",
+          "sha256": "64ca78d4b92ec1a16d0d3c029793d0c73a09da83fb64d06a3107e8ebb6952248",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            204,
+            136,
+            306,
+            238
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/17-tattoo/architecture.png",
+          "sha256": "0ba01dba8e610d8d1bbbfc11659c50487c045904bf9c1d2e81d91c76beda81f9",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            170,
+            136,
+            272,
+            238
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/17-tattoo/botanical.png",
+          "sha256": "17a3ba0962d98ab8070b8c22b8a26a6bd71ee389ca4ac7b98b33aa9c47107815",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            306,
+            374,
+            408,
+            476
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/17-tattoo/still-life.png",
+          "sha256": "83883c6aa126389e50d2fe0c234e0c15638ccf9ddc1375eb2825b9ed7024dbfe",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            272,
+            374,
+            374,
+            476
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "18": {
+      "name": "Photorealistic",
+      "file": "18.png",
+      "sha256": "c7d29aa88073fe72b3812800d4b9101cf8576d5f6fe7b70b6df60b0798472376",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/18-photorealistic/architecture.png",
+          "sha256": "19ebc8586ecaa862ee2487971e7e69165f2275ded8999141b2e2888ab327e5da",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            340,
+            136,
+            442,
+            238
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/18-photorealistic/botanical.png",
+          "sha256": "e763bc31505d82b1b796e0ef04724e8e22e8431fd15e6d12501573f24a596e9f",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            170,
+            0,
+            272,
+            102
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/18-photorealistic/still-life.png",
+          "sha256": "e22b893f13d541d590827fdc6fe97b3d84fcb3ca5655134e8f9900bf7c01ecbe",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            272,
+            272,
+            374,
+            374
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/18-photorealistic/architecture.png",
+          "sha256": "2248a52514ef45b02c965b3fc96647280ff69e094971fa9e9bb17e5a6bc7794f",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            306,
+            136,
+            408,
+            238
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/18-photorealistic/botanical.png",
+          "sha256": "45728c513d395123b9858d19d6de84f3af5b91492508b65fef189e97ff628757",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            238,
+            238,
+            340,
+            340
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/18-photorealistic/still-life.png",
+          "sha256": "d7461565185b75e316ecfe827a984ab1b2f6dcdb305e2c9f83118e26c7b4debf",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            374,
+            374,
+            476,
+            476
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "19": {
+      "name": "Silhouette",
+      "file": "19.png",
+      "sha256": "ca1aeb49d17e2c0da7c1494049ea1dcc8589b22849c71cf415b03e66d1b29c85",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/19-silhouette/architecture.png",
+          "sha256": "8d8c59a76bead5845c44bda2a08e4ce87ed583e132d43abd5feefce8dc8236e6",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            238,
+            408,
+            340,
+            510
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/19-silhouette/botanical.png",
+          "sha256": "da32253413a2a92e98c43d1b02e8ddb403b522f49c48b58f4987aca4f4dcea77",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            68,
+            204,
+            170,
+            306
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/19-silhouette/still-life.png",
+          "sha256": "4b87b2b0d92fed70c7d0ebe27aa84eefca13a1e44c42da05531fbd4aee0c9734",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            340,
+            102,
+            442,
+            204
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/19-silhouette/architecture.png",
+          "sha256": "a5e055e9bc9499252f4e461fc61e8a706be5eeb8799af3e15978af6fbcbb2d53",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            170,
+            408,
+            272,
+            510
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/19-silhouette/botanical.png",
+          "sha256": "73bb689ca4204b70a1a43350df2de3224b460816b699eb5bdea24e2a2bf71fbf",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            136,
+            408,
+            238,
+            510
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/19-silhouette/still-life.png",
+          "sha256": "3387e0259099d73b3530b2fbe74c6607c16b6234da55dd9e17c9d4d5282afe21",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            408,
+            340,
+            510,
+            442
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "20": {
+      "name": "Unhinged",
+      "file": "20.png",
+      "sha256": "42108cf214900601d8ebcfe6738d000505db8003fa2bdc471c241f135b65eac9",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/20-unhinged/architecture.png",
+          "sha256": "5a8b21a08e870829f19c98bf6f145b70f810171f6f643a856733e55e24d0feaf",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            374,
+            170,
+            476,
+            272
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/20-unhinged/botanical.png",
+          "sha256": "814a5d867759b9ade503c34781d9b01d7f91e115efcb407a71a5d89846719999",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            204,
+            306,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/20-unhinged/still-life.png",
+          "sha256": "02acef3d3790024e7063a040373b49fe30aab18c1b611c482888bc6b71a83695",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            170,
+            374,
+            272,
+            476
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/20-unhinged/architecture.png",
+          "sha256": "cdf8a5bf38e68226e3688829c4f4a4e9657c01ff46377cdbf81dd6060b8a5ade",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            272,
+            306,
+            374,
+            408
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/20-unhinged/botanical.png",
+          "sha256": "c38fd9c9d37d2f08614c039b65fed82858bcd5328459d2661ebc651ffa5ff301",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            306,
+            374,
+            408,
+            476
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-02-Styles-11-20.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/20-unhinged/still-life.png",
+          "sha256": "aed753af1861afb6ac9c152e71e361e5df419b52148c57b6720c73ad71abf460",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            340,
+            272,
+            442,
+            374
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "21": {
+      "name": "Glass Engraving",
+      "file": "21.png",
+      "sha256": "f696fdd6131ddf6c0e1d9dffedb58f38056a429661d1c001f2e68fb42d519c00",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/21-glass-engraving/architecture.png",
+          "sha256": "645b4f2f5fcb03fd52b469a92ee30995af1da5e9476b6af4a5a0ea361d2dd6a9",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            306,
+            374,
+            408,
+            476
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/21-glass-engraving/botanical.png",
+          "sha256": "5f803a9eec796e51dd4bcc9c090922ecb61f85db51bd63b9a837ed76eabda394",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            136,
+            136,
+            238,
+            238
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/21-glass-engraving/still-life.png",
+          "sha256": "16ab10da6b2baf4d80da6ef901866146176429f4133752cbaf4a25e4f5fa07f6",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            306,
+            340,
+            408,
+            442
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/21-glass-engraving/architecture.png",
+          "sha256": "aaf8d9ca60a49780817542bbc46d97669fdacfce2a56423d4f7a3e3b08f1ed87",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            170,
+            306,
+            272,
+            408
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/21-glass-engraving/botanical.png",
+          "sha256": "51b42d6ed040f709736643288f2542423b54e35adb1d4a22474d7a0281b2a668",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            102,
+            102,
+            204,
+            204
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/21-glass-engraving/still-life.png",
+          "sha256": "99092de494a613db582d431de149add8d5ebd0c2fd20e2c2979598f5af7e8cbe",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            306,
+            306,
+            408,
+            408
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "22": {
+      "name": "Linocut",
+      "file": "22.png",
+      "sha256": "75d898bc1a8b5ae9da3bb4291c83eb67e0fb4549c6c05427fe8517b095a2ea2d",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/22-linocut/architecture.png",
+          "sha256": "df469bc38f8f918ae3a31abd83585de9aeba472461d4a6ac480f9cad224d738d",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            170,
+            238,
+            272
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/22-linocut/botanical.png",
+          "sha256": "55cf32470e33648666d45be75c9655d2637ebd46a091a1707394d3144a5d593c",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            238,
+            272,
+            340,
+            374
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/22-linocut/still-life.png",
+          "sha256": "ec42ffd7d8ac72e3b3ff021d459ffc09b388e38f675536c36bf5c1c6d86f1d23",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            68,
+            306,
+            170,
+            408
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/22-linocut/architecture.png",
+          "sha256": "9fa90afb5e2293d8de6136f87ef9edf3fb479a553b35370c628acee1c66854fb",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            136,
+            136,
+            238,
+            238
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/22-linocut/botanical.png",
+          "sha256": "0e042c8ee8be4b400b32f5e76cfce0dc30de9ca4937fd10f7875512fc7f64918",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            306,
+            68,
+            408,
+            170
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/22-linocut/still-life.png",
+          "sha256": "569865161601904c47fa0fc0db1e53f03e7964402bcdeef269b4e142a6141fb4",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            238,
+            374,
+            340,
+            476
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "23": {
+      "name": "Banknote",
+      "file": "23.png",
+      "sha256": "05c9ffa85bbc95bdbc3a0543b90d828f811226143ea17417a0fed44b8c922b4a",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/23-banknote/architecture.png",
+          "sha256": "710d5a2a25a172cccf581f28d9ea106b3f68f357759d37b76fd40a4c9e2c41a8",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            272,
+            102,
+            374,
+            204
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/23-banknote/botanical.png",
+          "sha256": "08c95c5dcf225bc3902f98bf0349cebb83bdcaf605f2dc626e1367688a12bbf2",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            136,
+            238,
+            238,
+            340
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/23-banknote/still-life.png",
+          "sha256": "616ac9fb9f45649951dc66138dcaab82b6726877b0f5bda0a91eb0d4e7372b9f",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            374,
+            374,
+            476,
+            476
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/23-banknote/architecture.png",
+          "sha256": "2423da726273905af90d698d0d7bee7baffa62c48f00d78e40ae43c5fa8bee67",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            136,
+            102,
+            238,
+            204
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/23-banknote/botanical.png",
+          "sha256": "8a5c827e45526a08ec8c2088e5a9c4facd2a5128322e41fc2f45ac042c256f64",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            102,
+            272,
+            204,
+            374
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/23-banknote/still-life.png",
+          "sha256": "a84ea9e09cb8822276bd35051e168ec9691dee5bb1c4853477c189ea0213dbfe",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            170,
+            408,
+            272,
+            510
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "24": {
+      "name": "Mezzotint",
+      "file": "24.png",
+      "sha256": "628b59a0839e1778e77b5af5ed2b05f200e60787d04a49a8ea659ca124be466f",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/24-mezzotint/architecture.png",
+          "sha256": "7a21362fa7827643d5b728896a438aa45c6fdaf57ede613c673a584a0129f841",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            306,
+            136,
+            408,
+            238
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/24-mezzotint/botanical.png",
+          "sha256": "bbdd1e52271df85ddc82bc88d35740ceb2ec99019b967e888c759bae031e1bde",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            136,
+            306,
+            238
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/24-mezzotint/still-life.png",
+          "sha256": "7137abb5fcf9731a7a992e2fe3733e70ee1a0261e9fc52d8ca2abf1a9106d422",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            238,
+            102,
+            340,
+            204
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/24-mezzotint/architecture.png",
+          "sha256": "c2cadc1cda62bf30ccb578976f570f34baaaeaae8204d2d9e347ae671d0ae63d",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            374,
+            306,
+            476,
+            408
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/24-mezzotint/botanical.png",
+          "sha256": "a90051243bcf79cb165fb9a70140312f6d2c0d8a4c2c42d47c86a2b74ef471fe",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            102,
+            102,
+            204,
+            204
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/24-mezzotint/still-life.png",
+          "sha256": "b69122de4115e104ccf72c82234fb72849590b4eae0dfe24feee804e3a67825a",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            102,
+            102,
+            204,
+            204
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "25": {
+      "name": "Drypoint",
+      "file": "25.png",
+      "sha256": "876927114130cf9234800f27e94870a2649c0f90907d0e6603dd7eb15ae49b82",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/25-drypoint/architecture.png",
+          "sha256": "8ccf7e40a1a20644120cea47c297e1fb80ed7878dff54878a4710e7c6a7ca6b3",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            306,
+            102,
+            408,
+            204
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/25-drypoint/botanical.png",
+          "sha256": "a18801cfaa48ba24701733bd33dc3a7164cbf0e7eba1c28c47460365699a428f",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            272,
+            170,
+            374,
+            272
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/25-drypoint/still-life.png",
+          "sha256": "cc809c14056c6c340c67c73a199af67e9f0504f6ea7227ac05266f802305cab8",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            68,
+            340,
+            170,
+            442
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/25-drypoint/architecture.png",
+          "sha256": "2e46b525e2f90ac2b31091ce3d30cef1db274f4f63c6170178b2d2acce6663b8",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            340,
+            374,
+            442,
+            476
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/25-drypoint/botanical.png",
+          "sha256": "927c571897d1427c4ecd9ac9f00adce23f921bc6d1c1058bd41502b74b676976",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            170,
+            136,
+            272,
+            238
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/25-drypoint/still-life.png",
+          "sha256": "166b9537678c41a9f0848d8016a35edba4d7a90d7114b4233f387155a6c355d4",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            34,
+            272,
+            136,
+            374
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "26": {
+      "name": "Japanese Woodblock",
+      "file": "26.png",
+      "sha256": "f567d816309214abc0407485ceda70d699c7b713dd712fe6959809a37b22bd56",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/26-japanese-woodblock/architecture.png",
+          "sha256": "c9cc3629d0758e0b9ae542d096f8c20d554e5e2a9013558f21714d6a22189204",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            68,
+            340,
+            170,
+            442
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/26-japanese-woodblock/botanical.png",
+          "sha256": "88019826e7a39a8dc53f2125e35dd55e42590b3778cc0b20e294ac23ef7088bf",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            238,
+            204,
+            340,
+            306
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/26-japanese-woodblock/still-life.png",
+          "sha256": "a5cdb06467f38b0bb3d82db9f181b40c0dedc222a978adbced259667506a7824",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            306,
+            408,
+            408,
+            510
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/26-japanese-woodblock/architecture.png",
+          "sha256": "d5b0ed23b9a70d91b70a88f25c9775a0c7fe46c1a627e9bf4c8fbe7479776511",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            170,
+            170,
+            272,
+            272
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/26-japanese-woodblock/botanical.png",
+          "sha256": "b26ab583c87c12c6ae6498a5258b2a49d87f332517dcb82aff736b4f0922aed9",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            306,
+            170,
+            408,
+            272
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/26-japanese-woodblock/still-life.png",
+          "sha256": "bf2be1a53e8a459f864b6b592a5266676a3e5dde8e96ba7a1d50a61dbc72256f",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            408,
+            408,
+            510,
+            510
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "27": {
+      "name": "Brass Rubbing",
+      "file": "27.png",
+      "sha256": "b1034a59ac0351a98ec3370601be8386e1255590b9f98d23195d48f8d1223043",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/27-brass-rubbing/architecture.png",
+          "sha256": "a36d4a3e6df87b861373316baa57fabc2ffdf25bcd2e59e043c7b5c5396f17f9",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            340,
+            170,
+            442,
+            272
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/27-brass-rubbing/botanical.png",
+          "sha256": "908da147280fa92f2452efc383f862ff7706646e4df9ed9749b8d68111380fe2",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            136,
+            170,
+            238,
+            272
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/27-brass-rubbing/still-life.png",
+          "sha256": "6ad9f4448fe46bfb09d4cc384ec2df40620f2bf9d36427e9eff97e6dd1472909",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            170,
+            136,
+            272,
+            238
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/27-brass-rubbing/architecture.png",
+          "sha256": "8a2aee364811b7fb37c383ff75901943b9202641061fdd37698550ad5ce11ba0",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            204,
+            238,
+            306,
+            340
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/27-brass-rubbing/botanical.png",
+          "sha256": "ecdb85ffa175d649c061f997a15224897a165b9c35e00c647bfc324322cdb3d1",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            170,
+            34,
+            272,
+            136
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/27-brass-rubbing/still-life.png",
+          "sha256": "4e260b40fdb51fcad61c253ce8c847d1690f96b7327c3e76500c3843365dbc7e",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            340,
+            306,
+            442,
+            408
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "28": {
+      "name": "Wheatpaste",
+      "file": "28.png",
+      "sha256": "fc0bbacb653068a4c725e608c5f4dc68df36d43d84430c8f1f898e8fe773fd58",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/28-wheatpaste/architecture.png",
+          "sha256": "6c2e1fde9229448a4d528a0559b34778911b9be90e6004a6d1823c68ab4f74da",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            68,
+            238,
+            170
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/28-wheatpaste/botanical.png",
+          "sha256": "75396e2699330fa1d8dc597d8ecd5ff37bc8b7b7a337fc2e2176deafce2aae20",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            238,
+            136,
+            340,
+            238
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/28-wheatpaste/still-life.png",
+          "sha256": "1900425ee597874d2cc7b99945b93f7d83c6c330221cba3f74e70254f13c0f23",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            102,
+            272,
+            204,
+            374
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/28-wheatpaste/architecture.png",
+          "sha256": "96ec9fe047c8f1fb532d64e06a0db74e1f3a155a250477136f21da8563d99435",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            102,
+            170,
+            204,
+            272
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/28-wheatpaste/botanical.png",
+          "sha256": "f7ea637cf7551e87d74dc74e8ad2fd051617be0d251f1b109b4c74a643e40686",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            170,
+            68,
+            272,
+            170
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/28-wheatpaste/still-life.png",
+          "sha256": "bc48415b492d7d2f4ddd8762b30337a95ba7208774b00fa92b6c107899669d7f",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            102,
+            408,
+            204,
+            510
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "29": {
+      "name": "Revolution",
+      "file": "29.png",
+      "sha256": "917a6d1d2f60ffe60eac263cb0f91eb8aed65b382317c24de24f0f50fc790016",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/29-revolution/architecture.png",
+          "sha256": "2d72cea3dacc2c76e5d47d78bbc532088310aef38d02a1d17ee0c099916321a6",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            170,
+            374,
+            272,
+            476
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/29-revolution/botanical.png",
+          "sha256": "f4d9881e54f5675f07a31a78077e3043bc771889ede459683702b22c26b04c48",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            102,
+            170,
+            204,
+            272
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/29-revolution/still-life.png",
+          "sha256": "ce8b62ec63c703ab680c99b098c3c20c7d58364346867e732bda4228d3a45f34",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            238,
+            170,
+            340,
+            272
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/29-revolution/architecture.png",
+          "sha256": "ae64d6ba0225c0ffef926b729311f0810eab85031b2a62d32a2d7981993b1025",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            340,
+            374,
+            442,
+            476
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/29-revolution/botanical.png",
+          "sha256": "aaa26490d846dc6eab78982aad074fd894dd52ee544b1ffa5fa9d76cb48512aa",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            306,
+            102,
+            408,
+            204
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/29-revolution/still-life.png",
+          "sha256": "a1dfe3cac4042e67143816bc71e8de29692ef36b9e00109e9c0b754f69979f6c",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            306,
+            374,
+            408,
+            476
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "30": {
+      "name": "Halftone",
+      "file": "30.png",
+      "sha256": "99f92b4cef21c66657c4f0e795aca949ce2a9f34b6b0c171b9695ad60bba807b",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/30-halftone/architecture.png",
+          "sha256": "06cba3e42ed7fdb597a2ff095ea26eedf29aee6697b6c3436a7448b3adbcd63b",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            306,
+            204,
+            408,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/30-halftone/botanical.png",
+          "sha256": "c1a85fc820cfc17a8e435ee42e52efd8382d65c82c6e7a190e270bb5ade6f6f2",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            34,
+            306,
+            136,
+            408
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/30-halftone/still-life.png",
+          "sha256": "71dbba1120982c010d430f55d5e6aa1555dbc5458bd4fb1db048e6b86f1c8525",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            272,
+            408,
+            374,
+            510
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/30-halftone/architecture.png",
+          "sha256": "90a62528f52ecb140c44af5380bfcd9b3854657204b6f69ed664a7a459ef5bf3",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            306,
+            306,
+            408,
+            408
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/30-halftone/botanical.png",
+          "sha256": "8706f16064e13d2423c5ba4476e36b2689dc6037d2aad4b3e3d8056bb4f1df39",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            238,
+            238,
+            340,
+            340
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-03-Styles-21-30.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/30-halftone/still-life.png",
+          "sha256": "2e5bcdcafaf1a32731d11d52166d20ebc1e5fd692635dc178b0e3e092b5b4c8b",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            0,
+            340,
+            102,
+            442
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "31": {
+      "name": "Screen Print",
+      "file": "31.png",
+      "sha256": "fdad3e35b819b4e72f74f9fafecff95c76b620ff270dc026a138f70ac87d3cd2",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/31-screen-print/architecture.png",
+          "sha256": "005d982806f75937041fadcb91e3f29cb0390068e11f09538618924628ab01c0",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            306,
+            170,
+            408,
+            272
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/31-screen-print/botanical.png",
+          "sha256": "261bf81f478912611e89b8b5ec9a5dc0868bd854780d5da14de871d115189f5a",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            374,
+            340,
+            476,
+            442
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/31-screen-print/still-life.png",
+          "sha256": "61d72deaef5ac2fc64074ab3b61f908875e46989f11b9cef77c4e9e92eb47c28",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            68,
+            340,
+            170,
+            442
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/31-screen-print/architecture.png",
+          "sha256": "58c50f33d3d58092f1001a57858d71913ab656fd6fe807f7ba545e8110ed2456",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            272,
+            340,
+            374,
+            442
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/31-screen-print/botanical.png",
+          "sha256": "e701a9d6db78076908c97aeacd86152ad8d6d27e81cf0ca9cc4447bc2f3134c2",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            340,
+            408,
+            442,
+            510
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/31-screen-print/still-life.png",
+          "sha256": "2bd6be875665efd01bc87cb69d762c3ebddedfc19a47bf5c968cc96e513ee60e",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            272,
+            306,
+            374,
+            408
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "32": {
+      "name": "Ransom Note",
+      "file": "32.png",
+      "sha256": "857f1ef81a07e5ca276d25d58e22fe1b6550723f69022af86fcdca5145f7f77f",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/32-ransom-note/architecture.png",
+          "sha256": "073f2f1bdef8ba018a5b853bd26e0ed9153589c587ea86c0bf157809e88455fc",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            204,
+            102,
+            306,
+            204
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/32-ransom-note/botanical.png",
+          "sha256": "7ca4b59a84e586e531cc97cfa6e389acb3b5235ff367b60aec868f8bbad77424",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            102,
+            136,
+            204,
+            238
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/32-ransom-note/still-life.png",
+          "sha256": "0f4cf759a9b7cb8f142253afb67a10287833508a68671e37eee434127e518d44",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            374,
+            272,
+            476,
+            374
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/32-ransom-note/architecture.png",
+          "sha256": "09fba7557605f4d7275ccaf6616c588ce3bc6faaccb4dae512564050d3de1317",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            374,
+            102,
+            476,
+            204
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/32-ransom-note/botanical.png",
+          "sha256": "4b0fdb1b84e17e3c69ffd7d4e7d11bb429f0169b240248d45b628021ff186d40",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            170,
+            306,
+            272,
+            408
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/32-ransom-note/still-life.png",
+          "sha256": "74a09dc7e71712a25a89bca0e04648b4e5f8010ac71a32f9d6e5d88584f60249",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            408,
+            204,
+            510,
+            306
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "33": {
+      "name": "Graffiti",
+      "file": "33.png",
+      "sha256": "edcd51d329a043a4c71dc969caf0cb2fe424d73f5ad1578b7ef85489e3d4572a",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/33-graffiti/architecture.png",
+          "sha256": "74536c4567746f2c7c0bb8a52d495d999615ee5c0c7e70463de0393de9b004db",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            170,
+            68,
+            272,
+            170
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/33-graffiti/botanical.png",
+          "sha256": "6a7a9413049705289664499d83228609e8f49ba12ea4719a21c2129a9d985782",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            204,
+            306,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/33-graffiti/still-life.png",
+          "sha256": "fd7b3e38e0d5ac5553bac8be2123288106adfec69340ad5c02bd007232616239",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            306,
+            102,
+            408,
+            204
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/33-graffiti/architecture.png",
+          "sha256": "61f1405c2a3567f170a74ee66df221b237db3bdb070cfa5338a69318b8d338dc",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            34,
+            272,
+            136,
+            374
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/33-graffiti/botanical.png",
+          "sha256": "2ff49da6e6b8b2f4f20caa9a540680c0e2cd56b32bac336b35501815ee570b7b",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            238,
+            68,
+            340,
+            170
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/33-graffiti/still-life.png",
+          "sha256": "1d1c0db74cff369f089819bf22c2ea78ba57fbd53b03e358311a4ef5ce414bc7",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            238,
+            340,
+            340,
+            442
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "34": {
+      "name": "Risograph",
+      "file": "34.png",
+      "sha256": "3c705b2c50487e25cd9bd8c6979ff2c153801e9a157f13ca421a0921647ab5e1",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/34-risograph/architecture.png",
+          "sha256": "bcc6919db0f756fab227465ecec75a522b7b3705762126b6a83642a759efa5f4",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            68,
+            340,
+            170,
+            442
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/34-risograph/botanical.png",
+          "sha256": "28194d93a2805282770510a94f3a092dbdc12d6043ec401f15c651bad61060c8",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            68,
+            238,
+            170,
+            340
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/34-risograph/still-life.png",
+          "sha256": "36da21f6682e742b4a3221bfdb0eedb530392cf3e3eee9db7fe0d60588968942",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            306,
+            204,
+            408,
+            306
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/34-risograph/architecture.png",
+          "sha256": "734d4d6fc50cac85c0fe804160b658a99400c67dd121c7c9a81ba374da7cf08d",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            170,
+            340,
+            272,
+            442
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/34-risograph/botanical.png",
+          "sha256": "6a672c82f33335c72c6c8d65c32d88a986aad871dbbea4c6bb518b299548e00c",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            68,
+            340,
+            170,
+            442
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/34-risograph/still-life.png",
+          "sha256": "3e032920db00fdf11e779a750d0ce137969e851656fb1424ec8d83eb1c4f0403",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            204,
+            374,
+            306,
+            476
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "35": {
+      "name": "Album Cover",
+      "file": "35.png",
+      "sha256": "36a8311268a07b2b223556e64b680c84d27c32862f4a388990976543d560421b",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/35-album-cover/architecture.png",
+          "sha256": "3f95056f2ce5771f86f06735514b105a34e89ed771d547b63602ad4ee5f5e152",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            408,
+            68,
+            510,
+            170
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/35-album-cover/botanical.png",
+          "sha256": "f94244f20703886babed52443aa8bda1dfba8ce8ee1ebd11dcbf16e32e722819",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            272,
+            306,
+            374
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/35-album-cover/still-life.png",
+          "sha256": "c892aa5d46ac34bca6fd73c34774c212f5f2245a4b3381338be0ec0257a25268",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            136,
+            408,
+            238,
+            510
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/35-album-cover/architecture.png",
+          "sha256": "d9171a8e89f07fd354b430bf24bdc963a4f73090cd7148ac22e16abda2edc456",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            340,
+            238,
+            442,
+            340
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/35-album-cover/botanical.png",
+          "sha256": "c9081882f548c1908b1a7516cc111f82785d1373d1f1b117e5d14bd59ad77a96",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            0,
+            340,
+            102,
+            442
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/35-album-cover/still-life.png",
+          "sha256": "71381945f9e20b3c13194416c858f0a51689e1f9ee10763751ea014559989e70",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            68,
+            102,
+            170,
+            204
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "36": {
+      "name": "Topographic",
+      "file": "36.png",
+      "sha256": "f6c69c95a960d914db793061aed022d4db0ad360f61267c92bcda7d75e1a2b3e",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/36-topographic/architecture.png",
+          "sha256": "d1941cf00d7f7afa46325d4eeccd4f30c7dc382e4451880204a4fb19635b8583",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            102,
+            238,
+            204,
+            340
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/36-topographic/botanical.png",
+          "sha256": "85335334c7b42ca9cbd1f2d9959b18740046bea21ed5f2d6813696df5331ff22",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            170,
+            306,
+            272
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/36-topographic/still-life.png",
+          "sha256": "04948b7a94650d7492e5acb0591051c35b38b65180381b96643a95199356fc44",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            170,
+            374,
+            272,
+            476
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/36-topographic/architecture.png",
+          "sha256": "66150e7d661bff1f6a84701fe452b31190a30d8ad49467faa65f920f12fab139",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            374,
+            408,
+            476,
+            510
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/36-topographic/botanical.png",
+          "sha256": "eb8e32afeaa67cf24ee46ebddc3836cc111a4e3e99eeb18bcd5752e5da35fbad",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            204,
+            204,
+            306,
+            306
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/36-topographic/still-life.png",
+          "sha256": "f64cd75c38505ab3f40540df50738203676389b66bc417ad1e67eef8f6185650",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            136,
+            204,
+            238,
+            306
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "37": {
+      "name": "White Etch",
+      "file": "37.png",
+      "sha256": "c4db7da4cb2e61facca95a10d066a3853daf2fb44d1fc32efc2bea65c354dd72",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/37-white-etch/architecture.png",
+          "sha256": "2f9fbe0b82ba5d81caab53aa2b276a5c9bfe3a4763c0b6faff1c7abba328e07b",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            170,
+            238,
+            272
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/37-white-etch/botanical.png",
+          "sha256": "f98c4bf90c85917c0f2d85451834de2cf94bfad1b872a635def50df1e1c8dbf2",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            238,
+            34,
+            340,
+            136
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/37-white-etch/still-life.png",
+          "sha256": "2d352982d2b1e41d42b8920d7d35bcb37dce76e20ada213f0651b9eab946bbf0",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            204,
+            68,
+            306,
+            170
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/37-white-etch/architecture.png",
+          "sha256": "6af58ff6efc29db6e8422ed6aed3818cc7f5e90d085d8f67aabcb0155a002fd8",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            204,
+            340,
+            306,
+            442
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/37-white-etch/botanical.png",
+          "sha256": "7a06c0b5d9e7cd3e2ed9eaa84eb993a86ee810cf636cf074aa4f1716a7313535",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            204,
+            34,
+            306,
+            136
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/37-white-etch/still-life.png",
+          "sha256": "65268c517387f0a3fc2b464451dfb0cc27b1cb9f21dd8932580c46279b4267b5",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            238,
+            272,
+            340,
+            374
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "38": {
+      "name": "Pyrography",
+      "file": "38.png",
+      "sha256": "74a583a02a7cad906d017845e763cc5715cd20e447dc7684bd744719ec043daa",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/38-pyrography/architecture.png",
+          "sha256": "d0faae57ec1d2ddad22afe7f4c1be4fc49e760e15360ce77238335495ae05ac6",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            68,
+            102,
+            170,
+            204
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/38-pyrography/botanical.png",
+          "sha256": "b5a54858b9410a283e5157f1c0f63be7646a8a65c59245f8309ae42efb913baa",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            136,
+            306,
+            238
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/38-pyrography/still-life.png",
+          "sha256": "3a9eeafb23975623b76d4d10b3835836618cc5d499f15198b0f5a0d1c55d85b5",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            272,
+            238,
+            374,
+            340
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/38-pyrography/architecture.png",
+          "sha256": "a34c5a1c15a6507f16c3e111d68c4af2b039658dec2c2bf188b18c96d5fb693a",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            204,
+            306,
+            306,
+            408
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/38-pyrography/botanical.png",
+          "sha256": "71e59b3484f7663b34a7fbdf87a9d2807a1ce63b6ce9697649057cca2c4b5dd1",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            102,
+            340,
+            204,
+            442
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/38-pyrography/still-life.png",
+          "sha256": "fb73259c464f7381982e21bd2b8117fea417df7604270522d3d7e1a25ab12001",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            408,
+            272,
+            510,
+            374
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "39": {
+      "name": "One Line",
+      "file": "39.png",
+      "sha256": "33cf5d06d3341b1f435f6ef9b0f5f1a35cfd4bc3540dd1a71a4c97026ffac10a",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/39-one-line/architecture.png",
+          "sha256": "17cdec55ed0d0921a0c23e5d58ee6ebb14a23f794038e411d3e4d6e910c32a12",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            374,
+            238,
+            476
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/39-one-line/botanical.png",
+          "sha256": "0a77cb872f6c94e0fd3ca0bef6373efcd70e7540407c7974f00efe006f3e49f9",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            136,
+            136,
+            238,
+            238
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/39-one-line/still-life.png",
+          "sha256": "af0eb8422226278831e264add43e5c68c4f1ccc6da026480b169e01b3700130f",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            34,
+            306,
+            136,
+            408
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/39-one-line/architecture.png",
+          "sha256": "39d6e5f4b4ed1d6f53105395cb50ab47599fef523fe2403acd677f090d72511a",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            340,
+            102,
+            442,
+            204
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/39-one-line/botanical.png",
+          "sha256": "5124a24495d419686ffc83ca23d5048a4027a76e97a30829fdca6c2b6314cd20",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            272,
+            102,
+            374,
+            204
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/39-one-line/still-life.png",
+          "sha256": "770af7a698305845f61378039b389acde9930d756a2e5189ebdff89781e35485",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            102,
+            170,
+            204,
+            272
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "40": {
+      "name": "Hatching",
+      "file": "40.png",
+      "sha256": "5436ad65cb85cec5964344cf5e1cc3b807df5d60577cb0494a1f195cea4dfa29",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/40-hatching/architecture.png",
+          "sha256": "f9fe4e69fe578e4cd3a82350fdff4c6b215ed9010fabaaae1670e1acbf1d91b6",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            340,
+            374,
+            442,
+            476
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/40-hatching/botanical.png",
+          "sha256": "ee7552b173aca6473a558753bd44d978f739fd16153ef9ac6d63596e47993388",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            272,
+            102,
+            374,
+            204
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/40-hatching/still-life.png",
+          "sha256": "32791e19e320401c5db685abfc914d5f1874e86849684324bb8da100b8186412",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            374,
+            306,
+            476,
+            408
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/40-hatching/architecture.png",
+          "sha256": "7664570df1501c873e0489f450f6ae0043b72206254177cb811efe6df6e301b8",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            306,
+            408,
+            408,
+            510
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/40-hatching/botanical.png",
+          "sha256": "f7d7cd9b55cdab36646e18b22dd3529a9b431e97cfde824295c79cb5c66a374e",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            272,
+            374,
+            374,
+            476
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-04-Styles-31-40.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/40-hatching/still-life.png",
+          "sha256": "e408579cb96e07110d2a8bdc6ac5cba32f5d9329a3d48501473f4b0752a8cafc",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            170,
+            272,
+            272,
+            374
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "41": {
+      "name": "Crosshatching",
+      "file": "41.png",
+      "sha256": "a22a3da19d2c4d6176a0fa8e2c3e8c94972bc84e327a437a0e659541a59a10c2",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/41-crosshatching/architecture.png",
+          "sha256": "c9ae0bf532a4725391334c67d03a7ac0724d99af02bef4e5a4772fefdfce17ab",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            374,
+            272,
+            476,
+            374
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/41-crosshatching/botanical.png",
+          "sha256": "5b34a85729292581931f0041391cc8ecffff6fd84ca795780effcce0956fb16b",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            306,
+            272,
+            408,
+            374
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/41-crosshatching/still-life.png",
+          "sha256": "3292daefca37998eb30e146c4e10e8eac998ff21dddcfcaeeba0b7997d662609",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            68,
+            102,
+            170,
+            204
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/41-crosshatching/architecture.png",
+          "sha256": "96178d61e5aa4ce91c1b1a30fd7a1231b4d01de6139cfb1fbc35861ff5c6da28",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            340,
+            102,
+            442,
+            204
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/41-crosshatching/botanical.png",
+          "sha256": "7ef28ba96f92c7427ee97b637606f2abc17bb550c43a61fe93a6c09d89895457",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            272,
+            374,
+            374,
+            476
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/41-crosshatching/still-life.png",
+          "sha256": "37345583a559f3e8a4c9862013b09affee394ff16a1e0b1e1cd8f19a7815d8bc",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            0,
+            306,
+            102,
+            408
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "42": {
+      "name": "Negative Space",
+      "file": "42.png",
+      "sha256": "baf4025aabc49e50baed00714e6c7a1f2478f343f92ec91d9cd01ac5fe6a8c07",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/42-negative-space/architecture.png",
+          "sha256": "02ecd3ae6efd9a91de3131789a89f4c58aab64482ab469198705da6ff103f718",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            204,
+            136,
+            306,
+            238
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/42-negative-space/botanical.png",
+          "sha256": "42be5a4d67f01fb3c63a8bc218e43959d244b24c816ff908c66d000ffe0e27fb",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            170,
+            306,
+            272
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/42-negative-space/still-life.png",
+          "sha256": "902d52b37bbabc167ed1b48f54c6ff18516d0077dbe0ca5e0be946278c5d138d",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            204,
+            170,
+            306,
+            272
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/42-negative-space/architecture.png",
+          "sha256": "c89b55601c836099bac728a2d3a50e34a3d3f5f0b6de3eafc459307024002f02",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            34,
+            340,
+            136,
+            442
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/42-negative-space/botanical.png",
+          "sha256": "dbbb70d52d5c5cfe5b832972b3290dd5df4fb3e118e1008f6eb5698c13fcc820",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            204,
+            34,
+            306,
+            136
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/42-negative-space/still-life.png",
+          "sha256": "1565354b65f83a34099a7c8170aad88fe778e282b4235290c17b1dbd586d1a0c",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            306,
+            340,
+            408,
+            442
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "43": {
+      "name": "Stained Glass",
+      "file": "43.png",
+      "sha256": "6b272ba91e6cda0966b810502eec81633f580ab400d12d57cb406e913e90ac54",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/43-stained-glass/architecture.png",
+          "sha256": "4363aad218a6e235572cb0c323aab665d28e0f0d252607b8b0e848b79c2d666a",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            238,
+            102,
+            340,
+            204
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/43-stained-glass/botanical.png",
+          "sha256": "13ff6c3b570d909ef3629053a4ad4077a225898f1241e699e191326b6624a536",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            238,
+            170,
+            340,
+            272
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/43-stained-glass/still-life.png",
+          "sha256": "41c5b70b7c526abb50ed44809dda770e883b8f4593dfb0582bdc3540cb96ae49",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            374,
+            306,
+            476,
+            408
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/43-stained-glass/architecture.png",
+          "sha256": "03ceac59fc2083755754b4e581b1c5b90be2b236cacb7678060ff3036f4e159a",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            170,
+            340,
+            272,
+            442
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/43-stained-glass/botanical.png",
+          "sha256": "023f9fb5cacd2d8329583601c7c5f2d971ff60e2b830453143c7b4080e5b47f1",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            306,
+            136,
+            408,
+            238
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/43-stained-glass/still-life.png",
+          "sha256": "169e1393a5b6bff7aa224c12ab8324aa2efaee31f3103bc3b39c979c5ed81178",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            272,
+            340,
+            374,
+            442
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "44": {
+      "name": "Mosaic",
+      "file": "44.png",
+      "sha256": "ce300dcc9716cd52592261f52bd24b7c0712cb0438e43be83c83b14318ab2f95",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/44-mosaic/architecture.png",
+          "sha256": "640ca84b26e3b59667a9a36a3960fd2cd2f073df544258c22164072fdffc2e16",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            306,
+            34,
+            408,
+            136
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/44-mosaic/botanical.png",
+          "sha256": "7c4adc7d81ecca8dd21c9a81a2f3b544569b68398d75e54f8e728b9efe9a460c",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            204,
+            306,
+            306
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/44-mosaic/still-life.png",
+          "sha256": "ebcf451e77a6fd1cb5ef6384b622b4389bf8b4f54349b1da071bdd2bf8a0d114",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            34,
+            272,
+            136,
+            374
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/44-mosaic/architecture.png",
+          "sha256": "436e9358fe31f8d623d1f6e7f2500dacf5cc96f25c9e93fa18be83609f2c6bdc",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            238,
+            136,
+            340,
+            238
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/44-mosaic/botanical.png",
+          "sha256": "d578a650e975e55197db278ae9324297852b535321e26e167e322db2ecbe9292",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            340,
+            374,
+            442,
+            476
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/44-mosaic/still-life.png",
+          "sha256": "2474935fb324d1eda7e0ac7dbe0f2e592d03af82a16793e8d1a3a050dbe67e2b",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            34,
+            340,
+            136,
+            442
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "45": {
+      "name": "Intaglio",
+      "file": "45.png",
+      "sha256": "1c6af7868092f5d168e58dd5e0f1c68084c8ffcd92c6a4fec4db49bb3d9dceca",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/45-intaglio/architecture.png",
+          "sha256": "568225ab9a46a12acfb8c030898807d40c5d8764d2c575c142ccaaee87eff672",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            170,
+            408,
+            272,
+            510
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/45-intaglio/botanical.png",
+          "sha256": "82d57484da27ad404e9d10790272e22b637ae52d34d26e046048d52ba1d11d8a",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            102,
+            34,
+            204,
+            136
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/45-intaglio/still-life.png",
+          "sha256": "d762c24e381e350abb62f4e79828aaadd99c8bfc08bda0620f73b05750a3b1fd",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            68,
+            238,
+            170,
+            340
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/45-intaglio/architecture.png",
+          "sha256": "179ca6e88108ca5658ca609a8cb0f9d3a589d19d5366b290a231c7502bf4e18f",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            170,
+            68,
+            272,
+            170
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/45-intaglio/botanical.png",
+          "sha256": "801b2caf7707f745e793433abbb3a65f36e81f0d562a597ec767fdb52c890920",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            408,
+            408,
+            510,
+            510
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/45-intaglio/still-life.png",
+          "sha256": "cdf862064af857eefca13c2cc74c874b9e3ee387bb8bcfa47b0cc566a12d36f9",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            238,
+            374,
+            340,
+            476
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "46": {
+      "name": "Tarot",
+      "file": "46.png",
+      "sha256": "41ec2ea46717a938650784bf3ec69f2c51009539747be3042e850b50f2a71f05",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/46-tarot/architecture.png",
+          "sha256": "ac9d9fc8fa97840c7a89a8b33a4314e3c204234db8956102c16d028739711ad6",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            102,
+            204,
+            204,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/46-tarot/botanical.png",
+          "sha256": "fa11f198657ce46a1f14f7d33b5dd832cfa109bcfb9db86d18c0d81bd843c731",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            170,
+            204,
+            272,
+            306
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/46-tarot/still-life.png",
+          "sha256": "c8380b54b0f26afdc0fc4c829ee496b1662729b6ea93d4ef3694c364a53dc426",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            272,
+            272,
+            374,
+            374
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/46-tarot/architecture.png",
+          "sha256": "bbd14d858654e800635f9b620fe75e58b91fd14287e2384d610e0fd27135a531",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            238,
+            306,
+            340,
+            408
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/46-tarot/botanical.png",
+          "sha256": "8cd36712f9c93b1baa37f71aa2dc76c036841176c404608688bb233f6b9022be",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            136,
+            272,
+            238,
+            374
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/46-tarot/still-life.png",
+          "sha256": "a0136bdcd5bac3b6b1497af7deb3bc23f23df95d050e0bbac615399d286e44b9",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            68,
+            408,
+            170,
+            510
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "47": {
+      "name": "Carnival",
+      "file": "47.png",
+      "sha256": "d52668639c7561aefe7112f51c53d1746c98f237507e333c1a94b6c92f22d775",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/47-carnival/architecture.png",
+          "sha256": "132053c966e7d76926cae686177701d37034698d8b48b7f8920eb9ce5d7276c1",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            272,
+            170,
+            374,
+            272
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/47-carnival/botanical.png",
+          "sha256": "823d1bb57ac44b1c6b305a79a2733619b594536f2b0384125f243c06ef45e41b",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            0,
+            136,
+            102,
+            238
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/47-carnival/still-life.png",
+          "sha256": "483345e206bdc530e2d70cc47d16c31d0855e68e2e3bd30ffcf58a9ccbce4c23",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            408,
+            102,
+            510,
+            204
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/47-carnival/architecture.png",
+          "sha256": "7ae21589ebe727258e096bccbad99b837f65f931db3c2c7217cef62b5c56ecd8",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            272,
+            204,
+            374,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/47-carnival/botanical.png",
+          "sha256": "96c687cdc2e5114852bf36d5d05f0402985851220eb44699f38f5f01110ddc7c",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            136,
+            136,
+            238,
+            238
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/47-carnival/still-life.png",
+          "sha256": "83660211a48ef0a0ac1a743d01b5bd9929c2b4462db2b56976255cbab0a01a17",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            136,
+            68,
+            238,
+            170
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "48": {
+      "name": "Art Deco",
+      "file": "48.png",
+      "sha256": "f778a0ffc5b0ee82d0891be2f8578ec853fec611a5f45d801288329d2c9452e5",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/48-art-deco/architecture.png",
+          "sha256": "f75cef5ce6fc61d788e1748d2cb841f8513fab4c3f1cec945198f03d953f1289",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            238,
+            204,
+            340,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/48-art-deco/botanical.png",
+          "sha256": "81dfad0f7cf6ae00fbcf4b1849e59541b4d51031497fdce9e9bf18c8b0a7a24e",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            136,
+            238,
+            238,
+            340
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/48-art-deco/still-life.png",
+          "sha256": "cdf5331206365baef3f48e1596b5dc2a48149e1684faf0c31796484e25960f74",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            408,
+            306,
+            510,
+            408
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/48-art-deco/architecture.png",
+          "sha256": "93be55c1c0138e997d32554900bd0a7e5e74192af86cec93e6fee2e06442cb0f",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            238,
+            272,
+            340,
+            374
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/48-art-deco/botanical.png",
+          "sha256": "17deb0b9c555f474164dcfb3ed29e2400532adeec9fa40bf382cda81e330be80",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            306,
+            136,
+            408,
+            238
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/48-art-deco/still-life.png",
+          "sha256": "7bb53ba5be71182a28fb8c7e3a440596fb00f95a63ee939b3fc7ff4968a0b18f",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            136,
+            374,
+            238,
+            476
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "49": {
+      "name": "Low Poly",
+      "file": "49.png",
+      "sha256": "a15aab99265170a0ceb7a6c409cfff0c47e4225312f60eba977a89ce2e1de975",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/49-low-poly/architecture.png",
+          "sha256": "0d1e1ff870218617265415e8dba5c1bad77dd3e4f9039338a1e5417dd0f11dcc",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            204,
+            238,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/49-low-poly/botanical.png",
+          "sha256": "dacebbc6ad3fd3f7f33d4ec34bd524dd6812fb982341a5131a00651a80d3ed7f",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            272,
+            170,
+            374,
+            272
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/49-low-poly/still-life.png",
+          "sha256": "ef1d2fb5846488b5e068fc90e5106a7ef41aa5afd29d39a10874b6c061237a6b",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            272,
+            102,
+            374,
+            204
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/49-low-poly/architecture.png",
+          "sha256": "0c9031d43ec3a7f822130e102ea355cfeaf78f86a36b4d064edb2bbe70f44084",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            102,
+            272,
+            204,
+            374
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/49-low-poly/botanical.png",
+          "sha256": "61f5cfafea40e29081f68b5cd5d5dbdca945a1eb2220d4fb57f59df7a77bd47d",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            68,
+            374,
+            170,
+            476
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/49-low-poly/still-life.png",
+          "sha256": "41c91fb85e72337730af1cd1a96a531dd016e1fb4d4a30c80e8448d3060fe432",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            170,
+            204,
+            272,
+            306
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "50": {
+      "name": "Spiral",
+      "file": "50.png",
+      "sha256": "57603387c52535e90d423731582722d50b39b1da3e48ad29ddfa00ddccfc2306",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/50-spiral/architecture.png",
+          "sha256": "aa4e0e5e776261a0e5a24323a626b2c6c1d9c4fc5a5dfaef2a91ab515e08c073",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            68,
+            238,
+            170
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/50-spiral/botanical.png",
+          "sha256": "de4acd95975cab238c46edcacf07d5f38f9e031719a1d2b414e215b26d3a9b2b",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            272,
+            204,
+            374,
+            306
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/50-spiral/still-life.png",
+          "sha256": "91b58fe22fa8343ac7452a38d1984bdec932070b2cfc7ffb9b0322f28d5b4f4d",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            34,
+            238,
+            136,
+            340
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/50-spiral/architecture.png",
+          "sha256": "190ca4f42c55195ac0c72b1e38e7f8411740108265a8e0c31d120d24423e5e08",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            340,
+            238,
+            442,
+            340
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/50-spiral/botanical.png",
+          "sha256": "4af397521db9d65952f05ac134917354caccb80e9dac94fd319435ac05426984",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            102,
+            238,
+            204,
+            340
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-05-Styles-41-50.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/50-spiral/still-life.png",
+          "sha256": "ce25b93d0150113b390ba38d76719217a91de12d06bf07d9fe06a54f0d338d38",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            238,
+            136,
+            340,
+            238
+          ],
+          "rotation": 270
+        }
+      ]
+    },
+    "51": {
+      "name": "ASCII",
+      "file": "51.png",
+      "sha256": "0ac7c4629795b7bc1909d38c650efb39dbf7e4e91fde0a3baa99c14ca8666388",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/51-ascii/architecture.png",
+          "sha256": "66b96f145b7537cc40eff908a46a3d47152bbc8a5d985f232051dd0ab2f904a0",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            102,
+            340,
+            204,
+            442
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/51-ascii/botanical.png",
+          "sha256": "5d7858c8c90ec374c01dbe0e17e2eb8545a48a1239ceccd77b9bc96c8cbbde63",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            170,
+            306,
+            272
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/51-ascii/still-life.png",
+          "sha256": "171762fff5a75d145c4528506af2b430713c258d2a43207091af536125551e5b",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            306,
+            204,
+            408,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/51-ascii/architecture.png",
+          "sha256": "367fca6befd70d9b0f5af6b5fee79f6e31a7f9c53088857d36e9ee15044af8c1",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            170,
+            238,
+            272,
+            340
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/51-ascii/botanical.png",
+          "sha256": "631367a9c34abbc42ca1fe98acf9a4f6ca03e7e9c1ea1e2dc6b2c09a5910878a",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            272,
+            204,
+            374,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/51-ascii/still-life.png",
+          "sha256": "b3702cfbfac0619d7e0a507aa471cf05e92f7ecdf9aab6881dcbb008fcf7488b",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            272,
+            306,
+            374,
+            408
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "52": {
+      "name": "Glitch",
+      "file": "52.png",
+      "sha256": "37d3922b590b474aaffa5df1f7f9b2cd10a17f723464a5b9643c4323ab2c13c2",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/52-glitch/architecture.png",
+          "sha256": "a475c7041ddb39982b54c8e0dcbe0ba7436d4652abce5d6b470c4b2e985fdeee",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            204,
+            238,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/52-glitch/botanical.png",
+          "sha256": "c5d6156d09b481bab232f041ef60832becc3f45c399f25ce3ce33f0ceffa2b53",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            306,
+            170,
+            408,
+            272
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/52-glitch/still-life.png",
+          "sha256": "b68f187cc4925990cd5b2200e1162d5d893da64f26ef0a0ce7ee94e8898663d5",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            136,
+            272,
+            238,
+            374
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/52-glitch/architecture.png",
+          "sha256": "9d85332ca2325fc9f74ee9e90a1734b73c10c4c53b67603a2430bb84c368db4d",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            204,
+            170,
+            306,
+            272
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/52-glitch/botanical.png",
+          "sha256": "377feb35e90d4b7f1a901604de96858d51dc24f2d638a21e0f899e8978d57f71",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            306,
+            204,
+            408,
+            306
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/52-glitch/still-life.png",
+          "sha256": "17b00a5f09956a8af1f591124a7ff350209b62a65cc8c5c94b7c5ce38b1582bc",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            272,
+            272,
+            374,
+            374
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "53": {
+      "name": "Xerox",
+      "file": "53.png",
+      "sha256": "f8deba6c79efaa837e82b3fe96690e47fd0a3ed07b4628c9d1984ffc80d39554",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/53-xerox/architecture.png",
+          "sha256": "b16e13c116d0c4cc24c1d97b172d7f7593a48518136ad9c29a993f1dd3f954f5",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            204,
+            102,
+            306,
+            204
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/53-xerox/botanical.png",
+          "sha256": "e6fbab76b80ac57a9e820d04c99f496c40bffa4781d1380574b3c10e983b498c",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            306,
+            408,
+            408,
+            510
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/53-xerox/still-life.png",
+          "sha256": "899bb268f11840345e5664e6039ecff34860569b7c28c55010e4a48dfe645d53",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            204,
+            170,
+            306,
+            272
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/53-xerox/architecture.png",
+          "sha256": "4ea9cfbd69c76407a2b74ee727de4a5d051aad9100a3632bf9ede997a2e82c00",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            340,
+            204,
+            442,
+            306
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/53-xerox/botanical.png",
+          "sha256": "03008dfd49d74d445c93ff451a0d55a0b10baa8c0664220a702a891655eb172f",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            408,
+            306,
+            510,
+            408
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/53-xerox/still-life.png",
+          "sha256": "e38141c93565b45d7ad24bcc0dc03a6dcc445c5df082311a9d2c2df612201643",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            374,
+            272,
+            476,
+            374
+          ],
+          "rotation": 0
+        }
+      ]
+    },
+    "54": {
+      "name": "Ink Bleed",
+      "file": "54.png",
+      "sha256": "6a5a1d178d6965abd197b2f4186c7860150ae00e681deaa6473a026869fe945e",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/54-ink-bleed/architecture.png",
+          "sha256": "e114d3ce7d781f555c3f0e8f9e70f4f63bc573d783667192d02655f51d3e9849",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            136,
+            136,
+            238,
+            238
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/54-ink-bleed/botanical.png",
+          "sha256": "11672de08d5cea192db01ec58ea9dd1c2f33a2e09f192d3deb5c9f95ecfeec7b",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            204,
+            170,
+            306,
+            272
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/54-ink-bleed/still-life.png",
+          "sha256": "aa899ca6d243ebff33961a8edd11c3e2ddb253b60ef95a8139280ec7f5ac8d35",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            272,
+            136,
+            374,
+            238
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/54-ink-bleed/architecture.png",
+          "sha256": "367373e4e500a866259b56e00da101ec41cd32b45c96c4bcd167f10125d9eb64",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            272,
+            170,
+            374,
+            272
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/54-ink-bleed/botanical.png",
+          "sha256": "641403ad89a2c9661c4ac0a99540c8845c80bf9dc71383385f78e1449a9a1c3e",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            68,
+            272,
+            170,
+            374
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/54-ink-bleed/still-life.png",
+          "sha256": "43f22008ffd70431962d117002fccd4424c2dd5eafe60c3418151bb7d3e15a7b",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            136,
+            0,
+            238,
+            102
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "55": {
+      "name": "Negative Film",
+      "file": "55.png",
+      "sha256": "21d3cfaafbbd9e64bf3f5c6772339b296cc198b548f740b012c369b01a6e4107",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/55-negative-film/architecture.png",
+          "sha256": "eb4965f887e6b1e0110372401682c7e5a40c13f7cec6846849bfacc29cd08f0d",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            306,
+            204,
+            408,
+            306
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/55-negative-film/botanical.png",
+          "sha256": "0f154a2bf468ea6b341e8c68af8cab3b508deb9ba228997ccda11b1c8edc97a7",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            306,
+            170,
+            408,
+            272
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/55-negative-film/still-life.png",
+          "sha256": "1a0011172c22dc3db29608ba63f02adeda20c4129c8ffe8ca6f5eca237f6d9e4",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            306,
+            238,
+            408,
+            340
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/55-negative-film/architecture.png",
+          "sha256": "c5658f71e0c8e63968d5b6dca1200442098f0dd9cf4bc3cf7801575d85b18c4f",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            272,
+            136,
+            374,
+            238
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/55-negative-film/botanical.png",
+          "sha256": "a0c9cd1165a0744cffca4f7093af088611730d1dec63885eec63d82f2a8d0e2e",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            374,
+            136,
+            476,
+            238
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/55-negative-film/still-life.png",
+          "sha256": "d85b6d2ae2c6eee13eee52ed1b7e2e75fcd71e2aa75b94e3a3d20d43210d2ccd",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            238,
+            340,
+            340,
+            442
+          ],
+          "rotation": 180
+        }
+      ]
+    },
+    "56": {
+      "name": "Dither",
+      "file": "56.png",
+      "sha256": "063b377a36e908a489c41a04fb381842f9fb0ddbf78e41da767d9ddb33731588",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/56-dither/architecture.png",
+          "sha256": "f72fa4ce89234221a8281e6e86df3ecdb81cbf730a89e5f7b3cb67932ba947b0",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            408,
+            238,
+            510,
+            340
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/56-dither/botanical.png",
+          "sha256": "649e61278ecfc42cb7f861dcd6ed39c628af421d31882991ab0966a90da92961",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            272,
+            68,
+            374,
+            170
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/56-dither/still-life.png",
+          "sha256": "28e38bf9a614632f93b23daa647b44dfbdc4434b96a5e4773b6b177705681545",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            306,
+            272,
+            408,
+            374
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/56-dither/architecture.png",
+          "sha256": "4baac154772a58e6e9c0741b31a706186436d2998ad1faa1f99c29c371dd1155",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            204,
+            306,
+            306,
+            408
+          ],
+          "rotation": 270
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/56-dither/botanical.png",
+          "sha256": "1ece8e0de9cfb2620a5f4384cd33be11f5a7fd4a84c17ebeba9c044e603221ee",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            34,
+            306,
+            136,
+            408
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/56-dither/still-life.png",
+          "sha256": "365794014a9fd538d6741a4367a44c668f2c47a8c9d967463761dcad62268f63",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            306,
+            238,
+            408,
+            340
+          ],
+          "rotation": 90
+        }
+      ]
+    },
+    "57": {
+      "name": "String Art",
+      "file": "57.png",
+      "sha256": "54fd4e9011ca48abfd4d75eda0caced9b896a5d8625e356a501a47146ab901a0",
+      "patches": [
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/57-string-art/architecture.png",
+          "sha256": "4c8bdc3ab4e901ec7b608de11ffdc37a14850115414fe253beefd8e70bc29799",
+          "volume": 1,
+          "category": "architecture",
+          "crop": [
+            340,
+            204,
+            442,
+            306
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/57-string-art/botanical.png",
+          "sha256": "c81e9420a9fece69884e64a4b73b3e50908359529d52d2c54c28674acd52b1b0",
+          "volume": 1,
+          "category": "botanical",
+          "crop": [
+            136,
+            136,
+            238,
+            238
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Style-Library.zip",
+          "entry": "Understudy-57-Babies-Style-Library/references/57-string-art/still-life.png",
+          "sha256": "b3fcc83df50228de2b16ab1312107e05e2e2f13b797a3a7b2143851771a5adba",
+          "volume": 1,
+          "category": "still-life",
+          "crop": [
+            306,
+            306,
+            408,
+            408
+          ],
+          "rotation": 0
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/57-string-art/architecture.png",
+          "sha256": "fa61e43eb65f159a1082da487578c7e48d2b160ad441ca382fa6c6b0c952cc87",
+          "volume": 2,
+          "category": "architecture",
+          "crop": [
+            136,
+            340,
+            238,
+            442
+          ],
+          "rotation": 90
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/57-string-art/botanical.png",
+          "sha256": "d7c204476bbbd136caf98ce78b7ee806524011c52a48adde96cc414ff7cb3182",
+          "volume": 2,
+          "category": "botanical",
+          "crop": [
+            204,
+            374,
+            306,
+            476
+          ],
+          "rotation": 180
+        },
+        {
+          "archive": "Understudy-57-Babies-Vol-2-Part-06-Styles-51-57.zip",
+          "entry": "Understudy-57-Babies-Style-Library-Vol-2/references/57-string-art/still-life.png",
+          "sha256": "0a86e52d9be55d2fd5a104953aafddce6b53b829afbb068c6c70f8935fc6d3aa",
+          "volume": 2,
+          "category": "still-life",
+          "crop": [
+            272,
+            408,
+            374,
+            510
+          ],
+          "rotation": 0
+        }
+      ]
+    }
+  }
+}

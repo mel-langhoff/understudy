@@ -37,20 +37,31 @@ class Native:
     def available(self,engine):
         try:build_graph(engine,"doctor.png","stencil",640,640,42,"doctor",self.schema);return True
         except (ValueError,RuntimeError,KeyError,TypeError):return False
+    def visual_available(self,engine):
+        try:
+            from .visual_graph import extend_graph
+            g=build_graph(engine,"doctor.png","doctor",640,640,42,"doctor",self.schema)
+            extend_graph(g,engine,"swatch.png",self.schema)
+            return True
+        except (ValueError,RuntimeError,KeyError,TypeError):return False
     def idle(self):
         q=self.client.json("/queue")
         if not all(isinstance(q.get(k),list) for k in ("queue_running","queue_pending")):raise RuntimeError("Invalid ComfyUI queue")
         if q["queue_running"] or q["queue_pending"]:raise RuntimeError("ComfyUI has other work; wait before submitting.")
-    def run(self,engine,image,prompt,seed,edge,out,cancel,emit,cache=None):
+    def run(self,engine,image,prompt,seed,edge,out,cancel,emit,cache=None,*,style_reference=None):
         check(cancel);self.idle()
         w,h=choose_size(image,edge,engine)
         working=image.resize((w,h),Image.Resampling.LANCZOS)
         data=png(working)
         g=build_graph(engine,"doctor.png",prompt,w,h,seed,"director8/test",self.schema)
-        ident=graph_identity(g,self.comfy,self.schema)
+        if style_reference is not None:
+            from .visual_graph import extend_graph
+            g=extend_graph(g,engine,"swatch.png",self.schema)
+        ident=graph_identity(g,self.comfy,self.schema) if style_reference is None else None
         key=hash_bytes((ident+hash_bytes(data)).encode()) if ident else None
         dest=Path(out);dest.mkdir(parents=True,exist_ok=False);path=dest/"raw.png"
         (dest/"working.png").write_bytes(data)
+        if style_reference is not None:(dest/"style-swatch.png").write_bytes(style_reference)
         if cache and key:
             c=Path(cache)/key
             try:
@@ -61,6 +72,10 @@ class Native:
             except (OSError,ValueError):pass
         upload=self.client.upload(data);check(cancel);self.idle()
         g=build_graph(engine,upload,prompt,w,h,seed,"director8/"+uuid.uuid4().hex,self.schema)
+        if style_reference is not None:
+            check(cancel);self.idle()
+            swatch_upload=self.client.upload(style_reference);check(cancel);self.idle()
+            g=extend_graph(g,engine,swatch_upload,self.schema)
         (dest/"graph.json").write_text(json.dumps(g,indent=2),encoding="utf8")
         ws=None;events=queue.Queue()
         try:
