@@ -9,7 +9,7 @@ from . import face19 as face
 class LikenessDetail(Detail):
     def __init__(self,host):
         super().__init__(host)
-        self.setWindowTitle('Icon Gold 24.0 · Facial likeness')
+        self.setWindowTitle('Icon Gold 27.0 · Facial likeness')
         self.faces.blockSignals(True);self.faces.clear();self.faces.addItem('Draw a box around a face')
         for i,box in enumerate(face.saved_faces(self.folder,host.record,self.base.size)):
             self.faces.addItem(f'Source face {i+1}',box)

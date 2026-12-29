@@ -1,0 +1,74 @@
+[
+  {
+    "path": "understudy2\\icon_live\\gold\\engine.py",
+    "backup": "0.bak",
+    "before": "1c7d336e8bb7e10e8d543fd0f600979601555d4811887816870cfb0b7b68b8c3",
+    "after": "4dbb233440ddd903989c93868f7d5cad99cb9636d4df186bc2e8baeef1c8a8f9"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\ink22.py",
+    "backup": "1.bak",
+    "before": "1a96233082a0d52aac8885d343e2fa203c54467cdee9e71abafe67c3401633a5",
+    "after": "92fd05cca640c1d4d8b8fd08081960437a6fd7ca52dcff63fd9140f104def099"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\crop24.py",
+    "backup": "2.bak",
+    "before": "641a0ea1448b0b024a229d1b1443c8b4d785ad3e00c7319bdc5ac6eba7a0219f",
+    "after": "90e59464a43c1e4425fbbf8246f06fc682635488b88b674660f1120970265869"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\layout26.py",
+    "backup": "3.bak",
+    "before": "2ef08b9a27c5ce42e1049f09f41e4579855f3ceb9328b803187f83be931cee2a",
+    "after": "d2ab30c3a16fc13dbd43f38351f77adcc40b9a52b6119d5f42b9941201663f9b"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\help15.py",
+    "backup": "4.bak",
+    "before": "beb70e55d160c581768801ea54be0d95c79045af4aca095fa5dfaea5efff15cd",
+    "after": "581a6c0ff40daf88426899c9f58dd2d52e891bc465305407a4b1a82220f035d4"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\crop24_ui.py",
+    "backup": "5.bak",
+    "before": "4ee513049e13d4f350da3582d05fd59c1a7300fdb1834ca8dab738263e9d70a3",
+    "after": "1021a1bd2aaac58dc9b1b06457fc7c7a7abd9dbded3b8332619d326b934d5d18"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\integration.py",
+    "backup": "6.bak",
+    "before": "2c222fdfe9c93fcbeef12477adc1647c8b2b73ea8f40499d4f025341ff276050",
+    "after": "13511360a2096c1a350f408c56a7d88b9259124f1055a71d770164705c8d054a"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\ui10.py",
+    "backup": "7.bak",
+    "before": "fdc5e4cd519f9425779b2a6b509e4c528a1ea3681a21f270d9a61181ca6ac1d0",
+    "after": "46708689db1c220d675b4f04e22fd555b64be87549ee46298470193a8160f3a8"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\mask25_ui.py",
+    "backup": "8.bak",
+    "before": "111f8e251305cc09a0d0d0130e4ff646235b30895ff2dbb898b74b93d730fd27",
+    "after": "ba7ecf6ea86f754e88d114878280a26d16c6d2278f65d1ff61b139160fc5f19f"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\face19_ui.py",
+    "backup": "9.bak",
+    "before": "032a740a8db3a3b0ce75a46e31011eed635eaf4c7d28827dfb8a7adec8e5ad5d",
+    "after": "f9e64b357677bdc41d62eb6ff075d1906fd9f03437c1e7bd83c562ddde1e5681"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\compare17.py",
+    "backup": "10.bak",
+    "before": "927071af1caa94e4eb4510d3e4e3d74ba04582bf7e013de5d35ef3487812c015",
+    "after": "5970f3cbfdd0d906df19cb766fc6e7f6fd525b533ccc39c60e6eb09dc9f8aec9"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\fit14.py",
+    "backup": "11.bak",
+    "before": "45df20ce69f0acd984dd45b3c350a35f2dd5c0b595b34b5f87d65fc2c72e0de1",
+    "after": "98c886454e5e0bb85b6f7c864e939621f065a129c9c50bae2f54401478e66a63"
+  }
+]

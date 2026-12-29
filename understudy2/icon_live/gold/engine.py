@@ -52,14 +52,20 @@ class Settings:
     mouth_mode:str="auto"
     crop_mode:str="legacy"
     crop_box:tuple|None=None
+    manual_mask_sha:str=""
+    portrait29:bool=False
     def validate(self):
         from .crop24 import validate as validate_crop
         validate_crop(self)
+        if type(self.portrait29) is not bool or (self.portrait29 and not self.portrait):raise ValueError("Portrait 29 requires Portraits.")
+        if self.manual_mask_sha and (not self.remove_background or len(self.manual_mask_sha)!=64
+                                    or any(c not in "0123456789abcdef" for c in self.manual_mask_sha)):
+            raise ValueError("Invalid edited foreground mask settings.")
         if self.mouth_mode not in ("auto","closed","preserve"):raise ValueError("Unknown mouth guidance")
         if self.subject18:
             from .subjects18 import validate
             validate(self)
-        if self.landscape and (self.portrait or self.portrait_guide or self.auto_detail or self.visual_style or self.remove_background or self.auto_frame or getattr(self,"all_six",False)):
+        if self.landscape and (self.portrait or self.portrait_guide or self.auto_detail or self.visual_style or (self.remove_background and not self.manual_mask_sha) or self.auto_frame or getattr(self,"all_six",False)):
             raise ValueError("Landscape requires the full source without style examples or portrait processing.")
         if self.all_six and (not self.visual_style or self.portrait_guide):
             raise ValueError("Select either all six or a single style guide.")
@@ -158,12 +164,14 @@ def graph(ref,init,size,settings,prefix,schema,validate_graph,style=None,mouth=N
     if settings.subject18:
         from .subjects18 import direction as subject_direction
         text=subject_direction(settings)
-    if settings.art17 in ("Adaptive ink","Intelligent ink"):
+    if settings.art17 in ("Adaptive ink","Intelligent ink","Portrait fidelity"):
         from .ink22 import direction as region_direction
         text+=region_direction(settings)
     elif settings.art17:
         from .quality17 import direction as art_direction
         text+=art_direction(settings.art17,settings.portrait)
+    # Portrait 29.1 retains the exact original Icon subject and ink direction.
+    # Only the source preparation and reference-resolution improvements remain.
     if settings.portrait:
         from .expression202 import direction as mouth_direction
         text+=mouth_direction(settings.mouth_mode,mouth)
@@ -188,6 +196,7 @@ def graph(ref,init,size,settings,prefix,schema,validate_graph,style=None,mouth=N
             node=str(62+i)
             g[node]=n("LoadImage",image=value)
             g["17"]["inputs"]["images.image"+str(i)]=[node,0]
+    if settings.visual_style or settings.portrait29:
         res=schema.get("ReferenceMultiLatent",{}).get("input",{}).get("required",{}).get("resolution",[])
         if len(res)>1 and isinstance(res[1],dict) and any(x.get("key")=="keep resolution" for x in res[1].get("options",[])):
             g["17"]["inputs"]["resolution"]="keep resolution"
@@ -241,11 +250,15 @@ def ensure_idle(client):
     q=client.json("/queue")
     if any(q.get(k) for k in ("queue_running","queue_pending")):raise RuntimeError("ComfyUI is busy. No job submitted.")
 
-def generate(root,source_path,settings=Settings(),emit=print,*,deps=None,verify_fn=verify,isolate_fn=isolate,clock=time.monotonic,sleep=time.sleep,cancel=lambda:False,detail_parent=None,crop_analysis=None):
+def generate(root,source_path,settings=Settings(),emit=print,*,deps=None,verify_fn=verify,isolate_fn=isolate,clock=time.monotonic,sleep=time.sleep,cancel=lambda:False,detail_parent=None,crop_analysis=None,manual_mask=None):
     from .progress16 import Live,Update
     live=None
     root=Path(root);settings.validate()
     source=source_path.convert("RGB").copy() if isinstance(source_path,Image.Image) else read_photo(source_path)
+    if bool(settings.manual_mask_sha)!=bool(manual_mask):
+        raise ValueError("Edited background mask missing or not selected. Open the background editor again.")
+    if manual_mask is not None:
+        manual_mask.image(source,settings.manual_mask_sha)
     folder=(Path(detail_parent) if detail_parent is not None else root/"backstage/output/icon-gold-studio")/(time.strftime("%Y%m%d-%H%M%S")+"-"+uuid.uuid4().hex[:8])
     if not (root/"backstage").is_dir():raise FileNotFoundError("Backstage not found in project root")
     folder.mkdir(parents=True)
@@ -264,10 +277,10 @@ def generate(root,source_path,settings=Settings(),emit=print,*,deps=None,verify_
             ensure_idle(client)
             if settings.visual_style and not supports_guide(schema):
                 raise RuntimeError("Installed ReferenceMultiLatent does not advertise a second IMAGE slot. Uncheck Visual Icon guide to use baseline. No GPU job submitted.")
-            if settings.crop_mode!="legacy" or crop_analysis is not None:
+            if settings.portrait29 or settings.crop_mode!="legacy" or crop_analysis is not None or manual_mask is not None:
                 from .crop24 import analysis_key,analyze,compose,visible_guidance
                 reused=crop_analysis is not None and crop_analysis.key==analysis_key(source,settings)
-                analysis=crop_analysis if reused else analyze(root,source,source_path,folder,settings,emit,cancel,isolate_fn=isolate_fn)
+                analysis=crop_analysis if reused else analyze(root,source,source_path,folder,settings,emit,cancel,isolate_fn=isolate_fn,manual_mask=manual_mask)
                 analysis.restore(folder)
                 boxes=analysis.boxes
                 matte=analysis.matte
@@ -276,6 +289,8 @@ def generate(root,source_path,settings=Settings(),emit=print,*,deps=None,verify_
                 prepared,report["framing"]=compose(analysis,settings)
                 boxes=visible_guidance(analysis,report["framing"],folder)
                 report["framing"]["preview_reused"]=reused
+                if settings.portrait29 and analysis.map_bytes:
+                    report["portrait29_search"]=json.loads(analysis.map_bytes).get("portrait29_search",{})
                 emit("Framing · "+report["framing"].get("mode",settings.crop_mode))
                 if cancel():raise InterruptedError("Cancelled before rendering.")
             else:
@@ -379,6 +394,9 @@ def generate(root,source_path,settings=Settings(),emit=print,*,deps=None,verify_
                     binary=proof(raw);binary.save(folder/"proof.png")
                     sheet(source,raw,binary,folder/"comparison.png",prepared)
                     ink=binary.convert("L").histogram()[0]/(binary.width*binary.height)
+                    if settings.portrait29:
+                        from .portrait29 import diagnostics
+                        report["portrait29_review"]=diagnostics(raw,ref)
                     report.update(status="review" if .005<ink<.995 else "review_failed_blank_or_solid",ink_fraction=ink,likeness_verified=False,proof=str(folder/"proof.png"),raw=str(folder/"raw.png"))
                     save();emit("Artwork saved. Review likeness and engraving shapes.");return folder
                 q=client.json("/queue")

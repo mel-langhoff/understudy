@@ -59,16 +59,28 @@ def detect(root,source,base,out,mapper=None,model=None):
     dump(out/"proposals.json",data)
     return data
 
-def source_only(root,source,out,model=None):
+def source_only(root,source,out,model=None,portrait29=False):
     fm,fw=modules(root)
     model=Path(model) if model is not None else Path(root)/"models/face_landmarker.task"
     a=fm.map_image(source,model,max_faces=20,padding=0)
+    if portrait29:
+        try:from .face_recovery import source_search
+        except ImportError:from face_recovery import source_search
+        a,search=source_search(fm,fm.map_image,source,model,a)
     fm.export(a,out)
+    if portrait29:
+        path=Path(out)/"face_map.json"
+        data=json.loads(path.read_text("utf8"))
+        data["portrait29_search"]=search
+        dump(path,data)
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     for name in ("source","out"):p.add_argument("--"+name,type=Path,required=True)
     p.add_argument("--root",type=Path);p.add_argument("--model",type=Path);p.add_argument("--base",type=Path)
+    p.add_argument("--portrait29",action="store_true")
     args=vars(p.parse_args())
     if args["base"] is None:args.pop("base");source_only(**args)
-    else:detect(**args)
+    else:
+        args.pop("portrait29")
+        detect(**args)

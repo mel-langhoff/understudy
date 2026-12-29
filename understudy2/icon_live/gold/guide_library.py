@@ -66,4 +66,5 @@ def browse(host):
         panel.accept()
     all_button.clicked.connect(all_on);layout.addWidget(all_button,2,0,1,2)
     cancel=QPushButton("Cancel");cancel.clicked.connect(panel.reject);layout.addWidget(cancel,2,2)
-    panel.exec();panel.deleteLater()
+    from .layout26 import scroll_dialog
+    scroll_dialog(panel);panel.exec();panel.deleteLater()

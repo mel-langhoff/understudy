@@ -12,7 +12,7 @@ class Fit(QDialog):
         self.host=host;self.folder=Path(host.record['folder'])
         self.original=host.raw.convert('RGB')
         self.maps=q.load(self.folder,self.original)
-        self.setWindowTitle('Icon Gold 20.0 · Fit expression on CPU')
+        self.setWindowTitle('Icon Gold 27.0 · Fit expression on CPU')
         layout=QVBoxLayout(self)
         controls=QHBoxLayout();layout.addLayout(controls)
         self.face=QComboBox()

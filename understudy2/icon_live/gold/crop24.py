@@ -12,6 +12,7 @@ MODES = (
     ("Close portrait", "close"),
     ("Head & shoulders", "head"),
     ("Full subject", "full"),
+    ("Trim white margins (pre-cut photo)", "trim"),
     ("Original composition", "original"),
     ("Manual crop", "manual"),
     ("Classic crop (23.1)", "legacy"),
@@ -78,11 +79,11 @@ class Analysis:
 
 
 def analysis_key(source, settings):
-    return (digest(source), bool(settings.portrait), bool(settings.remove_background))
+    return (digest(source), bool(settings.portrait), bool(settings.remove_background),getattr(settings,"manual_mask_sha",""), bool(getattr(settings,"portrait29",False)))
 
 
 def analyze(root, source, source_path, folder, settings, emit, cancel, isolate_fn=None,
-            detect_fn=None):
+            detect_fn=None,manual_mask=None):
     """Reuse one face map and one segmentation. No model download or ComfyUI."""
     from .foreground import isolate
     from .portrait import detect
@@ -92,8 +93,12 @@ def analyze(root, source, source_path, folder, settings, emit, cancel, isolate_f
     if settings.portrait:
         emit("Locating portrait faces on CPU…")
         try:
-            boxes = [tuple(b) for b in (detect_fn or detect)(root, folder, cancel)
-                     if valid_box(b, source.size)]
+            if getattr(settings,"portrait29",False) and detect_fn is None:
+                emit("Portrait 29 · searching original photo, rotated views and small-face crops…")
+                found=detect(root,folder,cancel,portrait29=True)
+            else:
+                found=(detect_fn or detect)(root,folder,cancel)
+            boxes=[tuple(b) for b in found if valid_box(b,source.size)]
             map_bytes = (folder / "portrait-map" / "face_map.json").read_bytes()
             data = json.loads(map_bytes)
             if data.get("image_size_wh") != list(source.size):
@@ -122,7 +127,12 @@ def analyze(root, source, source_path, folder, settings, emit, cancel, isolate_f
             (folder / "portrait-map" / "face_map.json").unlink(missing_ok=True)
     if cancel():
         raise InterruptedError("Crop cancelled.")
-    if settings.remove_background:
+    if getattr(settings,"manual_mask_sha",""):
+        from .mask25 import composite
+        if manual_mask is None:raise ValueError("Edited mask unavailable. Reopen the background editor.")
+        emit("Finding artist-edited foreground…")
+        photo,matte,foreground=composite(source,manual_mask,settings.manual_mask_sha)
+    elif settings.remove_background:
         emit("Finding complete foreground on CPU…")
         photo, matte, foreground = (isolate_fn or isolate)(source_path, source, root)
         if photo.size != source.size or matte.size != source.size:
@@ -135,14 +145,14 @@ def analyze(root, source, source_path, folder, settings, emit, cancel, isolate_f
                     foreground, warning, map_bytes)
 
 
-def preview_analysis(root, source, settings, emit, cancel):
+def preview_analysis(root, source, settings, emit, cancel, manual_mask=None):
     # The dialog never writes to a run or changes the working Studio image.
     source = source.convert("RGB")
     with tempfile.TemporaryDirectory(prefix="icon-crop-") as tmp:
         folder = Path(tmp)
         source_path = folder / "source.png"
         source.save(source_path)
-        return analyze(root, source, source_path, folder, settings, emit, cancel)
+        return analyze(root, source, source_path, folder, settings, emit, cancel,manual_mask=manual_mask)
 
 
 def contains(outer, inner):
@@ -163,7 +173,7 @@ def mask_bounds(matte):
     return matte.convert("L").point(lambda v: 255 if v >= 16 else 0).getbbox()
 
 
-def plan(size, mode, group, face_boxes, matte=None, manual=None):
+def plan(size, mode, group, face_boxes, matte=None, manual=None, subject_hint=None):
     """Plan a deterministic crop in original pixel coordinates.
 
     Face boxes are estimates, never an instruction to warp or identify a face.
@@ -173,7 +183,8 @@ def plan(size, mode, group, face_boxes, matte=None, manual=None):
     w, h = size
     original = (0, 0, w, h)
     faces = [tuple(b) for b in face_boxes if valid_box(b, size)]
-    subject = mask_bounds(matte)
+    subject = mask_bounds(matte) or (subject_hint if mode=="trim" and valid_box(subject_hint,size) else None)
+    if mode=="trim":mode="full"
     if subject and not all(contains(subject, b) for b in faces):
         subject = union([subject, *faces])
     result = original
@@ -258,10 +269,26 @@ def compose(analysis, settings):
             out, meta = analysis.photo.copy(), {"status": "disabled"}
         meta["requested_mode"] = "legacy"
         return out, meta
-    meta = plan(analysis.photo.size, settings.crop_mode, settings.subject18,
-                analysis.face_boxes, analysis.matte, settings.crop_box)
+    hint=None
+    if settings.crop_mode=="trim" and analysis.matte is None:
+        from .crop26 import white_bounds
+        hint=white_bounds(analysis.photo)
+    mode="full" if getattr(settings,"portrait29",False) and settings.crop_mode=="smart" else settings.crop_mode
+    meta = plan(analysis.photo.size, mode, settings.subject18,
+                analysis.face_boxes, analysis.matte, settings.crop_box, hint)
+    if settings.crop_mode=="trim":
+        if hint:
+            meta["white_margin_bounds"]=list(hint)
+            meta["reason"]="Trim existing white margins; preserve all visible material."
+        elif analysis.matte is None:
+            meta["reason"]="No reliable white margins; keeping original composition."
     meta["requested_mode"] = settings.crop_mode
     box = tuple(meta["crop_box"])
+    model_scale=settings.edge/max(meta["framed_size"])
+    face_sizes=[round(min(b[2]-b[0],b[3]-b[1])*model_scale)
+                for b in analysis.face_boxes if contains(box,b)]
+    meta["estimated_face_short_edges"]=face_sizes
+    meta["small_face_count"]=sum(v<95 for v in face_sizes)
     out = analysis.photo.crop(box)
     if meta["padding"]:
         out = ImageOps.expand(out, border=meta["padding"], fill="white")

@@ -2,6 +2,7 @@
 from PySide6.QtWidgets import QFormLayout,QLabel,QComboBox,QAbstractSpinBox,QPlainTextEdit,QSlider
 from PySide6.QtCore import Qt
 INK={
+ 'Portrait fidelity':'Conservative Intelligent ink plus recovery of supported existing faint facial marks. Optional CPU finish; original Intelligent ink generation prompt. No extra GPU pass.',
  'Adaptive ink':'Optional experimental CPU finish. May thin or break fragile marks. Compare with Intelligent ink before approval. Does not change generation instructions.',
  'Intelligent ink':'Region-aware two-tone finish. Protect saved, matching facial geometry; preserve directional highlights and simplify busy shadows. Falls back to gentle portrait cleanup when maps are missing. No additional GPU job.',
  'Clear ink':'Balance thin outlines and white spaces. Works on this take. Also guides the next generation.',
@@ -20,7 +21,7 @@ INK={
  'Original':'Use the earlier basic proof for this mode.'}
 TIPS={
  'mouth202':'Portrait lip guidance. Follow photo uses Makeup geometry if available; Closed lips requests a closed mouth; Preserve original opening follows the photograph.',
- 'face_detail23':'Adaptive ink portraits only. At higher values, open broad soft shadows and retain supported fine eyes, lips and hair marks. Cannot reconstruct missing geometry. No GPU job.',
+ 'face_detail23':'Adaptive ink or Portrait fidelity. Higher values preserve supported fine eyes, lips and hair marks. Cannot reconstruct missing geometry. No GPU job.',
  'edge':'Pixel target for the longest side. Higher gives the model more room for detail but costs time and GPU memory. Start at 512 for tests.',
  'strength':'How much the trained Icon style influences the drawing. Raise for bolder stylization. Lower if features drift.',
  'denoise':'How freely the model redraws the starting image. Lower preserves more structure and may retain gray. Higher can change expressions.',

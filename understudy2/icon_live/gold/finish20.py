@@ -1,11 +1,14 @@
 """One CPU renderer for the live proof and the finish gallery."""
 from PIL import Image, ImageOps
 
-MODES=("Intelligent ink","Adaptive ink","Clear ink","Fine detail","Open shadows","Clean contours",
+MODES=("Intelligent ink","Portrait fidelity","Adaptive ink","Clear ink","Fine detail","Open shadows","Clean contours",
        "Recover faint lines","Delicate contours","Polished ink","Cut ink",
        "Sculpted ink","Engraving","Balanced","Fine","Bold","Original")
 
 def render(image, threshold, mode, portrait=False, record=None, face_detail=70):
+    if mode=="Portrait fidelity":
+        from .ink26 import finish
+        return finish(image,threshold,portrait,record,face_detail)
     if mode=="Adaptive ink":
         from .ink23 import finish
         return finish(image,threshold,portrait,record,face_detail)

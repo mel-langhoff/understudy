@@ -70,6 +70,51 @@ def augmented(fm, mapper, path, model, baseline, angles=(-25,25,-45,45)):
     return rebuild(fm,baseline,faces),logs
 
 
+def source_search(fm,mapper,source,model,baseline):
+    """Pre-generation search. Reuse the exact rotation recovery from v27,
+    then inspect overlapping source crops if faces are small or still missing.
+    Export through the original Makeup geometry so masks and source hashes agree.
+    """
+    initial=len(baseline.faces); result=baseline; attempts=[]
+    if not initial:
+        result,logs=augmented(fm,mapper,source,model,result)
+        attempts.extend(dict(view="rotation",**row) for row in logs)
+    w,h=result.image.size
+    faces=list(result.faces)
+    def small(face):
+        l,t,r,b=face.crop_box
+        return min(r-l,b-t)<.20*max(w,h)
+    if not faces or any(small(face) for face in faces):
+        with tempfile.TemporaryDirectory(prefix="understudy-portrait29-") as tmp:
+            for i,(x,y) in enumerate(((0,0),(.38,0),(0,.38),(.38,.38))):
+                if len(faces)>=20:break
+                l,t=round(x*w),round(y*h)
+                r,b=min(w,l+round(.62*w)),min(h,t+round(.62*h))
+                if min(r-l,b-t)<32:continue
+                crop=result.image.crop((l,t,r,b))
+                crop.thumbnail((1000,1000),Image.Resampling.LANCZOS)
+                path=Path(tmp)/f"tile-{i}.png";crop.save(path)
+                try:
+                    hit=mapper(path,model,max_faces=20,padding=0,confidence=.35)
+                    if hit.model_sha256!=result.model_sha256:raise ValueError("Landmark model changed")
+                    proposals=[]
+                    for face in hit.faces:
+                        # Refuse proposals with clipped or implausible face ovals.
+                        x0,y0,x1,y1=bounds(fm,face)
+                        if min(x0,y0)<.025 or max(x1,y1)>.975:continue
+                        projected=transform_face(fm,face,(w,h),lambda u,v:(l+u*(r-l),t+v*(b-t)))
+                        if projected is None:continue
+                        a,c,d,e=projected.crop_box
+                        if min(d-a,e-c)<16:continue
+                        proposals.append(projected)
+                    before=len(faces);faces=merge(fm,faces,proposals)
+                    attempts.append(dict(view=f"tile {i+1}",detected=len(hit.faces),added=len(faces)-before))
+                except Exception as exc:
+                    attempts.append(dict(view=f"tile {i+1}",error=str(exc)))
+    result=rebuild(fm,result,faces)
+    return result,dict(initial=initial,added=len(faces)-initial,final=len(faces),attempts=attempts)
+
+
 def original_source_map(fm, mapper, source, model, baseline):
     """Only trust verified Icon Gold run layout and recorded frame transform."""
     source=Path(source); folder=source.parent.parent

@@ -221,6 +221,8 @@ def build_workspace(s,Canvas,open_lab,generate_for_studio,add_eraser_buttons,add
     imp.addWidget(button("Import existing stencil",lambda:s.pick("stencil")))
     # Background tools are the original callbacks, not replacements.
     add_eraser_buttons(s,imp,button)
+    from ..icon_live.gold.studio26 import attach as attach_edge_finder26
+    attach_edge_finder26(s,imp,button)
     create=section(left,"2  Create")
     def enter_lab():
         notify(s,"lab_opened")

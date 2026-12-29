@@ -70,7 +70,7 @@ class Detail(QDialog):
             src=core.rgb(self.folder/'source.png')
             if src.size==self.photo.size:self.original=src
         self.hand=False;self.detail=self.work=self.box=None;self.history=[];self.cancelled=False
-        self.setWindowTitle('Icon Gold 23.1 · Refine one face');self.resize(1040,700)
+        self.setWindowTitle('Icon Gold 27.0 · Refine / draw');self.resize(1040,700)
         layout=QVBoxLayout(self)
         self.message=QLabel('Choose a detected face or drag a box around a face on the right.');self.message.setWordWrap(True);layout.addWidget(self.message)
         row=QHBoxLayout();layout.addLayout(row)
@@ -205,14 +205,10 @@ class Detail(QDialog):
 class IconDialog(Base):
     def __init__(self,studio,source):
         super().__init__(studio,source)
-        self.setWindowTitle('Icon Gold 24.0 · Smart framing')
+        self.setWindowTitle('Icon Gold 27.0 · Stencil Studio')
         self.revisions=[];self.active_record=None
         self.setMinimumSize(0,0)
         outer=self.layout()
-        if not self.findChildren(QScrollArea):
-            content=QWidget();content.setLayout(outer)
-            outer=QVBoxLayout(self);scroll=QScrollArea();scroll.setWidgetResizable(True)
-            scroll.setWidget(content);outer.addWidget(scroll)
         row=QHBoxLayout();outer.insertLayout(0,row)
         self.resume10=button(row,'Reopen matching take',self.resume)
         self.refine10=button(row,'Refine / draw…',self.refine)
@@ -229,7 +225,7 @@ class IconDialog(Base):
         self.progress.setFormat("%p%")
         self.progress.setMinimumHeight(22)
         self.progress.setToolTip("Overall progress uses stage weights. Drawing steps come directly from ComfyUI.")
-        self.setWindowTitle("Icon Gold 24.0 · Smart framing")
+        self.setWindowTitle("Icon Gold 27.0 · Stencil Studio")
         from .subjects18 import attach
         attach(self,outer)
         from .crop24_ui import attach as attach_crop
@@ -254,20 +250,26 @@ class IconDialog(Base):
         self.percent16.setWordWrap(True)
         outer.insertWidget(1,self.percent16)
         outer.insertWidget(2,self.progress)
-        self.status.setText('Reopen a matching take to fit expressions without generating again.')
+        from .mask25_ui import attach as attach_mask
+        attach_mask(self,outer)
+        self.status.setText('Use Edit background · Find edges before generating, or reopen a matching take.')
         self.lock_faces.toggled.connect(self.auto_detail.setEnabled)
         self.auto_detail.setEnabled(self.lock_faces.isChecked())
         self.sync10()
-        from .help15 import bind
-        bind(self)
+        from .layout26 import rebuild
+        rebuild(self)
+        from .studio26 import restore
+        restore(self)
         area=self.screen().availableGeometry()
         self.resize(min(1120,area.width()-32),min(890,area.height()-75))
     def poll(self):
         previous=self.record
         super().poll()
         if self.work is None and self.record is not None and self.record is not previous:
+            warning=self.record.get("portrait29_review",{}).get("warning")
+            if warning:self.status.setText(self.status.text()+" | "+warning)
             check=self.record.get("mouth_check",{})
-            ink=self.record.get("ink23",{}) or self.record.get("ink22",{})
+            ink=self.record.get("ink26",{}) or self.record.get("ink23",{}) or self.record.get("ink22",{})
             if ink:
                 mode=ink.get("mode","Intelligent ink")
                 label=f"{mode} · {ink['mapped_faces']} mapped faces" if ink['mapped_faces'] else f"{mode} · contour fallback"
@@ -282,7 +284,9 @@ class IconDialog(Base):
             from .compare17 import Compare
             from .access201 import select_source
             selected=select_source(ROOT,self.source,self.raw,self.original_take,self.record,self.bypass.isChecked(),int(self.edge.currentText()))
-            dlg=Compare(self,selected);dlg.exec();dlg.deleteLater()
+            dlg=Compare(self,selected)
+            from .layout26 import scroll_dialog
+            scroll_dialog(dlg);dlg.exec();dlg.deleteLater()
         except Exception as exc:
             QMessageBox.warning(self,'Preview all ink finishes',str(exc))
     def sync10(self,*args):
@@ -296,8 +300,12 @@ class IconDialog(Base):
         if hasattr(self,'face19'):
             self.face19.setEnabled(ready and self.raw is not None and self.record is not None and not self.bypass.isChecked())
         if hasattr(self,'preset19'):self.preset19.setEnabled(ready)
+        if hasattr(self,'fidelity26'):self.fidelity26.setEnabled(ready)
         self.fit14.setEnabled(ready and self.record is not None and self.raw is not None and not self.bypass.isChecked())
         self.undo10.setEnabled(ready and bool(self.revisions))
+        if hasattr(self,"summary27"):
+            from .ui27 import sync
+            sync(self)
     def busy(self,v):
         super().busy(v)
         self.auto_detail.setEnabled(not v and self.lock_faces.isChecked())
@@ -306,6 +314,8 @@ class IconDialog(Base):
             sync(self,v)
         from .crop24_ui import sync as sync_crop
         sync_crop(self,v)
+        from .mask25_ui import sync as sync_mask
+        sync_mask(self,v)
         if not v and self.record is not self.active_record:
             self.active_record=self.record;self.revisions=[]
         self.sync10()
@@ -341,7 +351,9 @@ class IconDialog(Base):
     def fit_expression(self):
         from .fit14 import Fit
         try:
-            modal=Fit(self);modal.exec();modal.deleteLater()
+            modal=Fit(self)
+            from .layout26 import scroll_dialog
+            scroll_dialog(modal);modal.exec();modal.deleteLater()
         except Exception as e:QMessageBox.information(self,'Fit expression',str(e))
     def candidate(self):
         result=super().candidate()
@@ -353,16 +365,20 @@ class IconDialog(Base):
         if self.work or self.raw is None or self.bypass.isChecked():return
         try:
             from .face19_ui import LikenessDetail
-            modal=LikenessDetail(self);modal.exec();modal.deleteLater()
+            modal=LikenessDetail(self)
+            from .layout26 import scroll_dialog
+            scroll_dialog(modal);modal.exec();modal.deleteLater()
         except Exception as exc:QMessageBox.warning(self,'Facial likeness',str(exc))
     def refine(self):
         if self.work or self.raw is None or self.bypass.isChecked():return
         try:
-            modal=Detail(self);modal.exec();modal.deleteLater()
+            modal=Detail(self)
+            from .layout26 import scroll_dialog
+            scroll_dialog(modal);modal.exec();modal.deleteLater()
         except Exception as e:QMessageBox.warning(self,'Refine face',str(e))
     def change_detail(self,image,dest):
         previous=self.raw;prior=self.record
-        record=dict(prior,raw=str(dest/'selected.png'),version='24.0',detail_revision=str(dest),likeness_review_required=True)
+        record=dict(prior,raw=str(dest/'selected.png'),version='27.0',detail_revision=str(dest),likeness_review_required=True)
         if (dest/'face19.json').is_file():
             record['face19_layers']=list(prior.get('face19_layers',[]))+[str(dest)]
         self.raw=image;self.record=record

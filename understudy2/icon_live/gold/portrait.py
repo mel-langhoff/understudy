@@ -56,9 +56,9 @@ def frame(im,matte,boxes):
     framed=ImageOps.expand(im.crop(box),border=pad,fill='white')
     return framed,dict(status="applied",source_size=[w,h],crop_box=list(box),padding=pad,framed_size=list(framed.size),detected_faces=len(boxes),mode="portrait" if boxes else "subject bounds")
 
-def detect(root,folder,cancel):
+def detect(root,folder,cancel,*,portrait29=False):
     from ..likeness import find_runtime,local_mapper
-    mapper=local_mapper(find_runtime(root),folder/"source.png",cancel)
+    mapper=local_mapper(find_runtime(root),folder/"source.png",cancel,portrait29=portrait29)
     data=mapper(None,folder/"portrait-map")
     return [f['crop_box_xyxy'] for f in data['faces']]
 

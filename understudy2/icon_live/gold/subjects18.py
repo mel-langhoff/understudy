@@ -4,8 +4,8 @@ from pathlib import Path
 
 GROUPS = {
     'Photo only': (),
-    'Portraits': ('01-Lou','02-Couple','06-Bob-Dylan'),
-    'Animals': ('05-Banjo',),
+    'Portraits': ('01-Lou','02-Couple','06-Bob-Dylan','10-Brus'),
+    'Animals': ('05-Banjo','09-Francis','11-Toppy','12-Marlee'),
     'Landscape': ('03-Winter-Road',),
     'Architecture': ('04-Jamestown-Mercantile',),
     'Botanicals': ('07-Bouquet',),
@@ -22,18 +22,23 @@ DIRECTIONS = {
     'Insects': 'Follow the visible anatomy, wing silhouette, exact markings and vein paths. Retain fine antennae and clear white gaps between dark cells.',
 }
 
+from .refs27 import custom_path,custom_keys,label as guide_label
+
+def keys_for(group):
+    return (*GROUPS.get(group,()),*custom_keys(group))
+
 def path_for(key):
-    return str(Path(__file__).resolve().with_name('subject18_'+key+'.png')) if key else ''
+    return custom_path(key) or (str(Path(__file__).resolve().with_name('subject18_'+key+'.png')) if key else '')
 
 def validate(s):
     group=s.subject18
     if group not in GROUPS or s.portrait != (group=='Portraits') or getattr(s,'all_six',False):
         raise ValueError('Conflicting subject or portrait settings.')
-    if s.visual_style != bool(s.portrait_guide) or s.portrait_guide not in ['',*map(path_for,GROUPS[group])]:
+    if s.visual_style != bool(s.portrait_guide) or s.portrait_guide not in ['',*map(path_for,keys_for(group))]:
         raise ValueError('This style guide does not belong to the selected subject.')
     if s.portrait_guide and not Path(s.portrait_guide).is_file():
         raise ValueError('Missing subject guide. Choose No guide or restore the PNG.')
-    if (not s.portrait and s.auto_detail) or (group in FULL and (s.remove_background or s.auto_frame)):
+    if (not s.portrait and s.auto_detail) or (group in FULL and ((s.remove_background and not s.manual_mask_sha) or s.auto_frame)):
         raise ValueError('Conflicting crop or facial processing settings.')
 
 def direction(s):
@@ -67,7 +72,8 @@ def sync(h,busy):
     for item in (h.guide18,h.scene_note,h.preview18):
         item.setVisible(not manual)
         item.setEnabled(not busy)
-    h.guide18.setEnabled(not busy and bool(GROUPS.get(group)))
+    h.preview18.setVisible(not manual and bool(h.guide18.currentData()))
+    h.guide18.setEnabled(not busy and bool(keys_for(group)))
     for item in (h.lock_faces,h.auto_detail):item.setVisible(faces)
     for item in (h.frame,h.isolate):item.setVisible(group not in FULL)
     if manual:
@@ -78,6 +84,9 @@ def sync(h,busy):
     if hasattr(h,"crop24"):
         from .crop24_ui import sync as sync_crop
         sync_crop(h,busy)
+    if hasattr(h,"mask_btn25"):
+        from .mask25_ui import sync as sync_mask
+        sync_mask(h,busy)
 
 def attach(h,layout):
     from PySide6.QtWidgets import QComboBox,QLabel,QLineEdit,QWidget,QGridLayout
@@ -108,22 +117,24 @@ def attach(h,layout):
     active=[None]
     def preview(*_):
         path=path_for(h.guide18.currentData())
+        h.preview18.setVisible(bool(path) and bool(h.subject18.currentData()))
         if path:
             h.preview18.setPixmap(QPixmap(path).scaled(84,68,Qt.AspectRatioMode.KeepAspectRatio,Qt.TransformationMode.SmoothTransformation))
         else:h.preview18.setText('Photo only')
         h.preview18.setToolTip(path or 'Zero style references')
     def change(*_):
-        if active[0]:saved[active[0]]=(h.guide18.currentIndex(),h.scene_note.text())
+        if active[0]:saved[active[0]]=(h.guide18.currentData(),h.scene_note.text())
         group=active[0]=h.subject18.currentData()
-        index,note=saved.get(group,(0,''))
+        key_saved,note=saved.get(group,('',''))
         h.guide18.clear()
         h.guide18.addItem('No guide','')
-        for key in GROUPS.get(group,()):
-            h.guide18.addItem(key[3:].replace('-',' '),key)
-        h.guide18.setCurrentIndex(index)
+        for key in keys_for(group):
+            h.guide18.addItem(guide_label(key),key)
+        h.guide18.setCurrentIndex(max(0,h.guide18.findData(key_saved)))
         h.scene_note.setText(note)
         sync(h,False)
         preview()
+    h.reload_guides27=change
     h.subject18.currentIndexChanged.connect(change)
     h.guide18.currentIndexChanged.connect(preview)
     h.isolate.toggled.connect(lambda *_:sync(h,bool(h.work)) if h.subject18.currentData() else None)

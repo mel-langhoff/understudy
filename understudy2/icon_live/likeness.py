@@ -180,13 +180,14 @@ def find_runtime(root):
         except (OSError,subprocess.TimeoutExpired):continue
     raise FileNotFoundError("Existing MediaPipe Python environment not found; no software downloaded.")
 
-def local_mapper(runtime,source,cancel):
+def local_mapper(runtime,source,cancel,*,portrait29=False):
     """Use existing local Python and model, no dependency downloads."""
     python,makeup,model=runtime
     def call(candidate,out):
         args=[str(python),"-B",str(Path(__file__).with_name("landmark_worker.py")),
               "--model",str(model),"--source",str(source),"--out",str(out)]
         if candidate is not None:args.extend(("--base",str(candidate)))
+        elif portrait29:args.append("--portrait29")
         if makeup is not None:args.extend(("--root",str(makeup)))
         with (out.parent/(out.name+".log")).open("wb") as log:
             process=subprocess.Popen(args,cwd=makeup or out.parent,stdout=log,stderr=subprocess.STDOUT,

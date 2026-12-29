@@ -25,7 +25,7 @@ class Compare(QDialog):
             group=parent.subject18.currentData() or ("Portraits" if parent.portrait.isChecked() else "Photo only")
             self.record={"settings":{"subject18":group,"portrait":group=="Portraits"}}
         self.portrait=self.record.get('settings',{}).get('portrait',False)
-        self.setWindowTitle('Icon Gold 23.1 · All ink finishes')
+        self.setWindowTitle('Icon Gold 27.0 · All ink finishes')
         self.selected=self.current;self.results={};self.failed=set();self.cells={};self.count=0;self.user_selected=False
         self.work=None;self.pending=None
         screen=self.screen().availableGeometry()

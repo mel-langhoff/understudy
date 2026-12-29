@@ -1,0 +1,74 @@
+[
+  {
+    "path": "understudy2\\icon_live\\likeness.py",
+    "backup": "0.bak",
+    "before": "c022a33a33b41fab7fd8fbe500b46993cdd1bd74bae4fc607885c034b19cae1c",
+    "after": "6ee873e39bcec198d7853ba0a10f83d712c73c97daa2863d4603a3e37693987b"
+  },
+  {
+    "path": "understudy2\\icon_live\\landmark_worker.py",
+    "backup": "1.bak",
+    "before": "13b5f4d29abbd899083f243263026f8c1fc94239e1970426ed95cdade66b9895",
+    "after": "3392630193be29b9d26e3538665252d181d676f8704dd577b3f77badfb2b733a"
+  },
+  {
+    "path": "understudy2\\icon_live\\face_recovery.py",
+    "backup": "2.bak",
+    "before": "a357cbee385fcdcf03485fa2baf71a14a079ea0e32e1b9c7b2c9eed8c874eaf8",
+    "after": "6012143ec267c9cb8d2b16ee8316e5c2b20b4af5c46b2c2856b67fcff5b10cb0"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\engine.py",
+    "backup": "3.bak",
+    "before": "4dbb233440ddd903989c93868f7d5cad99cb9636d4df186bc2e8baeef1c8a8f9",
+    "after": "4bfec319f7bed31e0e563f2b809fd49d6ea6f3bd365e269f4179779ba10cd073"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\ui10.py",
+    "backup": "4.bak",
+    "before": "7a24a588e8e3d24e4edb88db0caf9cebeb2c86cd6e0ca3134c5a5cf50cfbae37",
+    "after": "d74335a1b95e15d17086db175e3cb26d1b4ba58a4d687eec435f7df066746589"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\integration.py",
+    "backup": "5.bak",
+    "before": "a4f18f607a6dcb709e30afd85089a6e5344cfac67d50ef26d9cb094c9778042e",
+    "after": "c45bb3ff13af8b8b75be8eafa961bc83f66f471205ced1467927a4290e0f7725"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\dialog.py",
+    "backup": "6.bak",
+    "before": "e83fcc37df45e3c92fbad20dc58ee3438d99444d67885371dedf4eb56dd4dc89",
+    "after": "5a99d52d6368e49c9807f4a47232d279aeac070c4a498b26666bd24350c3f92d"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\layout26.py",
+    "backup": "7.bak",
+    "before": "e877a8684423177ad5837ae688c918da82b22e0ce78073633d901a75d2edd0db",
+    "after": "5c8d895dd87783779a52170e6e46209dbbe01f0eaeddfd733dd98634a0627064"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\portrait.py",
+    "backup": "8.bak",
+    "before": "c6d922d80d4c402e63ad7098b9ee3efc25aff62fdee484d2bf144a81ab492024",
+    "after": "27af0168b4780ec6d1a8cedc795bf5fc532cb9f4665f3e17023535674aa11e14"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\ui27.py",
+    "backup": "9.bak",
+    "before": "b49f4a73b5beea0148fc5d744092d76e629e8c6272f4f3b4538a7e8694510704",
+    "after": "3420505f019f3bdb49fe235f91ebb820ac44111f948a73124cacf982aa6df37e"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\crop24.py",
+    "backup": "10.bak",
+    "before": "90e59464a43c1e4425fbbf8246f06fc682635488b88b674660f1120970265869",
+    "after": "0d1b17b4479b13079f9cb87651fa53acdfdb89ccffb333f81386f83a208ec4e5"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\portrait29.py",
+    "backup": "11.bak",
+    "before": null,
+    "after": "68e525afd545aa3dcc3288071251bce83893a99777cb094f4f03d19bde3ed4fc"
+  }
+]

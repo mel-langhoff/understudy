@@ -4,12 +4,13 @@ import json
 from PIL import Image
 from .engine import generate,proof
 
-def run(source,root,settings,emit,cancel,face_lock=True,ink_mode="Original",*,generate_fn=generate,lock_fn=None,face_detail=70,proof_threshold=128,crop_analysis=None):
+def run(source,root,settings,emit,cancel,face_lock=True,ink_mode="Original",*,generate_fn=generate,lock_fn=None,face_detail=70,proof_threshold=128,crop_analysis=None,manual_mask=None):
     from .progress16 import Meter
     meter=Meter(emit,face_lock and getattr(settings,"auto_detail",False))
     meter.send("Preparing photo",1)
     kwargs={"cancel":cancel}
     if crop_analysis is not None:kwargs["crop_analysis"]=crop_analysis
+    if manual_mask is not None:kwargs["manual_mask"]=manual_mask
     folder=generate_fn(root,source,settings,meter.main,**kwargs)
     folder=Path(folder)
     report=json.loads((folder/"report.json").read_text("utf8"))
@@ -49,46 +50,27 @@ def run(source,root,settings,emit,cancel,face_lock=True,ink_mode="Original",*,ge
             detail={"status":"skipped","reason":str(e)}
     if cancel():raise InterruptedError("Cancelled")
     report["correction"]=detail
-    report["version"]="24.0"
+    report["version"]="29.1" if settings.portrait29 else "27.0"
+    report["face_detail27"]=face_detail
+    report["face_lock27"]=face_lock
+    report["art_pipeline"]="29.1 original Icon prompt + source-first portrait preparation" if settings.portrait29 else "25.0 prompts"
     with Image.open(selected) as im:
         meter.send("Finishing ink on CPU",95)
-        if ink_mode=="Adaptive ink":
+        if ink_mode=="Portrait fidelity":
+            from .ink26 import finish
+            report["ink26"]={}
+            binary=finish(im,proof_threshold,settings.portrait,dict(report,folder=str(folder)),face_detail,report["ink26"])
+        elif ink_mode=="Adaptive ink":
             from .ink23 import finish
             report["ink23"]={}
             binary=finish(im,proof_threshold,settings.portrait,dict(report,folder=str(folder)),face_detail,report["ink23"])
         elif ink_mode=="Intelligent ink":
             from .ink22 import finish
             report["ink22"]={}
-            binary=finish(im,128,settings.portrait,dict(report,folder=str(folder)),report["ink22"])
-        elif ink_mode in ("Clear ink","Fine detail","Open shadows"):
-            from .quality17 import finish
-            binary=finish(im,128,ink_mode)
-        elif ink_mode=="Recover faint lines":
-            from .recovery16 import finish
-            binary=finish(im)
-        elif ink_mode in ("Clean contours","Delicate contours"):
-            from .quality15 import finish
-            binary=finish(im,128,ink_mode=="Delicate contours")
-        elif ink_mode=="Polished ink":
-            from .quality14 import finish
-            binary=finish(im)
-        elif ink_mode=="Cut ink":
-            from .quality13 import finish
-            binary=finish(im)
-        elif ink_mode=="Sculpted ink":
-            from .quality12 import finish
-            binary=finish(im)
-        elif ink_mode=="Engraving":
-            from .quality11 import finish
-            binary=finish(im)
-        elif ink_mode!="Original":
-            from .ink_finish import render
-            binary=render(im,128,ink_mode)
+            binary=finish(im,proof_threshold,settings.portrait,dict(report,folder=str(folder)),report["ink22"])
         else:
-            if getattr(settings,"portrait",False):
-                from .portrait import finish
-                binary=finish(im)
-            else:binary=proof(im)
+            from .finish20 import render
+            binary=render(im,proof_threshold,ink_mode,settings.portrait,record=report,face_detail=face_detail)
         report["ink_finish"]=ink_mode
         binary.save(folder/"proof.png")
         if (folder/"prepared.png").is_file() and (folder/"source.png").is_file():
@@ -97,7 +79,7 @@ def run(source,root,settings,emit,cancel,face_lock=True,ink_mode="Original",*,ge
                 sheet(src,im,binary,folder/"comparison.png",prep)
         count=binary.convert("L").histogram()[0]/(binary.width*binary.height)
     if not .005<count<.995:raise ValueError("Invalid finished proof; original Studio stencil unchanged.")
-    report.update(status="complete",folder=str(folder),initial_raw=str(raw),raw=str(selected),proof=str(folder/"proof.png"),proof_ink=count,threshold=proof_threshold if ink_mode=="Adaptive ink" else 128,likeness=face_report,likeness_review_required=True,preparation=report.get("foreground",{}),source_guidance=report.get("visual_style",{}))
+    report.update(status="complete",folder=str(folder),initial_raw=str(raw),raw=str(selected),proof=str(folder/"proof.png"),proof_ink=count,threshold=proof_threshold,likeness=face_report,likeness_review_required=True,preparation=report.get("foreground",{}),source_guidance=report.get("visual_style",{}))
     (folder/"report.json").write_text(json.dumps(report,indent=2),encoding="utf8")
     meter.send("Loading finished preview",99)
     return report

@@ -86,7 +86,7 @@ class CropDialog(QDialog):
         self.work=None
         self.selection=None
         self.manual=settings.crop_box
-        self.setWindowTitle("Icon Gold 24.0 · Preview framing (CPU)")
+        self.setWindowTitle("Icon Gold 27.0 · Preview framing (CPU)")
         self.resize(930,600)
         layout=QVBoxLayout(self)
         row=QHBoxLayout();layout.addLayout(row)
@@ -115,7 +115,8 @@ class CropDialog(QDialog):
             from ...babies57.jobs import Work
             source=self.source
             self.mode.setEnabled(False)
-            self.work=Work(lambda emit,cancel:preview_analysis(root,source,settings,lambda msg:emit(msg,0,0),cancel))
+            manual=getattr(host,"manual_mask25",None) if settings.manual_mask_sha else None
+            self.work=Work(lambda emit,cancel:preview_analysis(root,source,settings,lambda msg:emit(msg,0,0),cancel,manual))
             self.work.start();self.timer.start(100)
 
     def poll(self):
@@ -166,6 +167,8 @@ class CropDialog(QDialog):
                 note+=" No face landmarks found. Check the crop manually."
             elif self.analysis.warning:
                 note+=" Face map: "+self.analysis.warning
+            if meta.get("small_face_count",0):
+                note+=f" {meta['small_face_count']} face(s) may be too small for reliable detail. Try a closer crop or 768 px; review likeness after generation."
             if s.crop_mode=="manual":
                 note+=" Drag again to adjust."
             self.note.setText(f"{note}  •  {out.width} × {out.height} px")
@@ -193,7 +196,7 @@ def attach(host,layout):
     row=QHBoxLayout()
     row.addWidget(QLabel("Framing"))
     host.crop24=QComboBox();row.addWidget(host.crop24,1)
-    host.crop24.setToolTip("Smart crop uses face geometry or the full foreground mask. Original keeps the whole composition. Manual requires Preview crop.")
+    host.crop24.setToolTip("Smart crop uses the original 25.0 face geometry or foreground mask. Trim white margins is optional for pre-cut photos. Original keeps the whole composition. Manual requires Preview crop.")
     host.crop_button24=QPushButton("Preview crop…");row.addWidget(host.crop_button24)
     host.crop_button24.setToolTip("Preview and adjust framing on CPU before starting ComfyUI.")
     layout.insertLayout(1,row)
@@ -207,7 +210,11 @@ def attach(host,layout):
     def mode_changed(*_):
         sync(host,bool(host.work))
         if host.crop24.currentData():
-            host.left.set_image(ImageOps.contain(host.source,(1000,1000)))
+            photo=host.source
+            if getattr(host,"manual_mask25",None) is not None:
+                from .mask25 import composite
+                photo,_,_=composite(host.source,host.manual_mask25,host.manual_mask25.sha)
+            host.left.set_image(ImageOps.contain(photo,(1000,1000)))
             host.status.setText("Framing changed. Preview crop to verify before generating.")
     def invalidate(*_):
         host.crop_cache24=None
@@ -243,6 +250,8 @@ def open_preview(host):
     try:
         s=host.current_settings24()
         dialog=CropDialog(host,ROOT,s,host.crop_cache24)
+        from .layout26 import scroll_dialog
+        scroll_dialog(dialog)
         if dialog.exec()==QDialog.DialogCode.Accepted:
             host.crop_cache24=dialog.analysis
             host.crop_box24=dialog.selection.crop_box

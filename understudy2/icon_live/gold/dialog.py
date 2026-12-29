@@ -45,7 +45,7 @@ class IconDialog(PreviousDialog):
         self.saved_notes=self.notes.toPlainText()
         from PySide6.QtWidgets import QComboBox
         self.ink_mode=QComboBox()
-        self.ink_mode.addItems(["Intelligent ink","Adaptive ink","Clear ink","Fine detail","Open shadows","Clean contours","Recover faint lines","Delicate contours","Polished ink","Cut ink","Sculpted ink","Engraving","Balanced","Fine","Bold","Original"])
+        self.ink_mode.addItems(["Intelligent ink","Portrait fidelity","Adaptive ink","Clear ink","Fine detail","Open shadows","Clean contours","Recover faint lines","Delicate contours","Polished ink","Cut ink","Sculpted ink","Engraving","Balanced","Fine","Bold","Original"])
         self.ink_mode.setToolTip("Engraving recovers faint local lines and lightens broad gray shading. Compare Balanced for pure ink drawings.")
         self.auto_detail=QCheckBox("Auto-refine eyes and mouth · up to 1 extra GPU pass")
         self.auto_detail.setToolTip("Requires Makeup pairing. Skips small errors and keeps the original when checks fail.")
@@ -62,7 +62,7 @@ class IconDialog(PreviousDialog):
         from PySide6.QtWidgets import QSlider,QLabel
         self.face_detail23=QSlider(Qt.Orientation.Horizontal)
         self.face_detail23.setRange(0,100);self.face_detail23.setValue(70);self.face_detail23.setTracking(False);self.face_detail23.setEnabled(False)
-        self.face_detail23.setToolTip("Adaptive ink only. Higher opens broad portrait shadows and recovers actual fine dark and light marks. Does not redraw faces.")
+        self.face_detail23.setToolTip("Adaptive ink and Portrait fidelity. Higher retains more supported facial detail; no new GPU generation.")
         self.face_value23=QLabel("70%")
         row23=QHBoxLayout();row23.addWidget(self.face_detail23,1);row23.addWidget(self.face_value23)
         self.face_label23=QLabel("Facial detail preservation")
@@ -71,7 +71,7 @@ class IconDialog(PreviousDialog):
         self.face_detail23.sliderMoved.connect(lambda v:self.face_value23.setText(str(v)+"%"))
         self.face_detail23.valueChanged.connect(lambda v:self.face_value23.setText(str(v)+"%"))
         self.face_detail23.valueChanged.connect(self.refresh)
-        self.ink_mode.currentIndexChanged.connect(lambda *_:self.face_detail23.setEnabled(self.work is None and self.ink_mode.currentText()=="Adaptive ink"))
+        self.ink_mode.currentIndexChanged.connect(lambda *_:self.face_detail23.setEnabled(self.work is None and self.ink_mode.currentText() in ("Adaptive ink","Portrait fidelity")))
         self.frame=QCheckBox("Frame subject");self.frame.setChecked(True);form.insertRow(6,self.frame)
         self.isolate.toggled.connect(self.frame_enabled)
         self.portrait.toggled.connect(self.change_mode)
@@ -153,7 +153,7 @@ class IconDialog(PreviousDialog):
         if self.six.isChecked():self.guidance.setText("Use all six style guides")
     def busy(self,v):
         self.ink_mode.setEnabled(not v)
-        self.face_detail23.setEnabled(not v and self.ink_mode.currentText()=="Adaptive ink")
+        self.face_detail23.setEnabled(not v and self.ink_mode.currentText() in ("Adaptive ink","Portrait fidelity"))
         self.auto_detail.setEnabled(not v)
         self.mouth202.setEnabled(not v)
         super().busy(v)
@@ -167,6 +167,12 @@ class IconDialog(PreviousDialog):
         if hasattr(self,"crop24"):
             from .crop24_ui import configure
             s=configure(self,s)
+        if hasattr(self,"manual_mask25"):
+            from .mask25_ui import configure as configure_mask
+            s=configure_mask(self,s)
+        if getattr(self,"portrait29",None) is not None and s.subject18=="Portraits":
+            from dataclasses import replace
+            s=replace(s,portrait29=self.portrait29.isChecked())
         return s
     def generate(self):
         if self.work:return
@@ -174,6 +180,9 @@ class IconDialog(PreviousDialog):
         try:
             s=self.current_settings24()
             s.validate()
+            if getattr(self,"review27",None) is not None and self.review27.isChecked():
+                from .ui27 import confirm_preflight
+                if not confirm_preflight(self,s):return
         except Exception as e:return QMessageBox.warning(self,"Icon settings",str(e))
         source=self.source.copy();faces=self.lock_faces.isChecked() and (not s.subject18 or s.portrait)
         mode=self.ink_mode.currentText();face_detail=self.face_detail23.value();proof_threshold=self.threshold.value()
@@ -181,7 +190,8 @@ class IconDialog(PreviousDialog):
         if cache is not None:
             from .crop24 import analysis_key
             if cache.key!=analysis_key(source,s):cache=None
-        self.work=Work(lambda emit,cancel:run(source,ROOT,s,emit,cancel,faces,ink_mode=mode,face_detail=face_detail,proof_threshold=proof_threshold,crop_analysis=cache))
+        manual=getattr(self,"manual_mask25",None) if s.manual_mask_sha else None
+        self.work=Work(lambda emit,cancel:run(source,ROOT,s,emit,cancel,faces,ink_mode=mode,face_detail=face_detail,proof_threshold=proof_threshold,crop_analysis=cache,manual_mask=manual))
         self.busy(True);self.progress.setRange(0,100);self.progress.setValue(0);self.status.setText("Preparing full landscape · no style examples" if s.landscape else "Preparing Icon Gold…")
         self.work.start();self.timer.start(100)
     def candidate(self):

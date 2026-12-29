@@ -1,0 +1,104 @@
+[
+  {
+    "path": "understudy2\\icon_live\\gold\\subjects18.py",
+    "backup": "0.bak",
+    "before": "9fe5f583f1cc724f3d6be65dd5dc6e2e3aef4d440344864dd4dc639b217d77a4",
+    "after": "cd0db251b67cdfbe334bac69b32e2b495f17c6d4b3f21522babed896b0903709"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\layout26.py",
+    "backup": "1.bak",
+    "before": "d2ab30c3a16fc13dbd43f38351f77adcc40b9a52b6119d5f42b9941201663f9b",
+    "after": "e877a8684423177ad5837ae688c918da82b22e0ce78073633d901a75d2edd0db"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\dialog.py",
+    "backup": "2.bak",
+    "before": "e6da362fdb780108723fe1829fa5ba8045e2794c89dc874bf1a4944748f182ce",
+    "after": "e83fcc37df45e3c92fbad20dc58ee3438d99444d67885371dedf4eb56dd4dc89"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\ui10.py",
+    "backup": "3.bak",
+    "before": "46708689db1c220d675b4f04e22fd555b64be87549ee46298470193a8160f3a8",
+    "after": "7a24a588e8e3d24e4edb88db0caf9cebeb2c86cd6e0ca3134c5a5cf50cfbae37"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\integration.py",
+    "backup": "4.bak",
+    "before": "13511360a2096c1a350f408c56a7d88b9259124f1055a71d770164705c8d054a",
+    "after": "a4f18f607a6dcb709e30afd85089a6e5344cfac67d50ef26d9cb094c9778042e"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\crop24_ui.py",
+    "backup": "5.bak",
+    "before": "1021a1bd2aaac58dc9b1b06457fc7c7a7abd9dbded3b8332619d326b934d5d18",
+    "after": "0ed7cc7e6c3726e97f233b38f144373aa046cdfc6fb46de89ba8cb6dc17dec24"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\mask25_ui.py",
+    "backup": "6.bak",
+    "before": "ba7ecf6ea86f754e88d114878280a26d16c6d2278f65d1ff61b139160fc5f19f",
+    "after": "00ef1cf9808d9b40c434a30e1be576a35f2ed6fe246c393fef822dcb8d958ece"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\face19_ui.py",
+    "backup": "7.bak",
+    "before": "f9e64b357677bdc41d62eb6ff075d1906fd9f03437c1e7bd83c562ddde1e5681",
+    "after": "8df02ebfb7832ccfb67a795eceaeeef92b450541aaab034186736679a0cd252d"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\compare17.py",
+    "backup": "8.bak",
+    "before": "5970f3cbfdd0d906df19cb766fc6e7f6fd525b533ccc39c60e6eb09dc9f8aec9",
+    "after": "72d55b60c1c73bc4a6edd550f82da0f61703433b2b63ffa6a2d43c9c7d52e850"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\fit14.py",
+    "backup": "9.bak",
+    "before": "98c886454e5e0bb85b6f7c864e939621f065a129c9c50bae2f54401478e66a63",
+    "after": "36450ee1f6a9ff70dc26a76a902c5049e8ae1f6bd95ca91e1f08b8cf3477db29"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\refs27.py",
+    "backup": "10.bak",
+    "before": null,
+    "after": "3dafcfd40d4fffc491bbe202b6b82f4c485ea0e38943e849fb5965b35a5bfe91"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\review27.py",
+    "backup": "11.bak",
+    "before": null,
+    "after": "2ce3545724bbd6bd99ee7fd6edc3b837e91086414d801082400fb2f44efebffc"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\subject18_09-Francis.png",
+    "backup": "12.bak",
+    "before": null,
+    "after": "2295933563c4374ea911fe0769e9119b3df6997b55aa3a26ae61de47cfb8ccd2"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\subject18_10-Brus.png",
+    "backup": "13.bak",
+    "before": null,
+    "after": "463ff26ede62b9f2b176933698acf2017e9612ada752fa14c7d3d552d40a535f"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\subject18_11-Toppy.png",
+    "backup": "14.bak",
+    "before": null,
+    "after": "55ba978bcd8700eb71713ff7e5cee1ba2aef9b8f311aa2a25949ec21ac8ea58f"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\subject18_12-Marlee.png",
+    "backup": "15.bak",
+    "before": null,
+    "after": "1aa9cc1daf97018db4589bac7a9657c0f55503b0641a1a3acf5ecbbc72fd42a4"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\ui27.py",
+    "backup": "16.bak",
+    "before": null,
+    "after": "b49f4a73b5beea0148fc5d744092d76e629e8c6272f4f3b4538a7e8694510704"
+  }
+]

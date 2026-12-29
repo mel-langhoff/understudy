@@ -323,6 +323,11 @@ class DirectorPanel(QFrame):
         self.shortcut=QShortcut(QKeySequence("Ctrl+Return"),self.input)
         self.shortcut.setContext(Qt.ShortcutContext.WidgetWithChildrenShortcut);self.shortcut.activated.connect(self.submit)
         mount_stage_controls(self,card,outer)
+        try:
+            from ..director28.ui import attach_panel
+            attach_panel(self)
+        except Exception as exc:
+            self.status.setText("Alphonse chat unavailable: "+str(exc))
     def update_controls(self):
         on=self.pet.flag("motion")
         for b in [self.tea,self.tip,*self.surprise_buttons]:b.setEnabled(on)
@@ -393,6 +398,9 @@ class DirectorPanel(QFrame):
     def greet(self):
         self.greeting.setText(PUNS[self._pun%len(PUNS)]);self._pun+=1
     def submit(self):
+        if getattr(self,"_director28",None) is not None and self._director28.active:
+            self._director28.submit()
+            return
         message=self.input.toPlainText().strip()
         if not message:return
         self.history.appendPlainText("You  ·  "+message+"\n")
