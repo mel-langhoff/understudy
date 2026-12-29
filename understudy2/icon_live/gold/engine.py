@@ -25,7 +25,7 @@ BASE_HEADER="f5241a7a375be3c37a949f1bf76f8fba8ff0ac5882b8c4ae20dd9f547d8244cb"
 PROMPT=("Transform the supplied photograph into an Understudy Icon hand-engraving stencil. "
 "Preserve the same people or animals, expressions, pose, facial proportions and accessories. "
 "Redraw only the rendering: bold smooth tapered black shapes, sculpted white highlights, "
-"clean white skin and simplified natural eyes, nose and smile. Hair in flowing solid black "
+"clean white skin and simplified natural eyes, nose and mouth. Hair in flowing solid black "
 "masses with long clean white highlights. Clothing in a few deliberate shadow shapes. "
 "Remove background; pure white negative space. Pure black ink on white. "
 "No crosshatching, stippling, gradients, photographic texture, duplicate subjects or invented features.")
@@ -42,7 +42,27 @@ class Settings:
     auto_frame:bool=True
     visual_style:bool=False
     prompt_text:str=""
+    portrait:bool=False
+    portrait_guide:str=""
+    auto_detail:bool=False
+    all_six:bool=False
+    art17:str=""
+    landscape:bool=False
+    subject18:str=""
+    mouth_mode:str="auto"
+    crop_mode:str="legacy"
+    crop_box:tuple|None=None
     def validate(self):
+        from .crop24 import validate as validate_crop
+        validate_crop(self)
+        if self.mouth_mode not in ("auto","closed","preserve"):raise ValueError("Unknown mouth guidance")
+        if self.subject18:
+            from .subjects18 import validate
+            validate(self)
+        if self.landscape and (self.portrait or self.portrait_guide or self.auto_detail or self.visual_style or self.remove_background or self.auto_frame or getattr(self,"all_six",False)):
+            raise ValueError("Landscape requires the full source without style examples or portrait processing.")
+        if self.all_six and (not self.visual_style or self.portrait_guide):
+            raise ValueError("Select either all six or a single style guide.")
         if self.edge not in (512,640,768) or type(self.seed)!=int or not 0<=self.seed<2**63:raise ValueError("Invalid size or seed")
         if not math.isfinite(self.denoise) or not .50<=self.denoise<=.95:raise ValueError("Denoise must be 0.50–0.95")
         if not math.isfinite(self.cfg) or not 1<=self.cfg<=3:raise ValueError("CFG must be 1–3")
@@ -109,7 +129,7 @@ def verify(root):
     if h!=BASE_HEADER or digest(native)!=ADAPTER_SHA:raise ValueError("Installed base or adapter differs from previously successful Icon checkpoint; nothing changed.")
     return {"base":MODEL,"base_header_sha256":h,"adapter":ADAPTER,"adapter_sha256":ADAPTER_SHA}
 
-def graph(ref,init,size,settings,prefix,schema,validate_graph,style=None):
+def graph(ref,init,size,settings,prefix,schema,validate_graph,style=None,mouth=None):
     settings.validate()
     w,h=size
     if min(size)<16 or w%16 or h%16:raise ValueError("Expected aligned canvas")
@@ -118,6 +138,35 @@ def graph(ref,init,size,settings,prefix,schema,validate_graph,style=None):
         if not supports_guide(schema):raise RuntimeError("Installed ReferenceMultiLatent does not advertise a second IMAGE slot. Uncheck Visual Icon guide to run baseline; no GPU job submitted.")
     elif style is not None:raise ValueError("Style reference supplied with visual guide disabled")
     text=(settings.prompt_text.strip() or PROMPT)+(STYLE_INSTRUCTION if settings.visual_style else "")
+    if settings.portrait:
+        from .portrait import DIRECTION,GUIDE
+        text=DIRECTION+(" "+settings.prompt_text.strip() if settings.prompt_text.strip() else "")+(GUIDE if settings.visual_style else "")
+    if not settings.subject18 and settings.visual_style and settings.portrait_guide:
+        from .guide_library import direction
+        text=direction(settings,text,PROMPT)
+    if settings.all_six:
+        from .six_guides import prompt,preflight
+        preflight(schema)
+        if not isinstance(style,list) or len(style)!=6 or not all(isinstance(x,str) and x for x in style) or len(set(style))!=6:
+            raise ValueError("Six distinct style uploads required")
+        text=prompt(settings,PROMPT)
+    if settings.landscape:
+        text=("Render the exact outdoor landscape in the supplied photograph as one black ink engraving on white paper. "
+              "Keep the entire view, the original horizon, terrain contours, scale and viewpoint. "
+              "Follow the shapes and boundaries in the source. Group foliage into distinct masses and retain the open sky. "
+              "No added subjects, figures, lettering or decoration. "+settings.prompt_text.strip())
+    if settings.subject18:
+        from .subjects18 import direction as subject_direction
+        text=subject_direction(settings)
+    if settings.art17 in ("Adaptive ink","Intelligent ink"):
+        from .ink22 import direction as region_direction
+        text+=region_direction(settings)
+    elif settings.art17:
+        from .quality17 import direction as art_direction
+        text+=art_direction(settings.art17,settings.portrait)
+    if settings.portrait:
+        from .expression202 import direction as mouth_direction
+        text+=mouth_direction(settings.mouth_mode,mouth)
     def n(kind,**inputs):return {"class_type":kind,"inputs":inputs}
     g={
         "2":n("CLIPLoader",clip_name=ENCODER,type="flux3",device="default"),
@@ -135,8 +184,10 @@ def graph(ref,init,size,settings,prefix,schema,validate_graph,style=None):
         "62":n("VAEEncode",pixels=["61",0],vae=["3",0]),
     }
     if settings.visual_style:
-        g["63"]=n("LoadImage",image=style)
-        g["17"]["inputs"]["images.image1"]=["63",0]
+        for i,value in enumerate(style if settings.all_six else [style],1):
+            node=str(62+i)
+            g[node]=n("LoadImage",image=value)
+            g["17"]["inputs"]["images.image"+str(i)]=[node,0]
         res=schema.get("ReferenceMultiLatent",{}).get("input",{}).get("required",{}).get("resolution",[])
         if len(res)>1 and isinstance(res[1],dict) and any(x.get("key")=="keep resolution" for x in res[1].get("options",[])):
             g["17"]["inputs"]["resolution"]="keep resolution"
@@ -146,7 +197,9 @@ def graph(ref,init,size,settings,prefix,schema,validate_graph,style=None):
     s=deepcopy(schema);r=s.get("ReferenceMultiLatent",{})
     if r.get("output",[])[:3]!=["CONDITIONING","CONDITIONING","LATENT"]:raise RuntimeError("Installed reference node contract differs")
     r["input"]={"required":{"resolution":[["resize"]],"resolution.megapixels":["FLOAT"],"positive":["CONDITIONING"],"negative":["CONDITIONING"],"vae":["VAE"],"images.image0":["IMAGE"]}}
-    if settings.visual_style:r["input"]["required"]["images.image1"]=["IMAGE"]
+    if settings.visual_style:
+        for i in range(1,7 if settings.all_six else 2):
+            r["input"]["required"]["images.image"+str(i)]=["IMAGE"]
     if g["17"]["inputs"]["resolution"]=="keep resolution":
         r["input"]["required"]["resolution"]=[["keep resolution"]]
         r["input"]["required"].pop("resolution.megapixels",None)
@@ -188,10 +241,12 @@ def ensure_idle(client):
     q=client.json("/queue")
     if any(q.get(k) for k in ("queue_running","queue_pending")):raise RuntimeError("ComfyUI is busy. No job submitted.")
 
-def generate(root,source_path,settings=Settings(),emit=print,*,deps=None,verify_fn=verify,isolate_fn=isolate,clock=time.monotonic,sleep=time.sleep,cancel=lambda:False):
+def generate(root,source_path,settings=Settings(),emit=print,*,deps=None,verify_fn=verify,isolate_fn=isolate,clock=time.monotonic,sleep=time.sleep,cancel=lambda:False,detail_parent=None,crop_analysis=None):
+    from .progress16 import Live,Update
+    live=None
     root=Path(root);settings.validate()
     source=source_path.convert("RGB").copy() if isinstance(source_path,Image.Image) else read_photo(source_path)
-    folder=root/"backstage/output/icon-gold-studio"/(time.strftime("%Y%m%d-%H%M%S")+"-"+uuid.uuid4().hex[:8])
+    folder=(Path(detail_parent) if detail_parent is not None else root/"backstage/output/icon-gold-studio")/(time.strftime("%Y%m%d-%H%M%S")+"-"+uuid.uuid4().hex[:8])
     if not (root/"backstage").is_dir():raise FileNotFoundError("Backstage not found in project root")
     folder.mkdir(parents=True)
     source.save(folder/"source.png")
@@ -209,48 +264,111 @@ def generate(root,source_path,settings=Settings(),emit=print,*,deps=None,verify_
             ensure_idle(client)
             if settings.visual_style and not supports_guide(schema):
                 raise RuntimeError("Installed ReferenceMultiLatent does not advertise a second IMAGE slot. Uncheck Visual Icon guide to use baseline. No GPU job submitted.")
-            if settings.remove_background:
-                emit("Removing background on CPU using existing local model…")
-                prepared,matte,report["foreground"]=isolate_fn(source_path,source,root)
-                matte.save(folder/"foreground-mask.png")
-                prepared.save(folder/"foreground.png")
-                if settings.auto_frame:
-                    prepared,report["framing"]=frame_subject(prepared,matte)
-                else:report["framing"]={"status":"disabled"}
+            if settings.crop_mode!="legacy" or crop_analysis is not None:
+                from .crop24 import analysis_key,analyze,compose,visible_guidance
+                reused=crop_analysis is not None and crop_analysis.key==analysis_key(source,settings)
+                analysis=crop_analysis if reused else analyze(root,source,source_path,folder,settings,emit,cancel,isolate_fn=isolate_fn)
+                analysis.restore(folder)
+                boxes=analysis.boxes
+                matte=analysis.matte
+                report["foreground"]=analysis.foreground
+                if analysis.warning:report["portrait_detection_warning"]=analysis.warning
+                prepared,report["framing"]=compose(analysis,settings)
+                boxes=visible_guidance(analysis,report["framing"],folder)
+                report["framing"]["preview_reused"]=reused
+                emit("Framing · "+report["framing"].get("mode",settings.crop_mode))
+                if cancel():raise InterruptedError("Cancelled before rendering.")
             else:
-                prepared=source.copy();report["foreground"]={"status":"disabled"}
-                report["framing"]={"status":"skipped","reason":"No foreground mask"}
+                matte=None
+                boxes=[]
+                if settings.portrait:
+                    from .portrait import detect
+                    emit("Locating faces in the original photograph on CPU…")
+                    try:boxes=detect(root,folder,cancel)
+                    except InterruptedError:raise
+                    except Exception as exc:report["portrait_detection_warning"]=str(exc)
+                    if cancel():raise InterruptedError("Cancelled before portrait rendering")
+                if settings.remove_background:
+                    emit("Removing background on CPU using existing local model…")
+                    prepared,matte,report["foreground"]=isolate_fn(source_path,source,root)
+                    matte.save(folder/"foreground-mask.png")
+                    prepared.save(folder/"foreground.png")
+                    if settings.auto_frame and not settings.portrait:
+                        prepared,report["framing"]=frame_subject(prepared,matte)
+                    else:report["framing"]={"status":"disabled"}
+                else:
+                    prepared=source.copy();report["foreground"]={"status":"disabled"}
+                    report["framing"]={"status":"skipped","reason":"No foreground mask"}
+                if settings.portrait and settings.auto_frame:
+                    from .portrait import frame
+                    prepared,report["framing"]=frame(prepared,matte,boxes)
+                    emit("Portrait crop · "+str(report["framing"]["detected_faces"])+" faces found")
             prepared.save(folder/"prepared.png")
             ref,init=prepare(prepared,settings.edge)
+            if settings.portrait:
+                from .portrait import ink_start
+                from .quality12 import prepare as quality_start
+                from .quality14 import start as underlay
+                geometry=dict(report["framing"],source_size=list(source.size))
+                init=quality_start(ref,boxes,geometry,folder,report)
+                init=underlay(ref,init,geometry,folder,report)
+                report["quality_version"]="23.1"
+                report["face_tone_regions"]=len(boxes)
+                report["method"]="Portrait / original color reference and landmark-guided ink start"
+            from .expression202 import guidance as mouth_guidance
+            report["mouth_guidance"]=mouth_guidance(folder,settings,report["framing"],source.size)
             ref.save(folder/"reference.png");init.save(folder/"init.png")
             save()
-            graph("doctor-ref.png","doctor-init.png",ref.size,settings,"doctor",schema,validate,style="doctor-style.png" if settings.visual_style else None)
+            graph("doctor-ref.png","doctor-init.png",ref.size,settings,"doctor",schema,validate,style=[f"doctor-{i}.png" for i in range(6)] if settings.all_six else "doctor-style.png" if settings.visual_style else None)
+            if settings.all_six:
+                from .six_guides import prepare as six_prepare
+                samples=six_prepare(folder)
             if cancel():raise InterruptedError("Cancelled before upload.")
             emit("Uploading same-frame photograph and monochrome starting image…")
             ref_id=client.upload(png(ref));init_id=client.upload(png(init))
             style_id=None
-            if settings.visual_style:
-                sample=read_photo(STYLE_PATH)
+            if settings.all_six:
+                style_id=[]
+                report["visual_style"]={"mode":"all_six","status":"uploading","references":[info for _,info in samples]}
+                for sample,info in samples:
+                    if cancel():raise InterruptedError("Cancelled during guide upload.")
+                    emit("Uploading guide "+info["name"])
+                    value=client.upload(png(sample))
+                    style_id.append(value)
+                    info["upload"]=value
+                report["visual_style"]["status"]="sent"
+            elif settings.visual_style:
+                if settings.portrait or settings.portrait_guide:
+                    from .portrait import guide
+                    sample=guide(settings.portrait_guide)
+                else:sample=read_photo(STYLE_PATH)
                 sample.save(folder/"style-reference.png")
                 style_id=client.upload(png(sample))
-                report["visual_style"]={"status":"sent","source":"bundled abstract swatches","sha256":digest(STYLE_PATH),"size":list(sample.size)}
+                report["visual_style"]={"status":"sent","source":Path(settings.portrait_guide).name if settings.portrait_guide else ("full engraving example" if settings.portrait else "bundled abstract swatches"),"sha256":digest(folder/"style-reference.png"),"size":list(sample.size)}
             else:report["visual_style"]={"status":"disabled"}
-            g=graph(ref_id,init_id,ref.size,settings,"icon-gold/"+folder.name,schema,validate,style=style_id)
+            if settings.subject18:
+                if settings.visual_style:
+                    report["visual_style"].update(source=Path(settings.portrait_guide).name,sha256=digest(folder/"style-reference.png"))
+                report["subject_selection"]={"subject":settings.subject18,"guide":Path(settings.portrait_guide).name if settings.visual_style else None,"style_count":int(settings.visual_style)}
+            g=graph(ref_id,init_id,ref.size,settings,"icon-gold/"+folder.name,schema,validate,style=style_id,mouth=report["mouth_guidance"])
             (folder/"workflow.json").write_text(json.dumps(g,indent=2),encoding="utf8")
             ensure_idle(client)
             if cancel():raise InterruptedError("Cancelled before submission.")
             report["status"]="submitting";save()
+            live=Live(client,emit)
             try:pid=client.submit(g)
             except Exception as exc:raise RuntimeError("Submission outcome uncertain. Check ComfyUI queue before retrying.") from exc
             report.update(status="rendering",prompt_id=pid);save()
-            emit("Drawing Icon illustration — one GPU job. Watch ComfyUI for steps.")
+            live.start(pid)
             deadline=clock()+1800;missing=0;cancel_sent=False
             while clock()<deadline:
                 if cancel() and not cancel_sent:
                     emit(client.cancel(pid));cancel_sent=True
+                live.drain()
                 hist=client.history(pid)
                 entry=result_entry(hist) if hist else None
                 if entry:
+                    live.drain();emit(Update("Loading generated image",97))
                     data=client.image(entry)
                     with Image.open(io.BytesIO(data)) as im:
                         if im.format!="PNG":raise ValueError("Expected PNG")
@@ -271,3 +389,5 @@ def generate(root,source_path,settings=Settings(),emit=print,*,deps=None,verify_
             raise TimeoutError("Job may still be running. Inspect ComfyUI before retrying; no job interrupted.")
     except Exception as exc:
         report.update(status="cancelled" if cancel() or isinstance(exc,InterruptedError) else "failed",error=str(exc));save();raise
+    finally:
+        if live is not None:live.close()

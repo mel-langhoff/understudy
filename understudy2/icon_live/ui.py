@@ -124,6 +124,8 @@ class IconDialog(QDialog):
                 # A report-write failure must not claim Studio artwork was unchanged.
                 try:
                     self.record["approved_variant"]="original" if self.bypass.isChecked() else "selected"
+                    if hasattr(self,"ink_mode"):self.record["approved_ink_finish"]=self.ink_mode.currentText()
+                    if hasattr(self,"face_detail23"):self.record["approved_face_preservation"]=self.face_detail23.value()
                     save_approval(self.record,im,self.threshold.value(),"binary" if self.binary.isChecked() else "raw")
                 except Exception as e:QMessageBox.warning(self,"Artwork applied",f"Studio updated; approval log could not be written: {e}")
                 self.accept()

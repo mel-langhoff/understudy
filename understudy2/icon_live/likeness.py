@@ -70,7 +70,7 @@ def mask_for(size,a,b):
         im=Image.new("L",size,0);ImageDraw.Draw(im).polygon([tuple(p) for p in points[OVAL]],fill=255);return im
     return ImageChops.multiply(poly(a),poly(b))
 
-def warp_face(image,a,b,protected=None):
+def warp_face(image,a,b,protected=None,feature=None):
     """a = source geometry in output pixels; b = candidate geometry. Returns
     independently protected RGB patch and mask. Reject extreme/folded warps."""
     w,h=image.size
@@ -78,22 +78,44 @@ def warp_face(image,a,b,protected=None):
     if a.shape!=(478,2) or b.shape!=(478,2) or not np.isfinite(a).all() or not np.isfinite(b).all():raise ValueError("Invalid geometry.")
     width=float(np.ptp(a[OVAL,0]))
     if width<48:raise ValueError("Face too small for safe correction.")
-    displacement=b[KEYS]-a[KEYS]
+    keys=KEYS if feature is None else FEATURES[feature]
+    displacement=b[keys]-a[keys]
     if np.max(np.linalg.norm(displacement,axis=1))>.18*width:raise ValueError("Face drift too large for bounded warp.")
     mask=mask_for(image.size,a,b)
     if protected is not None:mask=ImageChops.subtract(mask,protected)
+    if feature is not None:
+        # Restrict both the sampling field and its effect to a feature envelope.
+        # Never expand the original two-oval intersection or neighbor protection.
+        points=np.vstack((a[keys],b[keys]));margin=max(6,round(width*.10))
+        lo=np.floor(points.min(0)-margin).astype(int)
+        hi=np.ceil(points.max(0)+margin).astype(int)
+        local=Image.new("L",(w,h),0)
+        ImageDraw.Draw(local).rectangle((*lo,*hi),fill=255)
+        mask=ImageChops.multiply(mask,local)
     erode=max(1,min(5,round(width*.025)))
     soft=ImageChops.multiply(mask.filter(ImageFilter.MinFilter(2*erode+1)).filter(ImageFilter.GaussianBlur(max(1,round(width*.025)))),mask)
     bounds=soft.getbbox()
     if not bounds:raise ValueError("No safe facial region.")
     # Keep all core feature centres well inside the mask, not the boundary.
-    for i in (33,133,263,362,1,61,291,13):
-        x,y=np.rint(a[i]).astype(int)
-        if not (0<=x<w and 0<=y<h) or soft.getpixel((int(x),int(y)))<180:raise ValueError("Essential feature is outside protected interior.")
+    def within(point):
+        x,y=np.rint(point).astype(int)
+        return 0<=x<w and 0<=y<h and soft.getpixel((int(x),int(y)))>=180
+    if feature is None:
+        for i in (33,133,263,362,1,61,291,13):
+            if not within(a[i]):raise ValueError("Essential feature is outside protected interior.")
+    else:
+        # Use only controls whose old and desired locations are protected.
+        eligible=[i for i in keys if within(a[i]) and within(b[i])]
+        if len(eligible)<max(4,math.ceil(.65*len(keys))):
+            raise ValueError("Insufficient protected feature landmarks.")
+        keys=eligible
+        displacement=b[keys]-a[keys]
     x0,y0,x1,y1=bounds
     # Local Gaussian displacement field; zero-motion oval anchors prevent dragging hair/jaw.
-    ctrl=np.vstack((a[KEYS],a[OVAL][::2]));move=np.vstack((displacement,np.zeros((len(OVAL[::2]),2))))
-    center=a[KEYS].mean(0);ctrl=(ctrl-center)/width
+    anchors=OVAL[::2]
+    if feature is not None:anchors=anchors+[i for i in KEYS if i not in keys]
+    ctrl=np.vstack((a[keys],a[anchors]));move=np.vstack((displacement,np.zeros((len(anchors),2))))
+    center=a[keys].mean(0);ctrl=(ctrl-center)/width
     sigma=.17; delta=ctrl[:,None,:]-ctrl[None,:,:]
     kernel=np.exp(-np.sum(delta*delta,axis=2)/(2*sigma*sigma))
     weights=np.linalg.solve(kernel+np.eye(len(ctrl))*.035,move)
@@ -213,7 +235,23 @@ def lock(root,folder,raw,emit,cancel,enabled=True,mapper=None):
                 if k!=j:draw.polygon([tuple(p) for p in pts[OVAL]],fill=255)
             try:
                 emit(f"Likeness Lock · face {i+1} of {len(match)}",i,len(match))
-                patch,mask,info=warp_face(result,scaled[i],cand[j],protected)
+                try:
+                    patch,mask,info=warp_face(result,scaled[i],cand[j],protected)
+                except ValueError as first:
+                    if "Essential feature is outside protected interior" not in str(first):raise
+                    attempts=[]
+                    for feature,error in sorted(prior[i]["features"].items(),key=lambda item:-item[1]):
+                        if error<.035:continue
+                        try:
+                            patch,mask,info=warp_face(result,scaled[i],cand[j],protected,feature=feature)
+                            if not ImageChops.difference(result,patch).getbbox():
+                                raise ValueError("Feature produced no pixel changes.")
+                            info.update(feature=feature,feature_attempts=attempts,whole_face_rejected=str(first))
+                            break
+                        except ValueError as exc:
+                            attempts.append({"feature":feature,"reason":str(exc)})
+                    else:
+                        raise ValueError(str(first)+" Local attempts: "+str(attempts)) from first
                 if ImageChops.multiply(mask,protected).getbbox():raise ValueError("Protected pixels overlap.")
                 if ImageChops.difference(result,patch).getbbox() is None:continue
                 outside=mask.point(lambda p:0 if p else 255)

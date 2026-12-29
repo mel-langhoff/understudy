@@ -1,0 +1,12 @@
+{
+  "before": {
+    "__init__.py": "b466596b89891d48caa3eb45e71d83892831b00296b69981ab0e2469179ebb1f",
+    "gold/engine.py": "b64e2dadb6fe962329bf65ff32264bdaddc81df97c903a64e676e17ef6ffde9c"
+  },
+  "after": {
+    "__init__.py": "01b3a8aace3dc62d3c3c9802adea015e540de347f3631fd4ec6d8997dbed1342",
+    "gold/engine.py": "89b1cb9b06710b6a0374182efe1f3ffa1d44e5ce21e87cd00bc1ab1dd44dafd3",
+    "gold/detail10.py": "cdfb6855307f45d14f03840167cf26a406c7080452d98a42914b51e77eb1b0e5",
+    "gold/ui10.py": "249d008050b80ebe267b11536ab537896b73ec8c8442cd1d4ab52e6561ed68ab"
+  }
+}
