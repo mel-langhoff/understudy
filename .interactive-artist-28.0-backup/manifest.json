@@ -1,0 +1,32 @@
+[
+  {
+    "path": "understudy2\\icon_live\\__init__.py",
+    "backup": "0.bak",
+    "before": "d453de84d50e492bc005b72819defc8b92e6129be048daafce80853aaac15f48",
+    "after": "72bfcd6af4a1cbea0fe25e8c4223e8596b957e17d7adbda95e9d4f380108ddfb"
+  },
+  {
+    "path": "understudy2\\artist28\\__init__.py",
+    "backup": "1.bak",
+    "before": null,
+    "after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "understudy2\\artist28\\brain.py",
+    "backup": "2.bak",
+    "before": null,
+    "after": "9ebb68e5ed473356d8c73b1923c73a25b4637df1dcece612acdb8cc8f011e43d"
+  },
+  {
+    "path": "understudy2\\artist28\\edits.py",
+    "backup": "3.bak",
+    "before": null,
+    "after": "7ed501a137519eec46ad2033ee67aa6d849191ff774f1998471eb79ac0ce44c4"
+  },
+  {
+    "path": "understudy2\\artist28\\ui.py",
+    "backup": "4.bak",
+    "before": null,
+    "after": "26433115fd4168cde3e7979f986f96648562872d22377bd4eeca0ca28c02b7b2"
+  }
+]

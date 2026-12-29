@@ -9,8 +9,16 @@ from PySide6.QtWidgets import (QApplication, QWidget, QFrame, QDialog, QVBoxLayo
 from . import art_deco, george_foreman
 from .ornament import DecoPanel, Marquee
 
-THEMES = {"art_deco": ("Electric Palace", art_deco.STYLE),
-          "george_foreman": ("Trap Barbie", george_foreman.STYLE)}
+from .atelier_style import stylesheet
+THEMES = {"art_deco": ("Art Deco", stylesheet("art_deco")),
+          "george_foreman": ("Trap Barbie", stylesheet("george_foreman"))}
+
+# BEACH DAY: preserve the existing theme picker and add one palette.
+from .atelier_beach import set_beach as _beach_set_theme
+THEMES["beach_day"] = ("Beach Day", stylesheet("beach_day"))
+
+from .atelier_cottage import set_cottage as _cottage_set_theme
+THEMES["cottagecore"] = ("Cottagecore", stylesheet("cottagecore"))
 KEY = "appearance/theme"
 
 def settings():
@@ -21,6 +29,8 @@ def is_foreman():
     return bool(app and app.property("understudy_theme") == "george_foreman")
 
 def apply_theme(app, name, store=None):
+    _beach_set_theme(name == "beach_day")
+    _cottage_set_theme(name == "cottagecore")
     if name not in THEMES:
         raise ValueError("Unknown Understudy theme: " + str(name))
     app.setProperty("understudy_theme", name)
@@ -220,20 +230,8 @@ def loading_widgets(layout):
     return grill
 
 def preview(parent):
-    dialog = QDialog(parent)
-    dialog.setWindowTitle("Trap Barbie — loading animation")
-    dialog.resize(720,360)
-    layout = QVBoxLayout(dialog)
-    layout.addWidget(QLabel("Preview loading animation"))
-    bar = loading_widgets(layout)
-    slider = QSlider(Qt.Orientation.Horizontal)
-    slider.setRange(0,100)
-    slider.setValue(65)
-    bar.setValue(65)
-    slider.valueChanged.connect(bar.setValue)
-    layout.addWidget(QLabel("Preview progress"))
-    layout.addWidget(slider)
-    dialog.exec()
+    from .atelier_splash import preview_entrance
+    return preview_entrance(parent)
 
 def install_appearance(window):
     app = QApplication.instance()
@@ -245,7 +243,7 @@ def install_appearance(window):
     show_preview = QAction("Preview loading animation",window)
     def select(name):
         apply_theme(app,name,settings())
-        show_preview.setEnabled(is_foreman())
+        show_preview.setEnabled(True)
     for name,(label,_) in THEMES.items():
         action = QAction(label,window,checkable=True)
         action.setChecked(app.property("understudy_theme")==name)
@@ -253,7 +251,7 @@ def install_appearance(window):
         menu.addAction(action)
         action.triggered.connect(lambda checked,n=name: select(n) if checked else None)
     menu.addSeparator()
-    show_preview.setEnabled(is_foreman())
+    show_preview.setEnabled(True)
     show_preview.triggered.connect(lambda: preview(window))
     menu.addAction(show_preview)
     return group

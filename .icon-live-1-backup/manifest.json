@@ -1,0 +1,26 @@
+[
+  {
+    "path": "understudy2\\themes\\atelier_workspace.py",
+    "backup": "0.bak",
+    "old": "b8115e678250f94095305bf9af89a0a3419e1f4db4c63441a5c34e70c2522dec",
+    "new": "ba3cd9876dc352e4ffa315c61ab3ef18df81860171fbe9d398bb0181b3ccd257"
+  },
+  {
+    "path": "understudy2\\icon_live\\__init__.py",
+    "backup": null,
+    "old": null,
+    "new": "33ba2ff5c9f066cdea92c8c26587e743720b23570cc452cf6018424863360bcb"
+  },
+  {
+    "path": "understudy2\\icon_live\\core.py",
+    "backup": null,
+    "old": null,
+    "new": "cd6b159de48d0dc7029d0bbe16d26ec1961db8524d1062831535101cb01642b7"
+  },
+  {
+    "path": "understudy2\\icon_live\\ui.py",
+    "backup": null,
+    "old": null,
+    "new": "6241f38c19f66040f3e3db7235d70b65b94ffb5ece2e11a22ae430830839decd"
+  }
+]

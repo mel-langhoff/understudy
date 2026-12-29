@@ -1,0 +1,19 @@
+{
+  "source": "example.webp (user-approved Icon gold standard)",
+  "source_sha256": "2fe6fddd001dd6a0b023b3b7f1e643b8973fa7f7fa450b6f2a4fb861fd1b7792",
+  "crop_boxes": [
+    [
+      560,
+      34,
+      820,
+      154
+    ],
+    [
+      210,
+      884,
+      520,
+      1098
+    ]
+  ],
+  "note": "Two abstract cropped hair/fabric marks; no faces or full subjects. Reference conditioning is experimental."
+}

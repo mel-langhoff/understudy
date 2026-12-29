@@ -925,3 +925,35 @@ def show(studio):
     finally:
         d.shutdown()
         d.deleteLater()
+
+
+# COSTUME_DEPARTMENT_4_ENTRY
+_wardrobe4_legacy_show = show
+def show(studio):
+    if studio.project.photo is None:
+        studio.pick("photo")
+    if studio.project.photo is None:
+        return
+    from .wardrobe4_ui import Designer
+    dialog = Designer(studio)
+    try:
+        dialog.exec()
+        tools = dialog.tools
+    finally:
+        dialog.deleteLater()
+    if tools:
+        # Invoke the existing quick-filter Department directly, not a legacy
+        # show() that may itself redirect to Designer.
+        legacy = Department(studio, studio.project.photo)
+        try:
+            legacy.exec()
+        finally:
+            legacy.shutdown()
+            legacy.deleteLater()
+
+
+# UNDERSTUDY_57_BABIES_INTEGRATED
+_57babies_legacy_show = show
+def show(studio):
+    from ..babies57.embedded import open_window
+    return open_window(studio, _57babies_legacy_show)

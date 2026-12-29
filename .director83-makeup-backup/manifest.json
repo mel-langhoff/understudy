@@ -1,0 +1,12 @@
+{
+  "original": {
+    "understudy2/director8/ui.py": "13bced98cf68f1ff146daf8162098f7e8e8f9676cd0bbd96608b9dbfa3c35532",
+    "understudy2/director8/portrait.py": "28b3cca30d40433f9f3ffb4cdb40ec00ec47393b764ec0ec131d187e75198ba0"
+  },
+  "installed": {
+    "understudy2/director8/ui.py": "37885018256d3d9424378b5dcb92b227d20fed23989214c31fd7dfb8b020c931",
+    "understudy2/director8/portrait.py": "710ed75763fe0de7a1ecdb5404c89fc9dfe28bcb20289af55657da0fd095f36d",
+    "understudy2/director8/makeup_adapter.py": "fc6af8fd82b29c03bf555fc6ac4f2e33494f4c43d54d9af1f417c6e35b5b6032",
+    "understudy2/director8/makeup_link.py": "c504ed7064a2796947483dd996550d814724ce3269dc20c6037faed3780b7d62"
+  }
+}

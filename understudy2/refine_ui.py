@@ -328,3 +328,17 @@ def connect_size(studio):
         if studio.project.auto_frame:
             studio.original.set_image(studio.project.source_preview())
     studio.sizebox.currentTextChanged.connect(resize)
+
+
+# UNDERSTUDY_ENGRAVERS_BENCH_1
+_bench_original_add_tools = add_tools
+def add_tools(studio, layout, button):
+    _bench_original_add_tools(studio, layout, button)
+    def open_bench():
+        from .engravers_bench.ui import open_bench as launch
+        launch(studio)
+    def open_chest():
+        from .engravers_bench.ui import open_chest as launch
+        launch(studio)
+    layout.addWidget(button("Engraver's Bench", open_bench))
+    layout.addWidget(button("Tool Chest", open_chest))

@@ -9,13 +9,13 @@ if len(STUDIES) != 57 or len(PLATES) != 57:
     raise RuntimeError("Incomplete costume collection")
 FREEDOM = {
     "Faithful": "Trace the source geometry precisely. Change only the medium and surface marks.",
-    "Illustrative": "Redesign all surfaces as deliberate illustrated shapes, including faces, hands and fabric. Use the same medium across the entire image.",
-    "Experimental": "Push abstraction, rhythm and unusual composition in the shapes, clothing and surroundings. Keep the subject recognizable.",
+    "Illustrative": "Translate existing surfaces into deliberate illustrated shapes. Use the same medium across the entire image.",
+    "Experimental": "Push artistic abstraction and mark-making rhythm while preserving the original subject, geometry and composition.",
 }
 IDENTITY = {
-    "Strict": "Match eye spacing, skin value relationships, hairline, facial hair, cheek volume, full chin, headwear angle and jaw-to-neck separation. Keep each person's own features.",
-    "Natural": "Keep distinguishing features, age, expression, gaze and proportions. Simplify secondary detail.",
-    "Loose": "Allow stylized proportions while retaining defining features and expression.",
+    "Strict": "Preserve the exact visible geometry, distinguishing features, proportions and arrangement of every existing subject.",
+    "Natural": "Keep distinguishing features, structure and proportions. Simplify secondary detail.",
+    "Loose": "Allow stylized surface marks while retaining defining features and geometry.",
 }
 MATCH = [
     4,

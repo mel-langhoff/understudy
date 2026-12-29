@@ -16,7 +16,7 @@ from .core import load_image
 from .tutor_engine import identity
 
 TITLES = {'A': 'A · Original recipe', 'B': 'B · Subject-guided ink',
-          'C': 'C · No style references', 'D': 'D · Detail regeneration'}
+          'C': 'C · No style references', 'D': 'D · Detail regeneration', 'E': 'E · Untrained base', 'F': 'F · Trained Icon'}
 
 
 def paths(root):
@@ -103,6 +103,14 @@ class LabOptions(QDialog):
         self.compare = QCheckBox('Compare recipes A / B / C (slower)')
         self.compare.setChecked(True)
         col.addWidget(self.compare)
+        self.education = QCheckBox('Education audition · base vs trained Icon')
+        col.addWidget(self.education)
+        self.strength = QSpinBox()
+        self.strength.setRange(10,150)
+        self.strength.setValue(100)
+        self.strength.setSuffix('% LoRA strength')
+        col.addWidget(self.strength)
+        self.education.toggled.connect(lambda checked: self.mode.setCurrentIndex(2) if checked else None)
         self.detail = QCheckBox('Regenerate selected detail (drag on photo)')
         col.addWidget(self.detail)
         self.seed = QSpinBox()
@@ -122,6 +130,8 @@ class LabOptions(QDialog):
         col.addWidget(cancel)
         self.mode.currentIndexChanged.connect(self.refresh)
         self.refresh()
+        from .themes.atelier_workspace import collapse_lab_options
+        collapse_lab_options(self, col)
 
     def refresh(self):
         self.count.setVisible(self.mode.currentIndex()==0)
@@ -141,7 +151,7 @@ class LabOptions(QDialog):
     def request(self):
         mode = self.mode.currentIndex()
         detail = None
-        if self.detail.isChecked():
+        if self.detail.isChecked() and not self.education.isChecked():
             if self.focus.region is None:
                 raise ValueError('Drag a rectangle on the source first.')
             x,y,r,b = self.focus.region
@@ -150,11 +160,12 @@ class LabOptions(QDialog):
             detail=[left,top,right-left,bottom-top]
             if min(detail[2:])<5:
                 raise ValueError('Detail must cover at least 5% of the width and height.')
-        if mode==1 and not self.files:
+        if mode==1 and not self.files and not self.education.isChecked():
             raise ValueError('Choose reference files or another reference mode.')
         return dict(profile=self.profile.currentText().lower(), references=[self.count.value(),len(self.files),0][mode],
                     manual=self.files if mode==1 else [], compare=self.compare.isChecked(), detail=detail,
-                    seed=self.seed.value(), instructions=self.notes.toPlainText())
+                    seed=self.seed.value(), instructions=self.notes.toPlainText(),
+                    education=self.education.isChecked(), strength=self.strength.value()/100)
 
     def validate(self):
         try:

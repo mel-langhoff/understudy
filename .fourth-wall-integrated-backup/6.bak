@@ -1,0 +1,31 @@
+"""Launch Fourth Wall in its existing environment; never alter Studio artwork."""
+from pathlib import Path
+import subprocess,tempfile
+from threading import Thread
+from PySide6.QtWidgets import QMessageBox
+FOURTH_WALL_ROOT=Path('C:\\Users\\mlang\\Documents\\coding_projects\\fourth_wall')
+
+def send_stencil(studio):
+    temp=None
+    try:
+        image=getattr(studio,"preview",None)
+        if image is None or not callable(getattr(image,"save",None)):
+            raise ValueError("Create or import a stencil in Studio first.")
+        root=FOURTH_WALL_ROOT
+        python=root/".venv/Scripts/python.exe"
+        if not python.is_file():raise FileNotFoundError(f"Existing Fourth Wall environment not found: {python}")
+        temp=tempfile.TemporaryDirectory(prefix="understudy-wall-")
+        path=Path(temp.name)/"stencil.png";image.convert("RGBA").save(path)
+        args=[str(python),"-m","fourth_wall","--stencil",str(path)]
+        try:
+            photo=studio.project.generation_photo()
+            if photo is not None and hasattr(photo,"save"):
+                q=Path(temp.name)/"photo.png";photo.convert("RGBA").save(q);args+=["--reference",str(q)]
+        except Exception:pass
+        proc=subprocess.Popen(args,cwd=root)
+        def cleanup():
+            proc.wait();temp.cleanup()
+        Thread(target=cleanup,daemon=True).start()
+    except Exception as exc:
+        if temp:temp.cleanup()
+        QMessageBox.warning(studio,"Fourth Wall",str(exc))

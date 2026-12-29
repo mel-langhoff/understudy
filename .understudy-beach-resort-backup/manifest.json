@@ -1,0 +1,30 @@
+{
+  "atelier_free_range.py": {
+    "original": "af07de62d91848e0a9c936a200cf879a2295730f61d587af80b5877048005bb5",
+    "installed": "1a44c3df7af69b8b7821ca2a7c395a6c742f53253c278486490a89722ec1603e"
+  },
+  "atelier_chair_motion.py": {
+    "original": "6f313f1ea676097483926c8744c4b25b6430436ee6f9b8b039c0de54bc38400a",
+    "installed": "ed1664c96aff370d70f89e46bb309d0cdb6edda0e49f6c7ab8b1e4a295920c50"
+  },
+  "atelier_beach.py": {
+    "original": "53158345afa70d7fc1c5c5adfd0f6b025ebf23625fc6dcf03d082c50f178f3af",
+    "installed": "8881126db521f17caddf21c01e275320d87ba7f2e52604c63adb4f996f4257b0"
+  },
+  "atelier_splash.py": {
+    "original": "57bd83799d1c09e432ba8635ce8693a0b9e4fe22592e9250b93254e3a0ab1b23",
+    "installed": "5c34298a616f5f059ef0a5019187f4d3479c98c53d757c15456bc7149cfde082"
+  },
+  "atelier_assets/alphonse_resort_poses.png": {
+    "original": null,
+    "installed": "bfc1bf37900a440d825d24974b34ae5784269d8bd23afd26382f11f5990acb3b"
+  },
+  "atelier_assets/alphonse_resort_poses.json": {
+    "original": null,
+    "installed": "922b14e358c4d05e67d0896abb93baeef61ca5661f2af6a78fedd312b971997b"
+  },
+  "atelier_assets/alphonse_lifeguard.png": {
+    "original": null,
+    "installed": "06560ffb3d344470cc1a456c1501daf9e99ccb675a2f1f5e3a2ec2319be4a5f3"
+  }
+}
