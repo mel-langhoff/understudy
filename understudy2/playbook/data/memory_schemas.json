@@ -1,0 +1,473 @@
+{
+  "schema_version": "1.0.0",
+  "implementation_status": "proposed_design_not_runtime_verified",
+  "retrieval_policy": [
+    "Current explicit instructions and hard constraints override memories.",
+    "Filter by permission, project, subject, style, substrate, model/graph version, request and approval.",
+    "Retrieve minimally; distinguish observed, stated, inferred, proposed and verified.",
+    "Do not store raw images, unnecessary private data or durable feedback without appropriate authorization.",
+    "No autonomous model training."
+  ],
+  "schemas": [
+    {
+      "$id": "memory.preference.v1",
+      "type": "object",
+      "properties": {
+        "memory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval": {
+          "type": "object"
+        },
+        "applicability": {
+          "type": "object"
+        },
+        "preference": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "memory_id",
+        "record_type",
+        "scope",
+        "project_id",
+        "provenance",
+        "created_at",
+        "revision",
+        "confidence",
+        "approval",
+        "applicability",
+        "preference"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$id": "memory.recipe.v1",
+      "type": "object",
+      "properties": {
+        "memory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval": {
+          "type": "object"
+        },
+        "applicability": {
+          "type": "object"
+        },
+        "model_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "graph_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "adapter_hashes": {
+          "type": "array"
+        },
+        "parameters": {
+          "type": "object"
+        },
+        "source_conditions": {
+          "type": "object"
+        },
+        "checks": {
+          "type": "array"
+        },
+        "artifact_hash": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "memory_id",
+        "record_type",
+        "scope",
+        "project_id",
+        "provenance",
+        "created_at",
+        "revision",
+        "confidence",
+        "approval",
+        "applicability",
+        "model_hash",
+        "graph_hash",
+        "adapter_hashes",
+        "parameters",
+        "source_conditions",
+        "checks",
+        "artifact_hash"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$id": "memory.feedback.v1",
+      "type": "object",
+      "properties": {
+        "memory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval": {
+          "type": "object"
+        },
+        "applicability": {
+          "type": "object"
+        },
+        "artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observations": {
+          "type": "array"
+        },
+        "hypotheses": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "memory_id",
+        "record_type",
+        "scope",
+        "project_id",
+        "provenance",
+        "created_at",
+        "revision",
+        "confidence",
+        "approval",
+        "applicability",
+        "artifact_id",
+        "verdict",
+        "observations",
+        "hypotheses"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$id": "memory.material.v1",
+      "type": "object",
+      "properties": {
+        "memory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval": {
+          "type": "object"
+        },
+        "applicability": {
+          "type": "object"
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dimensions": {
+          "type": "object"
+        },
+        "tool_info": {
+          "type": "object"
+        },
+        "measurements": {
+          "type": "array"
+        },
+        "limitations": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "memory_id",
+        "record_type",
+        "scope",
+        "project_id",
+        "provenance",
+        "created_at",
+        "revision",
+        "confidence",
+        "approval",
+        "applicability",
+        "material",
+        "dimensions",
+        "tool_info",
+        "measurements",
+        "limitations"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$id": "memory.correction.v1",
+      "type": "object",
+      "properties": {
+        "memory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval": {
+          "type": "object"
+        },
+        "applicability": {
+          "type": "object"
+        },
+        "defect_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baseline_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "changed_variable": {
+          "type": "object"
+        },
+        "checks": {
+          "type": "array"
+        },
+        "verdict": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "memory_id",
+        "record_type",
+        "scope",
+        "project_id",
+        "provenance",
+        "created_at",
+        "revision",
+        "confidence",
+        "approval",
+        "applicability",
+        "defect_id",
+        "baseline_hash",
+        "result_hash",
+        "changed_variable",
+        "checks",
+        "verdict"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "$id": "memory.project.v1",
+      "type": "object",
+      "properties": {
+        "memory_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "record_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval": {
+          "type": "object"
+        },
+        "applicability": {
+          "type": "object"
+        },
+        "source_hash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact_lineage": {
+          "type": "array"
+        },
+        "active_artifact_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "constraints": {
+          "type": "object"
+        },
+        "decision_ids": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "memory_id",
+        "record_type",
+        "scope",
+        "project_id",
+        "provenance",
+        "created_at",
+        "revision",
+        "confidence",
+        "approval",
+        "applicability",
+        "source_hash",
+        "artifact_lineage",
+        "active_artifact_id",
+        "constraints",
+        "decision_ids"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

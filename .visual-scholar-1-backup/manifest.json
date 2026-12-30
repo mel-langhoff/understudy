@@ -1,0 +1,32 @@
+[
+  {
+    "path": "understudy2/visual_scholar/study.py",
+    "before": null,
+    "after": "5d58f6114c1c14c4287ee929139dacdbeb7b379a54e1bf9bd10d6f582a460024"
+  },
+  {
+    "path": "understudy2/visual_scholar/__init__.py",
+    "before": null,
+    "after": "7b2e4ce5529cb73ad32499727e8be64fc42f860a61052fc39cddecfd87023a71"
+  },
+  {
+    "path": "understudy2/visual_scholar/core.py",
+    "before": null,
+    "after": "c13eedf60ee9f5d9690298cb3fe09fcbfc0db713a065c054841e5f8c43295d96"
+  },
+  {
+    "path": "understudy2/visual_scholar/__main__.py",
+    "before": null,
+    "after": "b90784b65ec1145a346f95ae57c31578c58873a67f5ff87291f91d73e9ac59b5"
+  },
+  {
+    "path": "understudy2/icon_live/gold/director341.py",
+    "before": "d7a84ff91747ee5a2cd0e0bf14d90c071793d00d4b810d0193302fb93ed3f26d",
+    "after": "a69676503b6920617f2b225638a7f2f75abe968ee8fd91c32ed2e7d91b525250"
+  },
+  {
+    "path": "understudy2/icon_live/gold/director343_ui.py",
+    "before": "6bddb55619c9005596e20771c5f052e0c8d2a4163f99b1f3e74cae91f32636ea",
+    "after": "aaa055b78a4c2f9d819d579091c925187b749dc210d3cef8eb5a3ca16143f694"
+  }
+]

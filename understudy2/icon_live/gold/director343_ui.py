@@ -60,6 +60,8 @@ class Unchained(QDialog):
         self.material.currentTextChanged.connect(self.change_material)
         self.inspect_btn=button(options,"Read source",self.inspect)
         self.approve_btn=button(options,"Approve inventory",self.approve_inventory)
+        self.scholar=QCheckBox("Use approved Scholar lessons");v.addWidget(self.scholar)
+        self.study_btn=button(v,"Study a training example…",self.study_example)
         self.inventory=QPlainTextEdit();self.inventory.setPlaceholderText("region | visible fact | complete drawing instruction (one per row)");self.inventory.setMaximumHeight(112)
         v.addWidget(self.inventory)
         self.inventory.textChanged.connect(self.inventory_changed)
@@ -107,7 +109,7 @@ class Unchained(QDialog):
         idle=self.work is None;s=self.session;ready=s.raw is not None
         self.directed.setEnabled(idle and not s.started);self.generate_btn.setEnabled(idle and not s.started)
         self.reuse_btn.setEnabled(idle and not s.started);self.inspect_btn.setEnabled(idle and not s.started);self.approve_btn.setEnabled(idle and not s.started)
-        self.inventory.setReadOnly(not idle or s.started);self.material.setEnabled(idle and not s.started)
+        self.scholar.setEnabled(idle and not s.started);self.study_btn.setEnabled(idle and not s.started);self.inventory.setReadOnly(not idle or s.started);self.material.setEnabled(idle and not s.started)
         self.recipe.setEnabled(idle and ready);self.region_btn.setEnabled(idle and ready);self.views[1].can_select=idle and ready and self.version!="34.1"
         self.compare_btn.setEnabled(idle and ready);self.route_btn.setEnabled(idle and ready and bool(s.review));self.width_spin.setEnabled(idle)
         self.like_btn.setEnabled(idle and ready);self.reject_btn.setEnabled(idle and ready);self.pref_btn.setEnabled(idle)
@@ -126,7 +128,35 @@ class Unchained(QDialog):
         self.session.approved_items=[];self.session.data.pop("approved_inventory",None)
         if hasattr(self,"timer"):self.sync()
     def inspect(self):
+        self.session.scholar_enabled=self.scholar.isChecked()
         self.begin("inventory",self.session.inspect)
+    def study_example(self):
+        from ...visual_scholar import core,study
+        try:
+            query,ok=QInputDialog.getText(self,"Visual Scholar","Optional caption search (e.g. moustache, eyes)")
+            if not ok:return
+            with core.connect(core.data_path(self.session.root)) as db:
+                rows=core.search(db,"Icon","portrait",query,12)
+            if not rows:
+                QMessageBox.information(self,"Visual Scholar","No matching examples. Index the existing training dataset using the provided Git Bash instructions.");return
+            labels=[r["id"][:12]+" · "+r["subject"]+" · "+(r["caption"][:75] or r["kind"]) for r in rows]
+            picked,ok=QInputDialog.getItem(self,"Visual Scholar","Choose an existing example to study",labels,0,False)
+            if not ok:return
+            id=rows[labels.index(picked)]["id"]
+            # Display the donor pair in a separate review dialog. Never attach it to FLUX.
+            with core.connect(core.data_path(self.session.root)) as db:
+                ims=core.load(core.example(db,id))
+            dia=QDialog(self);dia.setWindowTitle("Training example — review before study");dia.resize(850,520)
+            lay=QVBoxLayout(dia);pics=QHBoxLayout();lay.addLayout(pics,1)
+            for name,im in zip(("Training photo","Training stencil") if len(ims)==2 else ("Training artwork",),ims):
+                col=QVBoxLayout();pics.addLayout(col,1);col.addWidget(QLabel(name));preview=Preview(name);col.addWidget(preview,1);preview.set_image(im)
+            buttons=QHBoxLayout();lay.addLayout(buttons);button(buttons,"Study with Alphonse",dia.accept);button(buttons,"Cancel",dia.reject)
+            if dia.exec()!=QDialog.DialogCode.Accepted:return
+            def work(emit,cancel):
+                with core.connect(core.data_path(self.session.root)) as db:
+                    return study.study(db,id,self.session.backstage,emit,cancel,self.session.call)
+            self.begin("scholar",work)
+        except Exception as exc:QMessageBox.warning(self,"Visual Scholar",str(exc))
     def approve_inventory(self):
         try:
             self.session.approve_inventory(self.inventory.toPlainText())
@@ -214,6 +244,18 @@ class Unchained(QDialog):
                     self.inventory.setPlainText(director341.lines(result["items"]))
                     self.notes.appendPlainText("\nUncertainty: "+result["uncertainty"]+"\nLow-confidence proposals omitted. Check every fact before approving.")
                     self.status.setText("Review and edit the source inventory; click Approve inventory.")
+                elif self.phase=="scholar" and not error and not self.cancelled:
+                    from ...visual_scholar import core
+                    r=result["result"]
+                    self.notes.appendPlainText("\nScholar draft #"+str(result["lesson_id"])+" · "+r["quality"]+" / "+r["confidence"]+"\n"+ "\n".join(r["techniques"]+r["limitations"])+"\nProposed principle: "+r["principle"])
+                    principle,ok=QInputDialog.getText(self,"Approve technique only","Edit/review generic lesson (no donor identity or objects); Cancel keeps draft.",text=r["principle"])
+                    if ok and principle.strip():
+                        try:
+                            with core.connect(core.data_path(self.session.root)) as db:core.approve(db,result["lesson_id"],principle)
+                            self.scholar.setChecked(True)
+                            self.status.setText("Lesson approved. Read source to use it as advice; approve inventory separately.")
+                        except Exception as exc:QMessageBox.warning(self,"Visual Scholar",str(exc))
+                    else:self.status.setText("Study draft saved. No lesson activated.")
                 elif self.phase=="compare" and not error:
                     self.notes.appendPlainText("\nCPU proof comparison saved:\n"+"\n".join(f"{x['mode']}: {x['ink_fraction']:.1%} ink; {x['added']} pixels added; {x['pixel_pitch_mm']:.3f} mm/pixel; {x['isolated_black_pixels']} isolated pixels" for x in result))
                     self.status.setText("Three proofs saved. Select a recipe to compare on screen.")
@@ -275,3 +317,20 @@ def attach(host,prep,menu):
         b.setEnabled(enabled)
         for a in actions:a.setEnabled(enabled)
     m.aboutToShow.connect(sync);host.subject18.currentIndexChanged.connect(sync);sync()
+
+# Reading Room: separate local window, no blocking the editor.
+_reading_room_original_attach = attach
+def attach(host,prep,menu):
+    _reading_room_original_attach(host,prep,menu)
+    def launch_reading_room():
+        import subprocess,sys
+        try:
+            proc=getattr(host,"_reading_room_process",None)
+            if proc is not None and proc.poll() is None:
+                QMessageBox.information(host,"Reading Room","The Reading Room is already open.")
+                return
+            host._reading_room_process=subprocess.Popen([sys.executable,"-m","understudy2.librarian","--root",str(ROOT),"gui"],cwd=str(ROOT))
+        except Exception as exc:
+            QMessageBox.warning(host,"Reading Room",str(exc))
+    action=menu.addAction("Alphonse · Reading Room…")
+    action.triggered.connect(lambda checked=False:launch_reading_room())

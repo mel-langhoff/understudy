@@ -1,0 +1,225 @@
+{
+  "version": "1.0.0",
+  "status": "proposed rubric; not a calibrated automated likeness or safety model",
+  "evaluation_order": [
+    "Verify artifact and source/approval",
+    "Evaluate hard gates",
+    "Localize and route defects",
+    "Rate applicable criteria with evidence",
+    "Rank qualifying candidates only",
+    "Record uncertainty, material limits and human approval"
+  ],
+  "hard_gates": [
+    {
+      "id": "artifact_integrity",
+      "fail_if": "Missing/corrupt/stale artifact, wrong job, invalid dimensions or provenance.",
+      "evidence": "Actual receipt, decoded artifact, hash, dimensions and job match."
+    },
+    {
+      "id": "source_fidelity",
+      "fail_if": "Must-preserve feature absent, critical unsupported addition, identity/pose/anatomy materially changed without authorization.",
+      "evidence": "Aligned source inventory, regional comparison and explicit approved changes."
+    },
+    {
+      "id": "authorization",
+      "fail_if": "Unauthorized action, stale approval, protected region or parent overwritten.",
+      "evidence": "Scope record and verified version lineage."
+    },
+    {
+      "id": "strict_icon",
+      "fail_if": "Designated final Icon artifact violates mandatory binary or style exclusions (unless artist chooses another style explicitly).",
+      "evidence": "Histogram/alpha policy plus visual review for prohibited texture or line-only substitution."
+    },
+    {
+      "id": "material_safety",
+      "fail_if": "Known unsuitable material/setup or confirmed critical fabrication failure for declared output purpose.",
+      "evidence": "Material/manufacturer guidance, actual width and coupon/artist evidence. Unknown is not pass."
+    }
+  ],
+  "status_values": [
+    "pass",
+    "fail",
+    "unknown",
+    "not_applicable"
+  ],
+  "unknown_policy": "Unknown consequential gates block ready-for-use claim; advisory and draft artifacts can be presented as conditional.",
+  "severity": {
+    "critical": "Blocks release/promotion because of source integrity, authorization, invalid artifact or known serious fabrication/safety issue.",
+    "major": "Source/structure/style or material issue that substantially impairs intended result.",
+    "minor": "Local refinement not affecting hard gates.",
+    "information": "Uncertainty or contextual observation; not necessarily a defect."
+  },
+  "criteria": [
+    {
+      "criterion_id": "identity",
+      "name": "Identity and source landmarks",
+      "weight_percent": 22,
+      "evidence_type": "mixed",
+      "evidence_required": "Aligned source/candidate overlay, protected feature inventory; subjective likeness judgment with source evidence",
+      "anchors_0_to_4": {
+        "0": "Recognizability absent or critical drift",
+        "1": "Major landmark/identity drift",
+        "2": "Several material discrepancies; limited recognizable structure",
+        "3": "Recognizable with small noncritical discrepancies",
+        "4": "Faithful visible landmarks and recognizable identity in all inspected regions"
+      },
+      "repair_route": "Makeup/Studio or verified Backstage regional capability"
+    },
+    {
+      "criterion_id": "inventory",
+      "name": "Objects, pose and composition",
+      "weight_percent": 16,
+      "evidence_type": "mixed",
+      "evidence_required": "Person/object count where visible, inventory status, crop and occlusion evidence",
+      "anchors_0_to_4": {
+        "0": "Missing/additional critical entity or substantial pose change",
+        "1": "Major source layout/object mismatch",
+        "2": "Several moderate alterations",
+        "3": "All required entities present, minor flexibility consistent with approval",
+        "4": "Verified source entities, positioning and overlap preserved"
+      },
+      "repair_route": "Director + verified regional/global editor"
+    },
+    {
+      "criterion_id": "anatomy",
+      "name": "Anatomy, expression, gaze and geometry",
+      "weight_percent": 14,
+      "evidence_type": "mixed",
+      "evidence_required": "Visible person/animal landmarks or subject-specific structural geometry and contacts",
+      "anchors_0_to_4": {
+        "0": "Impossible or critically altered visible anatomy/structure",
+        "1": "Major distortion, changed expression/contact",
+        "2": "Noticeable regional errors",
+        "3": "Minor noncritical simplification with structure preserved",
+        "4": "Source-faithful visible anatomy/geometry and expression"
+      },
+      "repair_route": "Makeup, Studio, or appropriate domain-specific capability"
+    },
+    {
+      "criterion_id": "masses",
+      "name": "Organic shadows / shape coherence",
+      "weight_percent": 12,
+      "evidence_type": "subjective",
+      "evidence_required": "Regional comparison of source plane relationships, large mass rhythm, source lighting",
+      "anchors_0_to_4": {
+        "0": "Unrelated shapes, no form or incoherent shadows",
+        "1": "Mostly disconnected lines or arbitrary masses",
+        "2": "Some coherent shadows but obvious inconsistency",
+        "3": "Strong masses with minor local weakness",
+        "4": "Coherent expressive shape system tied to visible planes"
+      },
+      "repair_route": "Costume/Studio"
+    },
+    {
+      "criterion_id": "cuts",
+      "name": "Taper, negative space and line economy",
+      "weight_percent": 10,
+      "evidence_type": "mixed",
+      "evidence_required": "White shapes, separations, contour hierarchy and economy at actual proof size",
+      "anchors_0_to_4": {
+        "0": "Unreadable merges or random marks",
+        "1": "Weak separation; excessive outline/texture",
+        "2": "Readable but uneven hierarchy",
+        "3": "Intentional cuts, few noncritical gaps",
+        "4": "Purposeful openings, taper and selective contours throughout"
+      },
+      "repair_route": "Costume/Studio; Engraver Bench"
+    },
+    {
+      "criterion_id": "style",
+      "name": "Icon adherence",
+      "weight_percent": 8,
+      "evidence_type": "mixed",
+      "evidence_required": "Pure-black/white artifact, no prohibited grayscale/hatching/stippling; assess formal grammar",
+      "anchors_0_to_4": {
+        "0": "Wrong style or strict binary failure",
+        "1": "Mostly outline, hatch, dots or generic cartoon",
+        "2": "Some Icon traits with significant unwanted language",
+        "3": "Target grammar with small correctable exceptions",
+        "4": "Pure binary and strong source-grounded Icon grammar"
+      },
+      "repair_route": "Costume + Backstage"
+    },
+    {
+      "criterion_id": "edge",
+      "name": "Technical integrity and edges",
+      "weight_percent": 6,
+      "evidence_type": "mixed",
+      "evidence_required": "Decode, mode, dimensions, alpha policy, components and region edge review",
+      "anchors_0_to_4": {
+        "0": "Invalid/empty or wrong artifact",
+        "1": "Severe clipping or jagged artifacts",
+        "2": "Multiple moderate cleanup needs",
+        "3": "Valid clean proof with minor issues",
+        "4": "Valid verified artifact; intentional edges without technical defects"
+      },
+      "repair_route": "Backstage/Stage Manager/Studio"
+    },
+    {
+      "criterion_id": "feasibility",
+      "name": "Physical feature suitability",
+      "weight_percent": 10,
+      "evidence_type": "mixed",
+      "evidence_required": "Actual-size mapping, material/process/polarity, critical gaps and suitable coupon evidence",
+      "anchors_0_to_4": {
+        "0": "Known unsuitable or critical feature fails",
+        "1": "Major confirmed fabrication risks",
+        "2": "Uncertain/fragile significant features",
+        "3": "Evidence suggests suitability, minor risks documented",
+        "4": "Verified scale and relevant coupon evidence support all critical features"
+      },
+      "repair_route": "Engraver Bench"
+    },
+    {
+      "criterion_id": "trace",
+      "name": "Provenance and documented decision",
+      "weight_percent": 2,
+      "evidence_type": "computational",
+      "evidence_required": "Artifact hash, receipt, parent/source lineage, approval scope and critique records",
+      "anchors_0_to_4": {
+        "0": "Unverified or unauthorized artifact",
+        "1": "Key lineage/receipt missing",
+        "2": "Partial provenance, unresolved record gaps",
+        "3": "Complete core evidence with minor metadata omission",
+        "4": "Source/parent/receipt and scoped approvals fully traceable"
+      },
+      "repair_route": "Director/Stage Manager"
+    }
+  ],
+  "scoring": {
+    "scale": "0-4 ordinal anchors; nonapplicable/unknown not scored",
+    "formula": "For applicable known dimensions, weighted score = 100 * sum(weight * rating/4)/sum(applicable weights). Report coverage separately. Never rank as qualifying if any applicable hard gate fails/unknown.",
+    "confidence": "Use low/medium/high with evidence; not calibration. Scores are advisory, not objective measurements of taste.",
+    "tie_break": "Prefer source fidelity, fabrication confidence, artist preference, then efficiency.",
+    "example": {
+      "candidate_A": {
+        "inventory_gate": "fail",
+        "style_rating": 4,
+        "eligible": false
+      },
+      "candidate_B": {
+        "inventory_gate": "pass",
+        "style_rating": 3,
+        "eligible": "only if all other applicable gates pass"
+      }
+    }
+  },
+  "regional_report_fields": [
+    "source_id",
+    "candidate_id",
+    "region (explicit orientation and bbox)",
+    "observed problem",
+    "evidence",
+    "severity",
+    "cause hypothesis/confidence",
+    "recommended correction",
+    "department/capability",
+    "acceptance test"
+  ],
+  "calibration": [
+    "Use representative held-out sources and artist-rated proofs.",
+    "Compare false positives and false negatives by subject category.",
+    "Do not tune on evaluation set without a separate untouched holdout.",
+    "Record rationale and version for threshold/weight changes."
+  ]
+}

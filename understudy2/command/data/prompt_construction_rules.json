@@ -1,0 +1,480 @@
+{
+  "version": "4.0",
+  "priority": [
+    "Host authority and approved scope",
+    "Current source observations and protected identity",
+    "Requested style and structure",
+    "Model-specific supported controls",
+    "Optional preferences and efficiency"
+  ],
+  "construction": {
+    "source_binding": "Actual source artifact ID resolved by host; never replace with a verbal stereotype.",
+    "format": [
+      "Operation and source role",
+      "Essential content and protected relationships",
+      "Concise rendering grammar",
+      "Specific permitted change",
+      "Optional consistent exclusions only if supported"
+    ],
+    "omit": [
+      "Unrelated case-study subjects",
+      "Unsupported negative field or parameter",
+      "Contradictory style terms",
+      "Redundant synonyms and prior dialog",
+      "Unverified text, objects and anatomy"
+    ],
+    "validation": "Check actual effective bindings, no invented capabilities or remote services. Prompt is prepared, not executed."
+  },
+  "rules": [
+    {
+      "rule_id": "PROMPT-01",
+      "lesson_ref": "AC-IV-036",
+      "topic": "Prompt as an executable specification",
+      "principle": "A generation prompt should identify the transformation the model is meant to perform, not narrate every thought in the Director's analysis.",
+      "ineffective_example": "Make it amazing, detailed, realistic, consistent with everything we've discussed.",
+      "improved_direction": "Use a compact directive: \"Translate this source into Icon; retain the observed pose and face; carve tapered white highlights within cohesive black shadow masses.\" Bind the source separately.",
+      "diagnostic": "A long conversation includes unrelated preferences and past artwork; the output borrows them.",
+      "acceptance": "Inspect the submitted text and binding, then compare the candidate to source and style gates."
+    },
+    {
+      "rule_id": "PROMPT-02",
+      "lesson_ref": "AC-IV-037",
+      "topic": "Instruction hierarchy",
+      "principle": "Nonnegotiable source facts and artist-approved constraints take priority over stylistic preferences. Technical and output gates belong in host validation as well as instructions.",
+      "ineffective_example": "Make it as dramatic as possible, even if the original pose has to change.",
+      "improved_direction": "Write preserve instructions first, then style grammar, then optional simplification. Store physical dimensions, permissions and checks outside free-form text.",
+      "diagnostic": "Aesthetic \"dramatic composition\" overrides a request to preserve the crop.",
+      "acceptance": "Confirm composition remains unchanged before comparing dramatic treatment."
+    },
+    {
+      "rule_id": "PROMPT-03",
+      "lesson_ref": "AC-IV-038",
+      "topic": "Concise prompt architecture",
+      "principle": "A useful structure names source role, objective, must-preserve elements, rendering grammar and optional exclusions. Do not mistake this conceptual order for a guarantee of attention weights.",
+      "ineffective_example": "Make art; perfect art; highly artistic; amazing detail; artistic, exquisite quality.",
+      "improved_direction": "Prompt: \"Create a two-tone Icon translation of the attached photo; keep the three people and their overlap; group cast shadows and taper highlights; retain clean white background.\"",
+      "diagnostic": "A template repeats the same request in several synonym lists.",
+      "acceptance": "Remove duplicate phrases and run a controlled comparison of concise versus redundant text."
+    },
+    {
+      "rule_id": "PROMPT-04",
+      "lesson_ref": "AC-IV-039",
+      "topic": "Competing style adjectives",
+      "principle": "Terms such as \"photorealistic,\" \"outline-only,\" and \"solid black engraving\" can describe different desired outputs that conflict.",
+      "ineffective_example": "Photoreal grayscale, no gray, outline-only, filled bold black planes, delicate color.",
+      "improved_direction": "For a binary Icon target, explicitly choose shape masses and white carved highlights rather than simultaneously requesting photographic gradients or delicate outlines.",
+      "diagnostic": "Model output combines grey texture with thin contour lines instead of coherent masses.",
+      "acceptance": "Audit whether each adjective maps to a compatible visual characteristic."
+    },
+    {
+      "rule_id": "PROMPT-05",
+      "lesson_ref": "AC-IV-040",
+      "topic": "Prompt contamination",
+      "principle": "Unrelated dialog, labels, examples or prior instructions can introduce content into generation. Retrieval passages should be distilled rather than concatenated.",
+      "ineffective_example": "Same style as yesterday's picture of a woman with a necklace; put this dog in that style.",
+      "improved_direction": "Extract only the applicable style rules and verified source inventory. Do not feed previous project subject names or case descriptions to the engine.",
+      "diagnostic": "A dog inherits a decorative collar mentioned only in a retrieval example.",
+      "acceptance": "Search the rendered prompt for unrelated content; compare the output inventory to the actual source."
+    },
+    {
+      "rule_id": "PROMPT-06",
+      "lesson_ref": "AC-IV-041",
+      "topic": "Observation versus instruction",
+      "principle": "Observations record what is visible; drawing directives decide which marks and shapes to make. Keep them separately traceable.",
+      "ineffective_example": "A pale highlight follows the lens. Glass and eyes.",
+      "improved_direction": "Observation: \"a pale highlight follows the right lens rim.\" Directive: \"retain the existing right rim as a narrow white curve; do not invent reflections.\"",
+      "diagnostic": "The engine receives \"glass and ice\" without being told to preserve the actual rim or count.",
+      "acceptance": "Check each essential observation has a corresponding action or documented reason to omit."
+    },
+    {
+      "rule_id": "PROMPT-07",
+      "lesson_ref": "AC-IV-042",
+      "topic": "Uncertainty in language",
+      "principle": "Uncertain observations should not be converted into definite drawing facts. Ambiguous features are either protected, simplified cautiously or referred to the artist.",
+      "ineffective_example": "Draw the brand name that probably says Surf Fest.",
+      "improved_direction": "Record \"lettering partially occluded; characters not verified.\" Instruct preservation of visible marks instead of typing a guessed word.",
+      "diagnostic": "The generator hallucinates a readable brand name on a translucent glass.",
+      "acceptance": "Compare the original crop; reject invented characters and record uncertainty."
+    },
+    {
+      "rule_id": "PROMPT-08",
+      "lesson_ref": "AC-IV-043",
+      "topic": "Directional verbs",
+      "principle": "Verbs such as preserve, group, separate, taper and simplify correspond to artistic operations; vague terms like enhance may encourage arbitrary invention.",
+      "ineffective_example": "Fix the face and make the entire thing cleaner.",
+      "improved_direction": "Instead of \"make it better,\" say \"group the beard's connected dark masses and leave the existing upper lip boundary open.\"",
+      "diagnostic": "The model improves aesthetics but changes mouth shape.",
+      "acceptance": "Inspect the specified region and confirm the target operation occurred without identity drift."
+    },
+    {
+      "rule_id": "PROMPT-09",
+      "lesson_ref": "AC-IV-044",
+      "topic": "Source identity prompt",
+      "principle": "A source-conditioned likeness depends on actual image binding plus precise preservation of features, not named stereotypes.",
+      "ineffective_example": "Make a good-looking elderly man with a perfect symmetrical face.",
+      "improved_direction": "\"Maintain the original eye spacing, nose length, mouth corners and asymmetrical hairline; reorganize only the tonal rendering into black and white masses.\"",
+      "diagnostic": "The model creates a different person fitting the verbal description.",
+      "acceptance": "Compare landmarks with an aligned source; if drift persists, route to localized repair or reject."
+    },
+    {
+      "rule_id": "PROMPT-10",
+      "lesson_ref": "AC-IV-045",
+      "topic": "Prompt length and truncation",
+      "principle": "Encoders have practical input limits that vary by workflow. Content at the end may be omitted or treated differently; long text also increases contradictions.",
+      "ineffective_example": "Twenty synonyms for beautiful, artistic and professional followed by essential identity facts.",
+      "improved_direction": "Inspect actual encoded prompt limits when exposed by the verified engine. Remove repetition and retain critical facts before optional detail.",
+      "diagnostic": "A prompt with many decorative modifiers omits the instruction to preserve original fingers.",
+      "acceptance": "Save submitted string and supported encoding diagnostics; compare essential details in proof."
+    },
+    {
+      "rule_id": "PROMPT-11",
+      "lesson_ref": "AC-IV-046",
+      "topic": "Model-specific negative inputs",
+      "principle": "Some workflows accept negative conditioning, some ignore it, and others implement distinct guidance mechanisms. A negative stanza is not a universal control.",
+      "ineffective_example": "Negative prompt: no everything; assume every engine uses this field.",
+      "improved_direction": "First verify the parameter or node is consumed. Prefer a direct positive representation: \"clean black and white masses\" rather than a giant list of forbidden artifacts.",
+      "diagnostic": "A negative prompt is accepted by a wrapper but never forwarded to the model.",
+      "acceptance": "Check actual binding and compare controlled proof; enforce hard criteria downstream regardless."
+    },
+    {
+      "rule_id": "PROMPT-12",
+      "lesson_ref": "AC-IV-047",
+      "topic": "Positive representation",
+      "principle": "Describe the desired visual result instead of making the model reason over a long list of exclusions. Keep necessary suppressions short and specific.",
+      "ineffective_example": "No bad details, no outlines, no grey, no gradient, no lines, no noise, no blur.",
+      "improved_direction": "Replace \"no grey, no scribbles, no outlines, no gradients\" with \"solid black planes separated by clean white openings; sharply defined binary boundaries.\"",
+      "diagnostic": "Repeating unwanted words may correlate with those concepts or confuse intended treatment.",
+      "acceptance": "Evaluate actual binary grammar and lack of unwanted texture rather than judging wording."
+    },
+    {
+      "rule_id": "PROMPT-13",
+      "lesson_ref": "AC-IV-048",
+      "topic": "LoRA style economy",
+      "principle": "A verified trained style adapter already supplies learned tendencies; prompt language should complement, not compete with, that grammar.",
+      "ineffective_example": "Icon, hyperreal anime, elaborate woodcut, delicate fine contour, every style in one image.",
+      "improved_direction": "Use the adapter's documented activation convention if required and supported, concise visual grammar, and photo-specific preserved features. Avoid unrelated artist names.",
+      "diagnostic": "An overdecorated prompt pulls the candidate into a different learned style.",
+      "acceptance": "Compare an adapter-compatible concise prompt at matched parameters against a bloated one."
+    },
+    {
+      "rule_id": "PROMPT-14",
+      "lesson_ref": "AC-IV-049",
+      "topic": "Activation terms and aliases",
+      "principle": "An adapter may be documented with a trigger phrase, but no universal trigger syntax exists. An invented token may be meaningless or accidentally introduce content.",
+      "ineffective_example": "Use magic trigger iconmaster_xyz because the adapter name looks similar.",
+      "improved_direction": "Read local adapter metadata, confirmed examples or user-provided documentation. Preserve the exact verified term only when needed.",
+      "diagnostic": "The Director invents a trigger word by deriving it from the filename.",
+      "acceptance": "Treat the term as unknown until evidence exists; record tests where approved."
+    },
+    {
+      "rule_id": "PROMPT-15",
+      "lesson_ref": "AC-IV-050",
+      "topic": "Style reference role labeling",
+      "principle": "A reference contains two separable signals: visual treatment and depicted content. Explicitly mark it as a style example where the actual workflow supports role distinction.",
+      "ineffective_example": "Use this reference portrait as inspiration; make the subject just like it.",
+      "improved_direction": "\"Use the source photo for content; follow the reference only for connected black planes, variable negative channels and tapered white marks.\"",
+      "diagnostic": "The portrait receives the reference's glasses or clothing.",
+      "acceptance": "Compare the source and reference inventories; reject imported objects."
+    },
+    {
+      "rule_id": "PROMPT-16",
+      "lesson_ref": "AC-IV-051",
+      "topic": "Black-and-white meaning",
+      "principle": "Pure binary output differs from a grayscale photograph of black ink. A generator may produce antialiasing or grey tones even with binary instructions.",
+      "ineffective_example": "Black and white photography, rich grayscale and smooth gradients.",
+      "improved_direction": "Request a visually two-tone rendering, then route the raw result to inspected binary refinement if necessary. Specify file-level values at the verification stage.",
+      "diagnostic": "\"Black and white photography\" yields a graded monochrome image.",
+      "acceptance": "Audit output palette and alpha, then confirm conversion preserves features."
+    },
+    {
+      "rule_id": "PROMPT-17",
+      "lesson_ref": "AC-IV-052",
+      "topic": "Portrait: eye spacing and gaze",
+      "principle": "Eyes carry likeness through shape, position, eyelid occlusion and gaze. Generic eye beautification changes identity.",
+      "ineffective_example": "Big expressive beautiful symmetrical eyes looking straight ahead.",
+      "improved_direction": "\"Retain both original eyelid shapes, pupil orientation and relative spacing; convert socket shadows to restrained connected masses; keep existing catchlights only.\"",
+      "diagnostic": "A high-contrast output enlarges both eyes and centers the gaze.",
+      "acceptance": "Compare the original crop and aligned illustration; preserve asymmetry and sight line."
+    },
+    {
+      "rule_id": "PROMPT-18",
+      "lesson_ref": "AC-IV-053",
+      "topic": "Portrait: nose and cheek planes",
+      "principle": "Nose likeness often depends on bridge slope, width, tip orientation, nostril shape and side shadows rather than full contour.",
+      "ineffective_example": "Perfect cute nose, outline the entire nose.",
+      "improved_direction": "\"Leave the observed bridge largely open; indicate this photo's side plane and nostril geometry using selective dark shapes.\"",
+      "diagnostic": "An outlined generic nose floats disconnected from cheek shading.",
+      "acceptance": "Check nose width and tip angle against source, and continuity with lighting."
+    },
+    {
+      "rule_id": "PROMPT-19",
+      "lesson_ref": "AC-IV-054",
+      "topic": "Portrait: mouth and teeth",
+      "principle": "Expression depends on lip corner direction, visible tooth mass, upper/lower lip balance and occlusion. Individual teeth can become harsh bars.",
+      "ineffective_example": "Give the subject a bright toothy smile.",
+      "improved_direction": "\"Preserve the relaxed half-smile and observed tooth opening; simplify the visible teeth into a restrained white group with supported separators.\"",
+      "diagnostic": "The prompt asks for smiling and the model opens a closed mouth.",
+      "acceptance": "Check source expression and mouth opening before accepting stylization."
+    },
+    {
+      "rule_id": "PROMPT-20",
+      "lesson_ref": "AC-IV-055",
+      "topic": "Portrait: beard and mustache",
+      "principle": "Facial hair is both silhouette and directional texture. A long beard need not be rendered as individual filaments.",
+      "ineffective_example": "Make the beard long and luxuriant; remove all lip detail.",
+      "improved_direction": "\"Retain the distinctive mustache curve and beard boundary; group hair into flowing masses, leaving white tapered channels around the mouth.\"",
+      "diagnostic": "The beard becomes a generic solid block that hides the lip.",
+      "acceptance": "Inspect lip visibility and actual hairline; preserve silhouette and direction."
+    },
+    {
+      "rule_id": "PROMPT-21",
+      "lesson_ref": "AC-IV-056",
+      "topic": "Portrait: hair and headwear",
+      "principle": "A headwear brim occludes hair and establishes perspective. Distinctive hairline and hat shape must remain anchored to the photo.",
+      "ineffective_example": "A fashionable cowboy hat with buckle and flowers.",
+      "improved_direction": "\"Preserve the existing cowboy hat silhouette and brim occlusion; use broad directional channels in visible hair; add no decorations.\"",
+      "diagnostic": "A decorative hatband appears that was not in the source.",
+      "acceptance": "Compare brim edge, hatband evidence and overlaps against photo."
+    },
+    {
+      "rule_id": "PROMPT-22",
+      "lesson_ref": "AC-IV-057",
+      "topic": "Portrait: children and delicate features",
+      "principle": "Small facial proportions and subtle tonal transitions require restrained simplification. Overdrawn adult features distort the child's likeness.",
+      "ineffective_example": "Sharply chiseled mature facial features and deep realistic wrinkles.",
+      "improved_direction": "\"Keep cheek contour, small nose and existing expression; leave open white facial planes; use selective shadows rather than invented deep wrinkles.\"",
+      "diagnostic": "Heavy under-eye or cheek lines age the subject.",
+      "acceptance": "Check proportions and actual soft features; reject added age cues."
+    },
+    {
+      "rule_id": "PROMPT-23",
+      "lesson_ref": "AC-IV-058",
+      "topic": "Portrait: older subjects",
+      "principle": "Wrinkles and folds can distinguish a person, but not all texture needs equal emphasis. Preserve the characteristic pattern and age without exaggeration.",
+      "ineffective_example": "Smooth all wrinkles and make the face youthful.",
+      "improved_direction": "\"Retain the source's cheek folds and asymmetrical smile; group smaller texture; omit unsupported lines.\"",
+      "diagnostic": "A beauty-oriented prompt removes identity-defining folds; aggressive engraving invents more.",
+      "acceptance": "Compare characteristic folds and face outline, not total wrinkle count."
+    },
+    {
+      "rule_id": "PROMPT-24",
+      "lesson_ref": "AC-IV-059",
+      "topic": "Portrait: glasses",
+      "principle": "Glasses require frame shape, lens occlusion and eyes behind glass to remain consistent. Generic spectacle icons can distort the face.",
+      "ineffective_example": "Trendy round glasses with shiny lenses.",
+      "improved_direction": "\"Keep the actual frame silhouette, bridge and visible eyes; simplify verified glare without replacing the rims or inventing lenses.\"",
+      "diagnostic": "The output adds thicker round frames to rectangular glasses.",
+      "acceptance": "Compare frame geometry, eye spacing and glare to the photo."
+    },
+    {
+      "rule_id": "PROMPT-25",
+      "lesson_ref": "AC-IV-060",
+      "topic": "Hands and interaction",
+      "principle": "Hands touching objects reveal pose and relationships. A generic \"perfect hands\" instruction may alter contact or introduce digits.",
+      "ineffective_example": "Perfect five fingers on each hand even when covered.",
+      "improved_direction": "\"Preserve the observed grip, finger overlaps and hand-to-glass contact; simplify folds into separated masses; do not complete hidden fingers.\"",
+      "diagnostic": "A newly generated palm floats next to the object.",
+      "acceptance": "Verify contact points and visible digit relationships, keeping hidden portions uncertain."
+    },
+    {
+      "rule_id": "PROMPT-26",
+      "lesson_ref": "AC-IV-061",
+      "topic": "Groups and overlapping subjects",
+      "principle": "A group prompt must preserve identities, count, relative scale and occlusion before aesthetic treatment. Each person's role is a source fact.",
+      "ineffective_example": "A beautiful symmetrical group of smiling people.",
+      "improved_direction": "\"Translate all four visible people without changing their order or overlap; preserve the front child's placement; distinguish faces using separate tonal masses.\"",
+      "diagnostic": "The generator merges two heads or adds a fifth person.",
+      "acceptance": "Check inventory per person and compare overlap map before judging quality."
+    },
+    {
+      "rule_id": "PROMPT-27",
+      "lesson_ref": "AC-IV-062",
+      "topic": "Dogs and dark coats",
+      "principle": "A dark dog requires white channels selected by anatomy and actual lighting. Flattening the coat into a silhouette can erase ear, muzzle and eye identity.",
+      "ineffective_example": "A majestic black Labrador with a long muzzle and shiny collar.",
+      "improved_direction": "\"Preserve the original muzzle length, ear folds and eye placement; group black coat shadows and carve source-supported highlights.\"",
+      "diagnostic": "A generic long muzzle replaces the dog's short face.",
+      "acceptance": "Align and compare breed-independent individual features, coat markings and ears."
+    },
+    {
+      "rule_id": "PROMPT-28",
+      "lesson_ref": "AC-IV-063",
+      "topic": "Cats and whiskers",
+      "principle": "Feline identity depends on head ratio, ear silhouette, nose, eye angle, fur markings and whisker origins. Whiskers may be selectively simplified.",
+      "ineffective_example": "Cute big round cat eyes and perfect symmetrical whiskers.",
+      "improved_direction": "\"Retain actual eye slant and triangular ear edges; use the observed muzzle markings; select a few printable whisker channels from visible evidence.\"",
+      "diagnostic": "Decoration adds symmetrical whiskers absent on the occluded side.",
+      "acceptance": "Check facial landmarks, marking geometry and whether retained whiskers survive output scale."
+    },
+    {
+      "rule_id": "PROMPT-29",
+      "lesson_ref": "AC-IV-064",
+      "topic": "Wildlife and antlers",
+      "principle": "Wildlife shape is species- and individual-specific. Horns, antlers, markings and silhouettes are factual, not arbitrary decoration.",
+      "ineffective_example": "Give the elk huge symmetrical antlers.",
+      "improved_direction": "\"Keep this animal's visible branching antlers, head angle and shoulder silhouette; simplify coat texture without changing branch relationships.\"",
+      "diagnostic": "The generator invents symmetrical antler tines or removes a branch.",
+      "acceptance": "Trace visible branching and verify silhouette; mark occluded portions unobserved."
+    },
+    {
+      "rule_id": "PROMPT-30",
+      "lesson_ref": "AC-IV-065",
+      "topic": "Birds and plumage",
+      "principle": "Feather structure organizes silhouettes and wing regions; indiscriminate feather lines may obscure anatomy and print too fine.",
+      "ineffective_example": "A beautiful detailed bird of any species.",
+      "improved_direction": "\"Preserve beak shape, eye placement, folded wing edge and visible tail; group plumage by feather direction and tonal masses.\"",
+      "diagnostic": "The model changes species cues by enlarging a beak or altering tail.",
+      "acceptance": "Check silhouette and characteristic markings, then verify feature size."
+    },
+    {
+      "rule_id": "PROMPT-31",
+      "lesson_ref": "AC-IV-066",
+      "topic": "Botanical structure",
+      "principle": "Plant identity relies on leaf arrangement, petal count when visible, vein direction, growth habit and silhouette. Decorative vines may be invented if instruction is broad.",
+      "ineffective_example": "Beautiful flowers with extra vines and foliage.",
+      "improved_direction": "\"Retain visible bloom form and leaf attachment; group interior shadows; simplify veins without adding ornamental stems.\"",
+      "diagnostic": "The output introduces a second blossom to balance the design.",
+      "acceptance": "Compare visible count and attachment geometry before style evaluation."
+    },
+    {
+      "rule_id": "PROMPT-32",
+      "lesson_ref": "AC-IV-067",
+      "topic": "Architecture",
+      "principle": "Architectural accuracy depends on perspective, repeating elements, roofline and ornamental scale. A prompt asking for luxury may add windows and embellishments.",
+      "ineffective_example": "Grand symmetrical castle with lots of ornate windows.",
+      "improved_direction": "\"Keep the actual facade perspective, roof shape and observed window rhythm; simplify carvings at the target size without creating new bays.\"",
+      "diagnostic": "A building gains extra windows or an invented door.",
+      "acceptance": "Count visible openings, compare vanishing relationships and simplify only expendable texture."
+    },
+    {
+      "rule_id": "PROMPT-33",
+      "lesson_ref": "AC-IV-068",
+      "topic": "Landscape depth",
+      "principle": "Foreground, middle ground and distant planes should retain their spatial ordering. Contrast is often a stronger engraving cue than tiny texture.",
+      "ineffective_example": "Epic sunset and dramatic mountains, with the sun behind them.",
+      "improved_direction": "\"Retain horizon and main ridgeline; organize foreground dark masses and quieter distant forms; preserve observed lighting direction.\"",
+      "diagnostic": "A new sun or dramatic cloud turns an ordinary sky into invented scenery.",
+      "acceptance": "Check major contours and light direction against source, then inspect plane separation."
+    },
+    {
+      "rule_id": "PROMPT-34",
+      "lesson_ref": "AC-IV-069",
+      "topic": "Still life composition",
+      "principle": "Object identity includes count, relative position, size, surface property and contact shadows. Generic beauty instructions can rearrange the objects.",
+      "ineffective_example": "Perfect luxurious still life; adjust objects however looks best.",
+      "improved_direction": "\"Preserve the three objects and the overlap between cup and book; distinguish glazed and matte surfaces with source-supported highlights.\"",
+      "diagnostic": "The output adds a saucer and moves the book.",
+      "acceptance": "Compare object count, bounding relationships and visible contacts."
+    },
+    {
+      "rule_id": "PROMPT-35",
+      "lesson_ref": "AC-IV-070",
+      "topic": "Transparent objects and ice",
+      "principle": "Glass is represented by observed rim contours, distorted edges, reflections and occlusions. All transparent pixels need not become a solid outline.",
+      "ineffective_example": "Opaque black silhouette of a fancy cocktail glass with a brand label.",
+      "improved_direction": "\"Retain outer rim, side wall, liquid boundary and visible ice shapes; use narrow highlights and selected shadow contours; no invented text.\"",
+      "diagnostic": "The glass turns into an opaque black cylinder or gets new ice cubes.",
+      "acceptance": "Check silhouette, liquid line, visible ice and background distortions against source."
+    },
+    {
+      "rule_id": "PROMPT-36",
+      "lesson_ref": "AC-IV-071",
+      "topic": "Lettering and logos",
+      "principle": "Text generation may hallucinate glyphs even when the intended wording is supplied. Source lettering requires exact evidence and authorization.",
+      "ineffective_example": "Guess what the logo says, make it a readable slogan.",
+      "improved_direction": "If the word is readable, preserve its layout; prefer verified direct text placement or tracing when exactness is necessary. If unreadable, keep it uncertain.",
+      "diagnostic": "A shirt's logo becomes plausible but incorrect lettering.",
+      "acceptance": "Compare original legible characters and placement; do not promote invented text."
+    },
+    {
+      "rule_id": "PROMPT-37",
+      "lesson_ref": "AC-IV-072",
+      "topic": "Physical scale in direction",
+      "principle": "A digital prompt may ask for fine details but cannot guarantee millimeter widths, material strength or tool access.",
+      "ineffective_example": "Include every hair strand at any size; guarantee engraving.",
+      "improved_direction": "State intended visual hierarchy and feature simplification in the prompt; pass physical dimensions and minimum-feature criteria separately to the Bench.",
+      "diagnostic": "A tiny printable detail looks clear at zoom but disappears on a small glass.",
+      "acceptance": "Review a correctly scaled proof and material/tool test where needed."
+    },
+    {
+      "rule_id": "PROMPT-38",
+      "lesson_ref": "AC-IV-073",
+      "topic": "Prompt for a regional correction",
+      "principle": "A correction prompt names the defect, original evidence, requested change and explicitly protected surroundings. Keep scope distinct from global art direction.",
+      "ineffective_example": "Redo the portrait to fix one eyelid.",
+      "improved_direction": "\"Inside the approved eye mask, restore the original upper eyelid angle and pupil placement; retain adjoining cheek shadow and the approved rendering grammar.\"",
+      "diagnostic": "The model rerenders the entire face because the prompt is broad or mask unsupported.",
+      "acceptance": "Inspect masked region and exterior diff; stop if scope cannot be honored."
+    },
+    {
+      "rule_id": "PROMPT-39",
+      "lesson_ref": "AC-IV-074",
+      "topic": "Ambiguous aesthetic requests",
+      "principle": "Words like \"prettier,\" \"cleaner,\" or \"more dramatic\" need translation into observable decisions and may require user clarification.",
+      "ineffective_example": "Make it prettier without specifying any visual change.",
+      "improved_direction": "Offer two specific interpretations: smoother shadow boundaries versus stronger tonal grouping. Ask which the artist prefers when consequential.",
+      "diagnostic": "The Director assumes \"cleaner\" means remove all texture and deletes distinguishing freckles.",
+      "acceptance": "Document the approved definition and compare the resulting proof."
+    },
+    {
+      "rule_id": "PROMPT-40",
+      "lesson_ref": "AC-IV-075",
+      "topic": "Priority conflict resolution",
+      "principle": "Some tasks cannot satisfy all constraints simultaneously at a requested size. The Director should expose tradeoffs rather than silently rewrite priorities.",
+      "ineffective_example": "Maintain tiny lettering, thicken it to any size, don't change anything.",
+      "improved_direction": "If miniature lettering conflicts with feature width, propose larger output, selective visible marks or artist-approved omission.",
+      "diagnostic": "The generator invents thickened characters that change the source text.",
+      "acceptance": "Offer the conflicting criteria and request approval before relaxing one."
+    },
+    {
+      "rule_id": "PROMPT-41",
+      "lesson_ref": "AC-IV-076",
+      "topic": "Prompt A/B experiment",
+      "principle": "Comparing two prompt versions isolates instruction effects only when source, workflow, seed policy and other settings remain matched.",
+      "ineffective_example": "Change prompt, seed, denoise and style strength so we can tell which made it better.",
+      "improved_direction": "Hold the exact same source, adapter, sampler and dimensions; change only \"thin outlines\" to \"connected shadow masses.\" Compare both outputs against gates.",
+      "diagnostic": "A new seed and different adapter accompany the wording change.",
+      "acceptance": "Invalidate causal attribution; rerun controlled if budget permits."
+    },
+    {
+      "rule_id": "PROMPT-42",
+      "lesson_ref": "AC-IV-077",
+      "topic": "Prompt repair from evidence",
+      "principle": "A failed proof needs a precise correction based on observed defect, not more adjectives appended indiscriminately.",
+      "ineffective_example": "Use the same failed prompt, but add 'perfect' five times.",
+      "improved_direction": "If a face gains a generic nose, remove broad beauty language and emphasize source nose geometry; check actual conditioning before retrying.",
+      "diagnostic": "The Director repeats the same prompt with \"please, perfect, accurate\" added.",
+      "acceptance": "Compare corrected hypothesis and region; stop if no actionable new cause exists."
+    },
+    {
+      "rule_id": "PROMPT-43",
+      "lesson_ref": "AC-IV-078",
+      "topic": "Distilling retrieval context",
+      "principle": "Retrieval returns possibly relevant educational rules, not current picture observations. Alphonse should combine trusted source facts with locally applicable guidance.",
+      "ineffective_example": "Append all retrieved examples and memories to the generation prompt.",
+      "improved_direction": "Retrieve only key lessons by style, defect and operation; convert relevant principles into short directives. Keep source inventory authoritative.",
+      "diagnostic": "A case study about an elk contributes antlers to a horse portrait.",
+      "acceptance": "Separate knowledge examples from facts about the current image."
+    },
+    {
+      "rule_id": "PROMPT-44",
+      "lesson_ref": "AC-IV-079",
+      "topic": "Prompt review checklist",
+      "principle": "Before dispatch, review source binding, operative verbs, preservation constraints, style coherence, supported fields and authorization. The text is only one part of the request.",
+      "ineffective_example": "Same as last time, you know what I mean.",
+      "improved_direction": "Read the proposed instruction as if no chat history were available. Remove vague or conflicting terms and ensure actual inputs resolve.",
+      "diagnostic": "The prompt refers to \"same as before\" but there is no parent artifact bound.",
+      "acceptance": "Reject unresolved referents and attach the approved parent or clarify."
+    },
+    {
+      "rule_id": "PROMPT-45",
+      "lesson_ref": "AC-IV-080",
+      "topic": "Prompt completion and honesty",
+      "principle": "A well-formed prompt is a deliverable in its own right, but it is not a generated artwork. The Director must distinguish preparedness from execution.",
+      "ineffective_example": "The image is finished (when only a prompt was produced).",
+      "improved_direction": "Record prompt ID, input references, constraints and proposed engine. Mark prepared until an authorized invocation yields a terminal receipt.",
+      "diagnostic": "The customer receives \"your stencil is finished\" when only text was generated.",
+      "acceptance": "Report actual state and next step; preserve any previous approved result."
+    }
+  ]
+}

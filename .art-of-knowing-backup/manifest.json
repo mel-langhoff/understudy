@@ -1,0 +1,38 @@
+[
+  {
+    "path": "understudy2/doctrine/__init__.py",
+    "before": "7db825ffebaac4ba1c62314ee1f7cf88f075c273e1fe5b9af6292a54f7a66c48",
+    "after": "f18fe482707c414dc2ad5a9fe1a473680ff0b43274c7601b67c29bdfc0084876",
+    "backup": "0.bak"
+  },
+  {
+    "path": "understudy2/playbook/__init__.py",
+    "before": "c032c4e764634fb2251e115d4c31b421e2a40022c602de9c63ee6a7a8b3c5090",
+    "after": "67d64797bba2407b6eb1a77fc7657c616971390a0bd5c46ac1caf235ba86bc8d",
+    "backup": "1.bak"
+  },
+  {
+    "path": "understudy2/command/__init__.py",
+    "before": "2695a67edc7847ef304cea8384a265dca6312419b5c5bd39aace02ce0e525a0d",
+    "after": "0434f9e03c319d8639a25f88f0f33661c38c83f56d3cb2574a1690d0e0fcca02",
+    "backup": "2.bak"
+  },
+  {
+    "path": "understudy2/knowing/seeing_principles.jsonl",
+    "before": null,
+    "after": "a29778469f9b06bfe617962e8b695d6e69ffb51d9fc0bafb2bb7aa024f8e769a",
+    "backup": "3.bak"
+  },
+  {
+    "path": "understudy2/knowing/__init__.py",
+    "before": null,
+    "after": "589bd02cf5ff88d0a262fbdf25488919357cb75492a0fc7ea59def958d08276c",
+    "backup": "4.bak"
+  },
+  {
+    "path": "understudy2/knowing/__main__.py",
+    "before": null,
+    "after": "92f30a66ab51849a527e7173e796e9a50483934dce7dd51cbb0c217036661578",
+    "backup": "5.bak"
+  }
+]

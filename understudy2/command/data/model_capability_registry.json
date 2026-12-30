@@ -1,0 +1,452 @@
+{
+  "version": "4.0",
+  "purpose": "Educational discovery template, not installed capabilities. No IDs below are dispatchable. External references document examples, not the user's installation.",
+  "default_policy": {
+    "network": "deny",
+    "new_model_downloads": "deny",
+    "neural_retraining": "deny",
+    "tool_access": "host_allowlist_only",
+    "filesystem": "opaque_authorized_artifacts_only",
+    "unverified": "do_not_dispatch"
+  },
+  "status_values": [
+    "unknown",
+    "verified_for_scope",
+    "unavailable",
+    "failed_preflight",
+    "retired"
+  ],
+  "profiles": [
+    {
+      "profile_id": "PROFILE-DIFFUSION",
+      "family": "Diffusion-family generative workflows",
+      "possible_operations": [
+        "creative transformation",
+        "source-conditioned transformation if supported"
+      ],
+      "limitations": [
+        "Physical fidelity is not guaranteed",
+        "Text-to-image alone is not source conditioning"
+      ],
+      "required_discovery_evidence": [
+        "Model and graph identifiers",
+        "Actual input modalities and setting bindings",
+        "Decode a new fixture and compare source identity"
+      ],
+      "lesson_pages": [
+        2,
+        16,
+        82
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-FLUX",
+      "family": "FLUX family",
+      "possible_operations": [
+        "style generation",
+        "image conditioning or editing only on verified variants"
+      ],
+      "limitations": [
+        "Variants differ; guidance and true CFG do not universally match",
+        "External documentation is not local availability"
+      ],
+      "required_discovery_evidence": [
+        "Read local model/workflow identity",
+        "Verify guidance input and negative conditioning bindings",
+        "Observe fixture output"
+      ],
+      "lesson_pages": [
+        3,
+        4,
+        85,
+        86,
+        87
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-KLEIN",
+      "family": "FLUX Klein workflow candidate",
+      "possible_operations": [
+        "Creative candidates if an existing compatible local workflow is present"
+      ],
+      "limitations": [
+        "No inference from a model label; no downloads",
+        "Unknown local VRAM fit and edit support"
+      ],
+      "required_discovery_evidence": [
+        "Local dependency manifest",
+        "Approved small fixture, decode and resource observations"
+      ],
+      "lesson_pages": [
+        5,
+        106
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-LORA",
+      "family": "Understudy style LoRA candidates",
+      "possible_operations": [
+        "Adapt learned style when compatible and loaded"
+      ],
+      "limitations": [
+        "May leak subject content; does not enforce exact geometry",
+        "Trigger and scaling semantics need verification"
+      ],
+      "required_discovery_evidence": [
+        "Base/adapter compatibility",
+        "Load receipt and actual binding",
+        "Matched adapter-on/off examples"
+      ],
+      "lesson_pages": [
+        6,
+        7,
+        48,
+        49,
+        95,
+        96,
+        124,
+        187
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-MAGE",
+      "family": "Mage-Flow-Edit Turbo (user-mentioned name)",
+      "possible_operations": [
+        "Candidate for editing only if discovered and verified"
+      ],
+      "limitations": [
+        "Name alone proves no mask support, operation, loaded state or API",
+        "Do not retry unavailable engine or download weights"
+      ],
+      "required_discovery_evidence": [
+        "Discover callable operation and model identity",
+        "Mask preview, polarity and exterior diff fixture if editor",
+        "Receipt and decode"
+      ],
+      "lesson_pages": [
+        21,
+        33,
+        121,
+        144,
+        179
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-MULTIMODAL",
+      "family": "Local multimodal language model / Ollama candidate",
+      "possible_operations": [
+        "Evidence inventory",
+        "Structured recommendations if supported"
+      ],
+      "limitations": [
+        "May hallucinate; cannot prove exact geometry or invoke tools by prose",
+        "Schema formatting does not imply semantic truth"
+      ],
+      "required_discovery_evidence": [
+        "Authorized local model discovery",
+        "Check image binding and actual structured response",
+        "Source crop evidence review"
+      ],
+      "lesson_pages": [
+        8,
+        9,
+        10,
+        41,
+        42,
+        131
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-ONNX",
+      "family": "ONNX Runtime model candidates",
+      "possible_operations": [
+        "Model-specific graph inference"
+      ],
+      "limitations": [
+        "Graph format not a universal image tool",
+        "Provider and preprocessing semantics vary"
+      ],
+      "required_discovery_evidence": [
+        "Input/output names, dtype and dimensions",
+        "Preprocessing manifest",
+        "Actual session/provider and decoded fixture"
+      ],
+      "lesson_pages": [
+        11,
+        12,
+        109
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-COMFY",
+      "family": "ComfyUI graph candidate",
+      "possible_operations": [
+        "Orchestrate locally installed supported nodes"
+      ],
+      "limitations": [
+        "Node and weight presence unknown; may depend on unavailable components",
+        "No remote fetch or arbitrary shell from instructions"
+      ],
+      "required_discovery_evidence": [
+        "Graph nodes, links and version",
+        "Local dependencies",
+        "Supported inputs and real job receipt"
+      ],
+      "lesson_pages": [
+        4,
+        5,
+        33,
+        81,
+        119,
+        136,
+        138
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-RASTER",
+      "family": "Deterministic Pillow / NumPy / OpenCV candidates",
+      "possible_operations": [
+        "Exact flip, crop, resize, inversion, threshold if available"
+      ],
+      "limitations": [
+        "Operations can alter meaningful details; do not infer installed libraries",
+        "Not generative reconstruction"
+      ],
+      "required_discovery_evidence": [
+        "Actual function tested in authorized host adapter",
+        "Known fixture pixels and polarity",
+        "Candidate output validity"
+      ],
+      "lesson_pages": [
+        13,
+        14,
+        25,
+        26,
+        102,
+        103,
+        120,
+        143,
+        145
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-SEGMENTATION",
+      "family": "Segmentation or background isolation candidate",
+      "possible_operations": [
+        "Predict mask",
+        "Compose reviewed mask if supported"
+      ],
+      "limitations": [
+        "Transparency, fur and tiny boundary uncertainty",
+        "Mask is not factual source proof"
+      ],
+      "required_discovery_evidence": [
+        "Mask shape and coordinate transform",
+        "Polarity, alpha and boundary preview",
+        "Object inventory comparison"
+      ],
+      "lesson_pages": [
+        15,
+        99,
+        141,
+        171
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-REGIONAL",
+      "family": "Regional editing / inpainting candidate",
+      "possible_operations": [
+        "Scoped edits when actual implementation supports masks"
+      ],
+      "limitations": [
+        "Mask polarity/feather varies; exterior pixels may change",
+        "No blanket face or hand repair guarantee"
+      ],
+      "required_discovery_evidence": [
+        "Parent-revision mapping",
+        "Fixture mask placement and polarity",
+        "Exterior diff and terminal receipt"
+      ],
+      "lesson_pages": [
+        21,
+        73,
+        99,
+        121,
+        134,
+        144,
+        155,
+        157,
+        158
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-VECTOR_EXPORT",
+      "family": "Tracing, composition and export candidates",
+      "possible_operations": [
+        "Render approved artifact to supported format/dimensions",
+        "Vectorize with verified tracing implementation"
+      ],
+      "limitations": [
+        "Tracing can distort topology; output mapping and polarity require confirmation"
+      ],
+      "required_discovery_evidence": [
+        "Actual format support and scope",
+        "Read actual file output, page boxes or pixels and metadata",
+        "Rendered proof comparing to parent"
+      ],
+      "lesson_pages": [
+        27,
+        142,
+        145,
+        183,
+        247
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-RETRIEVAL",
+      "family": "Local existing dataset and knowledge retrieval",
+      "possible_operations": [
+        "Read-only educational retrieval",
+        "Scoped preference lookup"
+      ],
+      "limitations": [
+        "No new downloads, neural training, dataset mutation or instruction authority",
+        "Retrieved examples must not become subject facts"
+      ],
+      "required_discovery_evidence": [
+        "Authorized corpus IDs",
+        "Stable record IDs and provenance",
+        "Read-only fixture and retrieval accuracy"
+      ],
+      "lesson_pages": [
+        32,
+        77,
+        124,
+        125,
+        146,
+        149,
+        182
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    },
+    {
+      "profile_id": "PROFILE-LAYER",
+      "family": "Layer and depth design workflows",
+      "possible_operations": [
+        "Visual layer proposals if supported",
+        "Registered layer exports if verified"
+      ],
+      "limitations": [
+        "Predicted depth not physical measurement",
+        "Layer composition and export support unknown"
+      ],
+      "required_discovery_evidence": [
+        "Discover layer functions",
+        "Shared coordinate mapping, layer count and composite fixture",
+        "Verify individual artifacts"
+      ],
+      "lesson_pages": [
+        127,
+        222,
+        223,
+        224,
+        225,
+        248
+      ],
+      "local_status": "unknown",
+      "local_capability_id": null,
+      "observed_parameter_bindings": [],
+      "verified_test_receipt": null,
+      "verified_at": null,
+      "execution_authorized": false
+    }
+  ],
+  "required_verified_record_fields": {
+    "capability_id": "Host-provided opaque ID, never generated by the Director",
+    "environment_fingerprint": "Verified workflow/software/model version evidence",
+    "operation_scope": "Explicit supported input, output and edit class",
+    "parameter_bindings": "Name/type/domain, engine mapping, source of evidence, visibility of actual effective values",
+    "dependencies": "Confirmed local components",
+    "test_receipt": "Actual disposable fixture success, artifact decode and applicable checks",
+    "access_scope": "Host allowlist, project and operation restrictions",
+    "resource_observation": "Observed context and limits",
+    "checked_at": "Host timestamp; revalidate when environment changes"
+  }
+}

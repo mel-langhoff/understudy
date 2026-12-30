@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0.0",
+  "implementation_status": "proposed_design_not_runtime_verified",
+  "initial_state": "idle",
+  "transitions": [
+    {
+      "id": "TR-01",
+      "from": "idle",
+      "to": "inspect",
+      "event": "begin",
+      "tool_id": "tool.inspect_project",
+      "guard": "request received",
+      "action": "capture project snapshot"
+    },
+    {
+      "id": "TR-02",
+      "from": "inspect",
+      "to": "plan",
+      "event": "observed",
+      "tool_id": "tool.inspect_source",
+      "guard": "verified source or existing candidate",
+      "action": "record evidence"
+    },
+    {
+      "id": "TR-03",
+      "from": "plan",
+      "to": "approval",
+      "event": "plan_ready",
+      "tool_id": "tool.create_plan",
+      "guard": "complete constraints; unresolved questions absent",
+      "action": "validate plan"
+    },
+    {
+      "id": "TR-04",
+      "from": "plan",
+      "to": "paused",
+      "event": "ambiguity",
+      "tool_id": null,
+      "guard": "material ambiguity or missing capability",
+      "action": "request clarification"
+    },
+    {
+      "id": "TR-05",
+      "from": "approval",
+      "to": "advisory_complete",
+      "event": "advisory",
+      "tool_id": null,
+      "guard": "mode advisory; no write",
+      "action": "return recommendations"
+    },
+    {
+      "id": "TR-06",
+      "from": "approval",
+      "to": "queued",
+      "event": "grant_valid",
+      "tool_id": "tool.review_authority",
+      "guard": "required grant matches scope, revision and budget",
+      "action": "prepare and reserve"
+    },
+    {
+      "id": "TR-07",
+      "from": "approval",
+      "to": "paused",
+      "event": "denied",
+      "tool_id": "tool.review_authority",
+      "guard": "missing/expired/denied grant",
+      "action": "no side effect"
+    },
+    {
+      "id": "TR-08",
+      "from": "queued",
+      "to": "running",
+      "event": "submitted",
+      "tool_id": "tool.dispatch_job",
+      "guard": "valid spec and reservation; unique key",
+      "action": "record job ID"
+    },
+    {
+      "id": "TR-09",
+      "from": "queued",
+      "to": "paused",
+      "event": "submission_unknown",
+      "tool_id": null,
+      "guard": "unknown dispatch result",
+      "action": "reconcile by key"
+    },
+    {
+      "id": "TR-10",
+      "from": "running",
+      "to": "running",
+      "event": "progress",
+      "tool_id": "tool.poll_job",
+      "guard": "nonterminal valid receipt",
+      "action": "update progress"
+    },
+    {
+      "id": "TR-11",
+      "from": "running",
+      "to": "cancel_pending",
+      "event": "cancel",
+      "tool_id": "tool.cancel_job",
+      "guard": "user cancellation or authorized limit",
+      "action": "request stop"
+    },
+    {
+      "id": "TR-12",
+      "from": "queued",
+      "to": "cancel_pending",
+      "event": "cancel",
+      "tool_id": "tool.cancel_job",
+      "guard": "queued job ID known",
+      "action": "request stop"
+    },
+    {
+      "id": "TR-13",
+      "from": "cancel_pending",
+      "to": "canceled",
+      "event": "terminal_canceled",
+      "tool_id": "tool.poll_job",
+      "guard": "canceled confirmed, artifacts quarantined",
+      "action": "release reservation"
+    },
+    {
+      "id": "TR-14",
+      "from": "cancel_pending",
+      "to": "paused",
+      "event": "unknown_terminal",
+      "tool_id": "tool.poll_job",
+      "guard": "cannot confirm state",
+      "action": "escalate; no promotion"
+    },
+    {
+      "id": "TR-15",
+      "from": "cancel_pending",
+      "to": "canceled",
+      "event": "terminal_after_cancel",
+      "tool_id": "tool.read_receipt",
+      "guard": "terminal receipt after cancel; output not promoted",
+      "action": "quarantine output; release reservation"
+    },
+    {
+      "id": "TR-16",
+      "from": "running",
+      "to": "verify",
+      "event": "terminal_success",
+      "tool_id": "tool.read_receipt",
+      "guard": "valid succeeded receipt",
+      "action": "validate actual artifacts"
+    },
+    {
+      "id": "TR-17",
+      "from": "running",
+      "to": "failed",
+      "event": "terminal_failure",
+      "tool_id": "tool.read_receipt",
+      "guard": "valid failed receipt",
+      "action": "preserve parent and diagnose"
+    },
+    {
+      "id": "TR-18",
+      "from": "running",
+      "to": "paused",
+      "event": "lost_status",
+      "tool_id": "tool.poll_job",
+      "guard": "unknown state after bounded polls",
+      "action": "reconcile, never duplicate"
+    },
+    {
+      "id": "TR-19",
+      "from": "verify",
+      "to": "inspect_result",
+      "event": "artifact_valid",
+      "tool_id": "tool.inspect_candidate",
+      "guard": "hash, decode, dimensions valid",
+      "action": "compare"
+    },
+    {
+      "id": "TR-20",
+      "from": "verify",
+      "to": "failed",
+      "event": "artifact_invalid",
+      "tool_id": "tool.inspect_candidate",
+      "guard": "corrupt or mismatched",
+      "action": "quarantine"
+    },
+    {
+      "id": "TR-21",
+      "from": "inspect_result",
+      "to": "review",
+      "event": "gates_pass",
+      "tool_id": "tool.compare_artifacts",
+      "guard": "all hard tests passed; feasible or uncertainty disclosed",
+      "action": "present candidate"
+    },
+    {
+      "id": "TR-22",
+      "from": "inspect_result",
+      "to": "correction",
+      "event": "gates_fail",
+      "tool_id": "tool.compare_artifacts",
+      "guard": "specific diagnosed correctable defect; budget remains",
+      "action": "form least destructive correction"
+    },
+    {
+      "id": "TR-23",
+      "from": "inspect_result",
+      "to": "paused",
+      "event": "uncertain",
+      "tool_id": null,
+      "guard": "hard requirement unclear or infeasible",
+      "action": "ask artist"
+    },
+    {
+      "id": "TR-24",
+      "from": "correction",
+      "to": "approval",
+      "event": "next_attempt",
+      "tool_id": "tool.create_plan",
+      "guard": "new evidence-based plan; attempt limit not exceeded",
+      "action": "ensure grant covers next action"
+    },
+    {
+      "id": "TR-25",
+      "from": "correction",
+      "to": "review",
+      "event": "stop_iteration",
+      "tool_id": null,
+      "guard": "budget exhausted or no improvement",
+      "action": "show best acceptable existing candidate or fail honestly"
+    },
+    {
+      "id": "TR-26",
+      "from": "failed",
+      "to": "correction",
+      "event": "recoverable",
+      "tool_id": null,
+      "guard": "cause diagnosed; retry covered and within budget",
+      "action": "choose safe retry or alternate"
+    },
+    {
+      "id": "TR-27",
+      "from": "failed",
+      "to": "paused",
+      "event": "unrecoverable",
+      "tool_id": null,
+      "guard": "cause unresolved or no authorization",
+      "action": "escalate"
+    },
+    {
+      "id": "TR-28",
+      "from": "review",
+      "to": "promoting",
+      "event": "approved",
+      "tool_id": "tool.review_authority",
+      "guard": "explicit promotion grant and gates pass",
+      "action": "prepare active-pointer transaction"
+    },
+    {
+      "id": "TR-29",
+      "from": "review",
+      "to": "complete",
+      "event": "deliver_candidate",
+      "tool_id": null,
+      "guard": "artist receives candidate; no promotion requested",
+      "action": "record delivery"
+    },
+    {
+      "id": "TR-30",
+      "from": "promoting",
+      "to": "complete",
+      "event": "promoted",
+      "tool_id": "tool.promote_artwork",
+      "guard": "verified pointer and artifact hash",
+      "action": "record approval"
+    },
+    {
+      "id": "TR-31",
+      "from": "promoting",
+      "to": "paused",
+      "event": "conflict",
+      "tool_id": null,
+      "guard": "manifest revision mismatch or ambiguous commit",
+      "action": "reconcile without overwrite"
+    },
+    {
+      "id": "TR-32",
+      "from": "paused",
+      "to": "inspect",
+      "event": "resume",
+      "tool_id": null,
+      "guard": "resolved user decision or safe reconciliation",
+      "action": "refresh snapshot"
+    }
+  ],
+  "invariants": [
+    "No side effects without matching grant.",
+    "No promotion after cancellation.",
+    "Do not mark complete on model text or receipt alone.",
+    "Unknown submission requires reconciliation, not blind retry.",
+    "Immutable parent remains recoverable.",
+    "Artifact write and manifest promotion are distinct transactions."
+  ],
+  "states": [
+    {
+      "id": "advisory_complete",
+      "terminal": true,
+      "description": "advisory complete"
+    },
+    {
+      "id": "approval",
+      "terminal": false,
+      "description": "approval"
+    },
+    {
+      "id": "cancel_pending",
+      "terminal": false,
+      "description": "cancel pending"
+    },
+    {
+      "id": "canceled",
+      "terminal": true,
+      "description": "canceled"
+    },
+    {
+      "id": "complete",
+      "terminal": true,
+      "description": "complete"
+    },
+    {
+      "id": "correction",
+      "terminal": false,
+      "description": "correction"
+    },
+    {
+      "id": "failed",
+      "terminal": false,
+      "description": "failed"
+    },
+    {
+      "id": "idle",
+      "terminal": false,
+      "description": "idle"
+    },
+    {
+      "id": "inspect",
+      "terminal": false,
+      "description": "inspect"
+    },
+    {
+      "id": "inspect_result",
+      "terminal": false,
+      "description": "inspect result"
+    },
+    {
+      "id": "paused",
+      "terminal": false,
+      "description": "paused"
+    },
+    {
+      "id": "plan",
+      "terminal": false,
+      "description": "plan"
+    },
+    {
+      "id": "promoting",
+      "terminal": false,
+      "description": "promoting"
+    },
+    {
+      "id": "queued",
+      "terminal": false,
+      "description": "queued"
+    },
+    {
+      "id": "review",
+      "terminal": false,
+      "description": "review"
+    },
+    {
+      "id": "running",
+      "terminal": false,
+      "description": "running"
+    },
+    {
+      "id": "verify",
+      "terminal": false,
+      "description": "verify"
+    }
+  ]
+}

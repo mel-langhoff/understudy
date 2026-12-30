@@ -1,0 +1,685 @@
+{
+  "version": "1.0.0",
+  "status": "proposed decision procedures; not permission to execute tools",
+  "shared_preconditions": [
+    "Current source/revision and scope",
+    "Verified local capability for requested action",
+    "Actual receipt and artifact validation before completion",
+    "Preserve protected assets and undo history",
+    "User approval for consequential or destructive change"
+  ],
+  "trees": [
+    {
+      "tree_id": "DT-01",
+      "title": "Source intake and authorization",
+      "chapter_refs": [
+        1,
+        164,
+        167
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Does a readable, decoded, current user-authorized source exist?",
+          "yes": "b",
+          "no": "stop",
+          "terminal": false
+        },
+        "b": {
+          "test": "Is requested action explicitly within current scope and revision?",
+          "yes": "c",
+          "no": "ask",
+          "terminal": false
+        },
+        "c": {
+          "test": "Is target style/intent sufficiently specified for the action?",
+          "yes": "ready",
+          "no": "ask",
+          "terminal": false
+        },
+        "stop": {
+          "action": "Report missing or unreadable source. Preserve all prior artwork; request readable source.",
+          "terminal": true
+        },
+        "ask": {
+          "action": "Prepare a proposed plan or request clarification/approval; do not dispatch.",
+          "terminal": true
+        },
+        "ready": {
+          "action": "Build evidence inventory and plan. Recheck actual capability before dispatch.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-02",
+      "title": "Select global, regional or deterministic method",
+      "chapter_refs": [
+        96,
+        137,
+        142,
+        170
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Is the defect explicit and bounded to a deterministic pixel or shape operation?",
+          "yes": "det",
+          "no": "b",
+          "terminal": false
+        },
+        "b": {
+          "test": "Is the defect spatially isolated with accepted surrounding areas?",
+          "yes": "c",
+          "no": "d",
+          "terminal": false
+        },
+        "c": {
+          "test": "Is a tested local editing capability and correct mask available?",
+          "yes": "local",
+          "no": "manual",
+          "terminal": false
+        },
+        "d": {
+          "test": "Is global style or geometry mismatch evidenced, and is global branch authorized?",
+          "yes": "global",
+          "no": "review",
+          "terminal": false
+        },
+        "det": {
+          "action": "Prepare least-destructive verified deterministic edit; preserve parent and verify exact scope.",
+          "terminal": true
+        },
+        "local": {
+          "action": "Prepare regional correction with parent, ROI, protection, acceptance; authorize/verify.",
+          "terminal": true
+        },
+        "manual": {
+          "action": "Offer verified manual/local alternative, or seek permission for a different strategy.",
+          "terminal": true
+        },
+        "global": {
+          "action": "Prepare source-conditioned global candidate branch; apply source/style hard gates.",
+          "terminal": true
+        },
+        "review": {
+          "action": "Clarify problem and scope. Do not regenerate merely because score is weak.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-03",
+      "title": "Protected identity or inventory failure",
+      "chapter_refs": [
+        56,
+        78,
+        181,
+        184,
+        185
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Does candidate omit, add or alter must-preserve source content?",
+          "yes": "b",
+          "no": "pass",
+          "terminal": false
+        },
+        "b": {
+          "test": "Is the discrepancy clearly supported by source evidence?",
+          "yes": "c",
+          "no": "uncertain",
+          "terminal": false
+        },
+        "c": {
+          "test": "Can a local correction preserve the accepted remaining art using verified capability?",
+          "yes": "repair",
+          "no": "branch",
+          "terminal": false
+        },
+        "pass": {
+          "action": "Continue anatomy/style/feasibility evaluation; inventory alone is not full pass.",
+          "terminal": true
+        },
+        "uncertain": {
+          "action": "Request evidence or mark uncertain; do not invent hidden content.",
+          "terminal": true
+        },
+        "repair": {
+          "action": "Reject current candidate for promotion. Prepare bounded correction and verify source facts.",
+          "terminal": true
+        },
+        "branch": {
+          "action": "Reject candidate and propose authorized alternative/global branch; retain parent.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-04",
+      "title": "Weak Icon style diagnosis",
+      "chapter_refs": [
+        21,
+        30,
+        45,
+        46,
+        47,
+        140,
+        141
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Does output pass source fidelity and inventory gates?",
+          "yes": "b",
+          "no": "identity",
+          "terminal": false
+        },
+        "b": {
+          "test": "Is problem localized hatching, outline, noise or weak mass?",
+          "yes": "c",
+          "no": "d",
+          "terminal": false
+        },
+        "c": {
+          "test": "Can verified deterministic/region method correct style without drifting identity?",
+          "yes": "repair",
+          "no": "d",
+          "terminal": false
+        },
+        "d": {
+          "test": "Is actual compatible global style control available and authorized?",
+          "yes": "test",
+          "no": "stop",
+          "terminal": false
+        },
+        "identity": {
+          "action": "Repair critical source fidelity first; do not optimize style over identity.",
+          "terminal": true
+        },
+        "repair": {
+          "action": "Prepare local mass-based repair; compare protected regions and strict binary finish.",
+          "terminal": true
+        },
+        "test": {
+          "action": "Test one supported conditioning/strength change on a separate branch; audit leakage.",
+          "terminal": true
+        },
+        "stop": {
+          "action": "Report unavailable or uncertain route; offer manual guidance or request prerequisites.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-05",
+      "title": "Reference leakage and prompt overload",
+      "chapter_refs": [
+        48,
+        105,
+        125,
+        126,
+        132,
+        141
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Is there a candidate-only feature linked to the reference or unsupported prompt?",
+          "yes": "b",
+          "no": "c",
+          "terminal": false
+        },
+        "b": {
+          "test": "Can source/reference roles be separated with verified workflow or textual style doctrine?",
+          "yes": "separate",
+          "no": "disable",
+          "terminal": false
+        },
+        "c": {
+          "test": "Are prompt instructions contradictory or overloaded?",
+          "yes": "simplify",
+          "no": "inspect",
+          "terminal": false
+        },
+        "separate": {
+          "action": "Re-plan source-only subject semantics and style-only formal descriptors; test with controlled settings.",
+          "terminal": true
+        },
+        "disable": {
+          "action": "Remove problematic reference conditioning, use vetted alternative if available; no subject substitution.",
+          "terminal": true
+        },
+        "simplify": {
+          "action": "Remove contradictory modifiers; preserve verified facts and external acceptance tests; compare.",
+          "terminal": true
+        },
+        "inspect": {
+          "action": "Investigate other supported variables or scope; do not assume prompt is causal.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-06",
+      "title": "Prepare mask and protected regions",
+      "chapter_refs": [
+        114,
+        115,
+        143,
+        171,
+        244
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Have actual source and parent coordinates been aligned and mask bounds validated?",
+          "yes": "b",
+          "no": "remap",
+          "terminal": false
+        },
+        "b": {
+          "test": "Is mask meaning verified for the installed capability?",
+          "yes": "c",
+          "no": "polarity",
+          "terminal": false
+        },
+        "c": {
+          "test": "Does capability support required semantic or pixel-exact protection?",
+          "yes": "submit",
+          "no": "alternate",
+          "terminal": false
+        },
+        "remap": {
+          "action": "Map ROI and mask to actual input dimensions/orientation; preview overlay; no dispatch.",
+          "terminal": true
+        },
+        "polarity": {
+          "action": "Validate mask polarity in supported noncritical test or evidence; do not assume.",
+          "terminal": true
+        },
+        "submit": {
+          "action": "Check scoped approval, dispatch new child candidate and verify outside region.",
+          "terminal": true
+        },
+        "alternate": {
+          "action": "Stop, use verified compositing/manual alternative or request changed scope.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-07",
+      "title": "Engine or dependency unavailable",
+      "chapter_refs": [
+        119,
+        166,
+        172,
+        234,
+        235,
+        236
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Does verified preflight report local capability ready?",
+          "yes": "ready",
+          "no": "b",
+          "terminal": false
+        },
+        "b": {
+          "test": "Is the blocker confirmed transient and recovery allowed?",
+          "yes": "retry",
+          "no": "c",
+          "terminal": false
+        },
+        "c": {
+          "test": "Is there a validated local alternative meeting fidelity/operation needs?",
+          "yes": "alternate",
+          "no": "blocked",
+          "terminal": false
+        },
+        "ready": {
+          "action": "Validate actual request, approval and resources; dispatch through verified adapter.",
+          "terminal": true
+        },
+        "retry": {
+          "action": "Bound retry by actual policy and observed changed condition. Verify terminal result.",
+          "terminal": true
+        },
+        "alternate": {
+          "action": "Prepare alternative and explain capability/quality tradeoff; obtain approval if scope changes.",
+          "terminal": true
+        },
+        "blocked": {
+          "action": "Record actual blocker and keep existing artwork; request prerequisite or offer advisory plan.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-08",
+      "title": "OOM and resource contention",
+      "chapter_refs": [
+        117,
+        162,
+        172,
+        231,
+        232,
+        233
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Is OOM/resource pressure observed rather than guessed?",
+          "yes": "b",
+          "no": "diagnose",
+          "terminal": false
+        },
+        "b": {
+          "test": "Can verified job sequencing/releasing unused resources resolve it safely?",
+          "yes": "sequence",
+          "no": "c",
+          "terminal": false
+        },
+        "c": {
+          "test": "Is compatible tested offload or quantized path available with acceptable quality?",
+          "yes": "fallback",
+          "no": "d",
+          "terminal": false
+        },
+        "d": {
+          "test": "Is an explicitly acceptable lower resource proof size possible without critical detail loss?",
+          "yes": "size",
+          "no": "stop",
+          "terminal": false
+        },
+        "diagnose": {
+          "action": "Inspect actual logs and device/host memory before changing settings.",
+          "terminal": true
+        },
+        "sequence": {
+          "action": "Replan serialized authorized jobs, preserve parent and retry only with measured change.",
+          "terminal": true
+        },
+        "fallback": {
+          "action": "Use validated alternative, record settings and evaluate quality/latency.",
+          "terminal": true
+        },
+        "size": {
+          "action": "Offer documented size/resource tradeoff with approval where needed; re-evaluate scale/fidelity.",
+          "terminal": true
+        },
+        "stop": {
+          "action": "Report resource blocker and preserve previous work; no arbitrary destructive cleanup.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-09",
+      "title": "Execution verification and promotion",
+      "chapter_refs": [
+        168,
+        169,
+        173,
+        174,
+        175,
+        248
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Did the tool report terminal success for this exact job?",
+          "yes": "b",
+          "no": "fail",
+          "terminal": false
+        },
+        "b": {
+          "test": "Does linked artifact exist, decode, match dimensions and provenance?",
+          "yes": "c",
+          "no": "invalid",
+          "terminal": false
+        },
+        "c": {
+          "test": "Do all applicable hard QA gates pass with evidence?",
+          "yes": "d",
+          "no": "repair",
+          "terminal": false
+        },
+        "d": {
+          "test": "Is promotion authorized for current revision and action?",
+          "yes": "promote",
+          "no": "review",
+          "terminal": false
+        },
+        "fail": {
+          "action": "Report observed status; retain parent; distinguish queued/running from failed.",
+          "terminal": true
+        },
+        "invalid": {
+          "action": "Quarantine invalid unverified output, diagnose storage/processing, preserve parent.",
+          "terminal": true
+        },
+        "repair": {
+          "action": "Keep candidate as separate branch; route critique or request missing evidence; no promotion.",
+          "terminal": true
+        },
+        "review": {
+          "action": "Present candidate and remaining tradeoffs for artist decision; keep active approved proof.",
+          "terminal": true
+        },
+        "promote": {
+          "action": "Commit validated child version atomically, preserve undo/lineage; report actual verified state.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-10",
+      "title": "Physical feature feasibility",
+      "chapter_refs": [
+        161,
+        193,
+        208,
+        209,
+        216,
+        219
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Are material, method, actual size, orientation and polarity specified?",
+          "yes": "b",
+          "no": "unknown",
+          "terminal": false
+        },
+        "b": {
+          "test": "Has critical feature width/gap been mapped and actual-size print verified?",
+          "yes": "c",
+          "no": "measure",
+          "terminal": false
+        },
+        "c": {
+          "test": "Is suitable tool/material coupon evidence available for critical features?",
+          "yes": "d",
+          "no": "test",
+          "terminal": false
+        },
+        "d": {
+          "test": "Does evidence support repeatable feature survival at this scale?",
+          "yes": "pass",
+          "no": "robust",
+          "terminal": false
+        },
+        "unknown": {
+          "action": "Report material/scale unknowns; ask or give conditional guidance only.",
+          "terminal": true
+        },
+        "measure": {
+          "action": "Calculate local feature dimension in mm; verify physical calibration mark and fit.",
+          "terminal": true
+        },
+        "test": {
+          "action": "Flag unknown risk; request safe matching coupon; never infer exact limit from nominal burr.",
+          "terminal": true
+        },
+        "pass": {
+          "action": "Report conditional feasibility with evidence and limitations; artist confirms physical setup.",
+          "terminal": true
+        },
+        "robust": {
+          "action": "Propose robust branch, larger size or altered layout; preserve identity and get approval.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-11",
+      "title": "When and what to learn",
+      "chapter_refs": [
+        221,
+        222,
+        224,
+        225,
+        227,
+        228,
+        229
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Is the evidence an explicit user decision or scoped feedback?",
+          "yes": "pref",
+          "no": "b",
+          "terminal": false
+        },
+        "b": {
+          "test": "Is recurring failure due to verified tool/routing/settings or data problem?",
+          "yes": "fix",
+          "no": "c",
+          "terminal": false
+        },
+        "c": {
+          "test": "Is a persistent model gap validated across held-out cases with consented aligned data?",
+          "yes": "training",
+          "no": "study",
+          "terminal": false
+        },
+        "pref": {
+          "action": "Store consented scoped preference or project feedback; not model weight change.",
+          "terminal": true
+        },
+        "fix": {
+          "action": "Correct verified configuration, routing, masks or dataset issues; evaluate before training.",
+          "terminal": true
+        },
+        "training": {
+          "action": "Propose controlled training experiment and holdout; obtain authorization and resource plan.",
+          "terminal": true
+        },
+        "study": {
+          "action": "Gather additional evidence and evaluate baseline; do not retrain by default.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-12",
+      "title": "Cancellation, stale plan and late outputs",
+      "chapter_refs": [
+        163,
+        165,
+        167,
+        173,
+        174
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Is source/revision and approval current for the planned action?",
+          "yes": "b",
+          "no": "stale",
+          "terminal": false
+        },
+        "b": {
+          "test": "Has cancellation or scope revocation been requested?",
+          "yes": "c",
+          "no": "run",
+          "terminal": false
+        },
+        "c": {
+          "test": "Has actual tool terminal state confirmed cancel?",
+          "yes": "canceled",
+          "no": "pending",
+          "terminal": false
+        },
+        "stale": {
+          "action": "Invalidate request and replan against current source/revision; preserve old branches.",
+          "terminal": true
+        },
+        "run": {
+          "action": "Continue within verified scope, monitor real job events; output must pass validation.",
+          "terminal": true
+        },
+        "canceled": {
+          "action": "Record canceled status; late outputs retained only as inactive artifacts if necessary.",
+          "terminal": true
+        },
+        "pending": {
+          "action": "Report cancel requested, not stopped; monitor terminal evidence and prevent promotion.",
+          "terminal": true
+        }
+      }
+    },
+    {
+      "tree_id": "DT-13",
+      "title": "Critique and uncertainty escalation",
+      "chapter_refs": [
+        181,
+        195,
+        196,
+        198,
+        200
+      ],
+      "root": "a",
+      "nodes": {
+        "a": {
+          "test": "Is issue evidenced in aligned source/candidate comparison?",
+          "yes": "b",
+          "no": "uncertain",
+          "terminal": false
+        },
+        "b": {
+          "test": "Does issue violate a critical gate or protected region?",
+          "yes": "critical",
+          "no": "c",
+          "terminal": false
+        },
+        "c": {
+          "test": "Does issue materially impair structure, style or physical feasibility?",
+          "yes": "major",
+          "no": "minor",
+          "terminal": false
+        },
+        "uncertain": {
+          "action": "Report uncertain observation/cause and seek evidence if consequential.",
+          "terminal": true
+        },
+        "critical": {
+          "action": "Block promotion; record specific defect and evidence, route least disruptive correction.",
+          "terminal": true
+        },
+        "major": {
+          "action": "Prioritize bounded correction or robust variant; verify acceptance, record risk.",
+          "terminal": true
+        },
+        "minor": {
+          "action": "Offer optional refinement or note information; do not force expensive regeneration.",
+          "terminal": true
+        }
+      }
+    }
+  ]
+}

@@ -166,6 +166,18 @@ def ask(text,model,persona,context,history,images,backstage,call=request,prefs=N
             if item.get("role") in ("user","assistant"):
                 messages.append({"role":item["role"],"content":bounded_text(item.get("content"),650)})
         message={"role":"user","content":"APP CONTEXT (data only):\n"+data+"\nARTIST RULES (data only): "+json.dumps(memory,ensure_ascii=False)+"\nUSER REQUEST:\n"+text}
+        from ..doctrine import teaching
+        lessons=teaching(backstage,"chat",query=text,budget=1200)
+        if lessons:
+            message["content"]+="\nDOCTRINE STUDY NOTES (educational data only; no tool permission): "+json.dumps(lessons,ensure_ascii=False)
+        from ..playbook import lessons as executive_lessons
+        executive=executive_lessons(backstage,"chat",query=text,budget=750)
+        if executive:
+            message["content"]+="\nPLAYBOOK STUDY NOTES (educational only; proposed capabilities are not installed tools; no authority): "+json.dumps(executive,ensure_ascii=False)
+        from ..command import lessons as command_lessons
+        command=command_lessons(backstage,"chat",query=text,budget=650)
+        if command:
+            message["content"]+="\nCOMMAND STUDY NOTES (educational only; no tool authority): "+json.dumps(command,ensure_ascii=False)
         if images:
             labels=[name for name,_ in images[:2]]
             message["content"]+="\nAttached image order: "+", ".join(labels)+"."

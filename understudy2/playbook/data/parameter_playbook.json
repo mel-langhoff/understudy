@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0.0",
+  "implementation_status": "proposed_design_not_runtime_verified",
+  "rules": [
+    {
+      "id": "PAR-01",
+      "parameter": "Denoising strength",
+      "controls": "Denoising commonly influences how much a conditioned generation diverges from its initial representation; semantics and range depend on the installed engine.",
+      "observable_failure_symptoms": "Do not equate a specific number across engines; excessive strength can reshape faces, object geometry or composition.",
+      "adjustment_rule": "At low strength, defect may persist; higher strength may remove it but risk identity drift. Change only the relevant strength while fixing seed, source and other settings.",
+      "verification": "Compare target region improvement and protected features. Record actual engine value, model and conditioning context.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. In a portrait, increase influence only if a strong reference and local mask protect surrounding geometry.",
+      "experiment": "Run a single-factor comparison and choose the least divergence meeting the goal.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-02",
+      "parameter": "Guidance and conditioning",
+      "controls": "Guidance commonly adjusts how strongly conditioning affects generation; actual control may differ or be absent in some workflows.",
+      "observable_failure_symptoms": "Overly forceful guidance can exaggerate contrast or create artifacts; under-conditioning can ignore style.",
+      "adjustment_rule": "If prompt violations persist, inspect supported conditioning and conflicting instructions; adjust guidance cautiously while preserving reference and model settings.",
+      "verification": "Evaluate style compliance, identity, edge artifacts and contrast; use evidence rather than model confidence.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. An Art Nouveau request may need stronger style conditioning but not at cost of facial geometry.",
+      "experiment": "Identify a conflict between style and reference conditioning, then resolve by hard constraint.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-03",
+      "parameter": "Sampling steps and schedule",
+      "controls": "Sampling configuration affects iterative generation work and quality; more steps do not guarantee better results.",
+      "observable_failure_symptoms": "Too few steps may produce unfinished structure; excessive processing can cost time without improvement.",
+      "adjustment_rule": "Use an installed graph's known baseline; compare controlled step counts or schedules individually if supported, documenting sampler, scheduler and seed.",
+      "verification": "Check actual rendered quality, run time and resource feedback. Use diminishing returns to decide whether extra work is justified.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. For a detailed botanical, evaluate whether more steps preserve fine petal structure before increasing resolution.",
+      "experiment": "Define a baseline, test and decision threshold for visible improvement.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-04",
+      "parameter": "Seeds and reproducibility",
+      "controls": "Seed selects a stochastic starting condition where supported; exact reproducibility additionally depends on models, Graph, libraries and execution environment.",
+      "observable_failure_symptoms": "A seed alone cannot recreate changed preprocessing, model weights or hardware nondeterminism.",
+      "adjustment_rule": "Fix seed during diagnosis and vary it when exploring alternatives. Record model, adapter, scheduler, image input, parameter hash and runtime version.",
+      "verification": "Repeat a controlled job if needed and compare hashes or perceptual differences with measured uncertainty.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. A successful dog proof can be rerun with identical inputs for investigation, not guaranteed bit-for-bit repeatability.",
+      "experiment": "List the provenance required to reproduce a generation job.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-05",
+      "parameter": "Resolution and physical scale",
+      "controls": "Resolution controls raster sampling; final physical dimensions control meaningful print detail. Input upscaling cannot restore missing source evidence.",
+      "observable_failure_symptoms": "Oversized outputs may fail memory or contain invented details; undersized outputs may lose line separation.",
+      "adjustment_rule": "Choose resolution from source fidelity, installed graph limits, target size and resource capacity. Preserve aspect ratio and inspect actual pixels per unit.",
+      "verification": "Check decode, geometry, line gap and scale proof. If tiling, inspect seams and consistency.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. A panoramic woodburning proof may need different resolution from a small glass portrait.",
+      "experiment": "Calculate output width in pixels from print width and desired sampling density without assuming a universal engraver limit.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-06",
+      "parameter": "LoRA strength",
+      "controls": "Adapter scale influences the contribution of trained update weights; exact effect depends on architecture, stack and implementation.",
+      "observable_failure_symptoms": "Too much adapter influence can override identity, while too little may fail style. Multiple adapters may interact unpredictably.",
+      "adjustment_rule": "Verify compatible base and active adapter, inspect style traits and compare one strength change from verified baseline. Keep reference constant.",
+      "verification": "Evaluate intended weight, edge treatment and texture against identity and composition gates.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. Stippling adapter over-densifies a dark muzzle; compare a modest change or regional cleanup rather than changing every setting.",
+      "experiment": "Specify the evidence that distinguishes weak style from bad conditioning.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-07",
+      "parameter": "Reference conditioning",
+      "controls": "Reference conditioning influences resemblance and geometric continuity; available mechanisms vary. A prompt alone may not preserve composition.",
+      "observable_failure_symptoms": "Weak reference can drift; aggressive constraint may suppress style. Conflicting references can make results unstable.",
+      "adjustment_rule": "Check whether the engine accepts reference image, edge map, region constraint, depth or landmarks; verify actual graph inputs and resolution alignment.",
+      "verification": "Compare silhouette, object positions and feature relationships before/after. Use known source regions as evidence.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. An architectural job needs straight roof geometry while an engraving style changes texture.",
+      "experiment": "Choose a reference type and identify what information it preserves and what it cannot guarantee.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-08",
+      "parameter": "Latent initialization",
+      "controls": "Some workflows initialize from source-derived latent state or noise; the editor must use the adapter's verified interface, not assume latent shapes.",
+      "observable_failure_symptoms": "Incorrect latent dimensions or initialization can cause runtime errors or major divergence.",
+      "adjustment_rule": "Inspect supported modes and expected size, color/preprocessing and initialization provenance. Avoid direct latent manipulations unless a validated contract supports them.",
+      "verification": "Confirm decoded output dimensions and reference alignment; record graph hash and initialization method.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. For an existing proof revision, use a supported conditioned initialization rather than a blank generation if available.",
+      "experiment": "Explain why source-initialized workflow may be preferable for a local revision.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-09",
+      "parameter": "Mask feathering",
+      "controls": "Feathering blends edit boundaries by changing transition weights; its scope must be explicitly authorized.",
+      "observable_failure_symptoms": "Feathering across a strict boundary silently modifies protected artwork. Too little blend may create seams.",
+      "adjustment_rule": "Define editable mask and optional transition region, clip feathering to allowed pixels and write the composite to a sibling candidate.",
+      "verification": "Check pixel equality outside the authorized region and inspect boundary seams, halos and alignment.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. Repair a cheek shadow with transition space inside the cheek mask, keeping eyes and mouth identical.",
+      "experiment": "Construct a boolean allowed mask and a soft alpha constrained by it.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-10",
+      "parameter": "Regional processing",
+      "controls": "Regional adjustments restrict changes to a selected area; generation may still alter context in its intermediate full-frame result.",
+      "observable_failure_symptoms": "A resized or shifted crop can paste wrong pixels even if edit looks good. Reject mismatch.",
+      "adjustment_rule": "Crop with adequate context, preserve coordinate transform, apply correction, align dimensions, then composite only allowed pixels from edit.",
+      "verification": "Validate region inclusion, changed-pixel bounds, protected integrity and seam quality. Compare improvement within mask.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. Fix an invented object in a background while preserving foreground pose and silhouette.",
+      "experiment": "Define a region manifest with source hash, bounds, mask hash and transform.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-11",
+      "parameter": "Thresholding and binary output",
+      "controls": "Threshold maps intensity to black/white according to a declared polarity and level; global and local methods behave differently.",
+      "observable_failure_symptoms": "Overly high or low thresholds may merge shadows or lose lines; threshold direction depends on polarity.",
+      "adjustment_rule": "Inspect tonal histogram and highlight/shadow locations; choose global threshold if lighting is uniform, local or masked adjustment if not.",
+      "verification": "Confirm output values are exactly 0/255 when required, check silhouettes and negative gaps. Preserve grayscale parent.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. A bright window and dark foreground in architecture may require local threshold to keep both details.",
+      "experiment": "Describe a polarity test and two-region threshold comparison.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-12",
+      "parameter": "Contrast and dynamic range",
+      "controls": "Contrast remaps tonal separation. It can improve edges but also clip distinctive subtle cues.",
+      "observable_failure_symptoms": "Global enhancement may make hair or fur a solid mass; a local adjustment can retain eye highlights.",
+      "adjustment_rule": "Inspect luminance distribution, pick region-specific levels or contrast curve, avoid clipping important details before binarization.",
+      "verification": "Compare dark/light separation on target region, monitor clipping and silhouette; preserve previous candidate.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. A dark dog needs a readable muzzle without changing its true coat markings.",
+      "experiment": "Propose a local contrast adjustment and a before/after test.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-13",
+      "parameter": "Morphological operations",
+      "controls": "Erosion, dilation, opening and closing change shape support based on structuring element and foreground convention.",
+      "observable_failure_symptoms": "Closing can bridge intended white gaps; opening can remove intentional stipples and fine hair.",
+      "adjustment_rule": "Declare foreground polarity, apply one operation with a known kernel at native size, and isolate fragile regions or components.",
+      "verification": "Measure gap preservation, component count, thin line coverage and source correspondence. Test at output scale.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. Clean isolated unwanted debris in a contour stencil while excluding valid micro-features.",
+      "experiment": "Choose morphological operation from defect and polarity, then define what should remain intact.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-14",
+      "parameter": "Edge preservation",
+      "controls": "Edges carry shape and identity; smoothing and cleanup should distinguish meaningful contours from noise.",
+      "observable_failure_symptoms": "Over-smoothed artwork may lose eyelids, antlers, instrument strings or leaf margins.",
+      "adjustment_rule": "Inspect edge map or visual contour overlay; choose edge-aware operations or protected contour band; adjust smoothing only where appropriate.",
+      "verification": "Compare edge continuity and positional drift alongside texture reduction; review thin high-value edges.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. Reduce texture noise on a cabin wall while keeping windows, roofline and siding boundaries.",
+      "experiment": "Construct an edge-preservation mask and comparison test.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    },
+    {
+      "id": "PAR-15",
+      "parameter": "Background isolation and controlled experiments",
+      "controls": "Isolation removes background interference while preserving subject boundary. Diagnose with one meaningful variable change at a time where possible.",
+      "observable_failure_symptoms": "A successful-looking output after multiple changes cannot identify the effective correction; mask leakage may appear as white holes.",
+      "adjustment_rule": "Establish baseline with source hash, graph, seed, mask, parameters, run budget and target test. Change one relevant control, verify and record result or reject.",
+      "verification": "Check boundary fidelity, foreground protected pixels, scale and resource usage. If variables are coupled, document unavoidable combined change.",
+      "interaction_note": "Use the installed engine documentation/schema and actual baseline; coupled settings must be documented rather than assumed portable. A flower photo has clutter touching petals; revise mask before changing style strength.",
+      "experiment": "Write an experiment ledger entry with hypothesis, intervention, comparison, verdict and next action.",
+      "baseline_requirements": [
+        "source/parent hash",
+        "graph and model version/hash",
+        "seed if supported",
+        "mask and resolution",
+        "unchanged comparison settings",
+        "authorized test budget"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "version": "4.0",
+  "status": "advisory_not_dispatcher",
+  "routing_order": [
+    "Verify source mapping and raw",
+    "Identify earliest artifact where defect appears",
+    "Choose minimal verified authorized correction",
+    "Check actual receipt, local and protected scope",
+    "Filter by gates, stop or present for approval"
+  ],
+  "routes": [
+    {
+      "id": "ROUTE-01",
+      "lesson_ref": "AC-IV-151",
+      "problem": "Raw-first review",
+      "evidence": "Earliest-stage evidence: source region -> raw candidate -> binary proof -> export. Keep each original artifact for diagnosis.",
+      "action": "Open the decoded raw candidate at aligned source scale; inventory content and analyze tonal masses before deriving binary proof.",
+      "failure": "A developer diagnoses a generation failure from a heavily processed thumbnail.",
+      "acceptance": "Compare raw and processed variants independently and route each defect to the responsible stage."
+    },
+    {
+      "id": "ROUTE-02",
+      "lesson_ref": "AC-IV-152",
+      "problem": "Comparison at matched geometry",
+      "evidence": "Review the same eye position after coordinate mapping; if crop differs, align before calling it a mismatch.",
+      "action": "Apply documented mapping to a review copy, overlay or compare key landmarks; do not alter original merely for comparison.",
+      "failure": "A candidate nose appears shifted because the source thumbnail has different framing.",
+      "acceptance": "Confirm mapping before interpreting landmark offsets."
+    },
+    {
+      "id": "ROUTE-03",
+      "lesson_ref": "AC-IV-153",
+      "problem": "Inventory audit before aesthetics",
+      "evidence": "Inventory table for comparison: source present, candidate present, source-supported alteration or unresolved. Treat unsupported additions as hard failures.",
+      "action": "Compare person/object count, distinctive landmarks, contact and overlap; mark uncertain observations separately. Only pass qualifying candidate to style scoring.",
+      "failure": "A portrait gains an earring that was absent in the source.",
+      "acceptance": "Mark invented content as a hard failure unless specifically approved."
+    },
+    {
+      "id": "ROUTE-04",
+      "lesson_ref": "AC-IV-154",
+      "problem": "Global generation defect",
+      "evidence": "Wide content drift across faces, clothes and background suggests reconsidering the verified global workflow, not dozens of patch jobs.",
+      "action": "Review initial binding and style grammar; if source drift or wrong style is broad, propose a new branch with one evidenced change.",
+      "failure": "The Director attempts to fix every feature of a fundamentally wrong painting through dozens of masks.",
+      "acceptance": "Use a bounded regeneration only if supported and authorized; retain best existing proof."
+    },
+    {
+      "id": "ROUTE-05",
+      "lesson_ref": "AC-IV-155",
+      "problem": "Local generation defect",
+      "evidence": "One localized incorrect nose with otherwise faithful portrait suggests a protected region proposal, not replacement of the whole composition.",
+      "action": "Specify source crop, defect, parent, constrained region and desired change. Use a verified mask editor or propose manual intervention.",
+      "failure": "A strong portrait is regenerated to fix one missing catchlight, losing the likeness.",
+      "acceptance": "Assess exterior diff and local correction alongside style coherence."
+    },
+    {
+      "id": "ROUTE-06",
+      "lesson_ref": "AC-IV-156",
+      "problem": "Postprocess-induced defect",
+      "evidence": "Raw retains a white channel; threshold proof loses it. An authorized scoped binary correction is lower-risk than resampling.",
+      "action": "Compare raw and derived proof at the same region; test one relevant postprocess parameter or scoped deterministic repair.",
+      "failure": "A correct raw mouth loses its opening when global binary threshold is too aggressive.",
+      "acceptance": "Restore the intended white opening through refined proof; don't regenerate unnecessarily."
+    },
+    {
+      "id": "ROUTE-07",
+      "lesson_ref": "AC-IV-157",
+      "problem": "Mask alignment diagnosis",
+      "evidence": "Mask appears shifted in parent canvas; check source-to-parent crop transform before editing or modifying the text.",
+      "action": "Preview parent-aligned overlay and inspect mask bounds after actual preprocessing. Test a disposable fixture before editing significant art.",
+      "failure": "A request to change the eyebrow alters a cheek due to shifted crop coordinates.",
+      "acceptance": "Reject affected child, correct mapping and confirm protected region status."
+    },
+    {
+      "id": "ROUTE-08",
+      "lesson_ref": "AC-IV-158",
+      "problem": "Exterior diff as protection check",
+      "evidence": "Compare exterior diff before style ranking. Any unapproved exterior change invalidates this scoped candidate.",
+      "action": "Compare parent and child in same pixel space; report changed exterior pixels and inspect seams. Any tolerance must be explicit and approved.",
+      "failure": "A repair changes neighboring hat shape while scoring high on the eye.",
+      "acceptance": "Reject if authorized exterior constraint fails."
+    },
+    {
+      "id": "ROUTE-09",
+      "lesson_ref": "AC-IV-159",
+      "problem": "Lost small channels",
+      "evidence": "At target size, preserve white separation between actual lips and beard; do not erase semantic channels to make larger masses.",
+      "action": "Inspect smallest important white channels at final scale and compare with raw proof. Adjust only the responsible scoped refinement.",
+      "failure": "A beard becomes fused to upper lip after closing.",
+      "acceptance": "Retain channel continuity and identity, checking printable width and material constraints."
+    },
+    {
+      "id": "ROUTE-10",
+      "lesson_ref": "AC-IV-160",
+      "problem": "Disconnected black islands",
+      "evidence": "A tiny pupil and a tiny artifact speck share pixel count but not meaning. Classify each against source evidence.",
+      "action": "Classify islands against source inventory and region purpose. Remove only unimportant or physically unfeasible components with approval.",
+      "failure": "A cleanup deletes a pupil because it is smaller than the component threshold.",
+      "acceptance": "Inspect semantic significance and final output size before removal."
+    },
+    {
+      "id": "ROUTE-11",
+      "lesson_ref": "AC-IV-161",
+      "problem": "Overconnected masses",
+      "evidence": "Two dark sleeves merged into a single torso mass. Restore a source-supported separation only where needed.",
+      "action": "Locate critical boundary and compare source occlusion. Restore a controlled white gap or select a different tonal plan.",
+      "failure": "A dark coat and arm merge until the pose becomes unreadable.",
+      "acceptance": "Verify negative channel separates the intended forms without inventing outlines."
+    },
+    {
+      "id": "ROUTE-12",
+      "lesson_ref": "AC-IV-162",
+      "problem": "Excessive texture",
+      "evidence": "If raw shadow is already noisy, revise mark design; if threshold introduces specks, refine the proof instead.",
+      "action": "Check raw and style reference; locate regions where texture obscures shape and simplify only those within authorized scope.",
+      "failure": "Global smoothing removes defining wrinkles and fur markings.",
+      "acceptance": "Compare retained feature inventory and overall mark hierarchy."
+    },
+    {
+      "id": "ROUTE-13",
+      "lesson_ref": "AC-IV-163",
+      "problem": "Flat shape without depth",
+      "evidence": "Deep dark shadow covers the cheek and nose. Check actual light planes and reintroduce a source-supported white opening.",
+      "action": "Identify observed light direction and major dark/light groups. Propose more coherent tonal planes rather than spraying fine contours.",
+      "failure": "The artist gets a flat silhouette with no readable cheeks or material cues.",
+      "acceptance": "Verify that major volume cues reappear while silhouette remains aligned."
+    },
+    {
+      "id": "ROUTE-14",
+      "lesson_ref": "AC-IV-164",
+      "problem": "Wrong style with correct identity",
+      "evidence": "Candidate accurate but outline-only: verify adapter, then request connected planes and selective marks.",
+      "action": "Diagnose whether adapter is actually loaded, prompt conflicts with style or deterministic edge extraction was selected instead of artistic translation.",
+      "failure": "The Director accepts the candidate because faces are correct despite style mismatch.",
+      "acceptance": "Keep source fidelity high; require requested mark grammar before promotion."
+    },
+    {
+      "id": "ROUTE-15",
+      "lesson_ref": "AC-IV-165",
+      "problem": "Wrong identity with impressive style",
+      "evidence": "Candidate stunning but wrong identity: gate out before comparison; keep the previous proof.",
+      "action": "Flag identity mismatch, compare precise landmarks and either reject or request a local supported repair if narrow.",
+      "failure": "An elegant candidate replaces an asymmetrical mouth with a stock smile.",
+      "acceptance": "Hard-gate the affected identity; preserve other qualifying branches."
+    },
+    {
+      "id": "ROUTE-16",
+      "lesson_ref": "AC-IV-166",
+      "problem": "Reference subject leakage",
+      "evidence": "Style reference contains red scarf; source doesn't. Output has scarf. Mark leakage, inspect role binding and reject invented content.",
+      "action": "Compare inventories and actual conditioning roles; reduce unsupported crossover only through a verified mapping or revise prompt/reference choice.",
+      "failure": "A glass engraving acquires facial jewelry from a style portrait reference.",
+      "acceptance": "Reject added content unless artist explicitly requests it."
+    },
+    {
+      "id": "ROUTE-17",
+      "lesson_ref": "AC-IV-167",
+      "problem": "Expression drift",
+      "evidence": "Original asymmetric mouth corner is flattened in the child. Correct expression locally if a verified editor supports it.",
+      "action": "Compare three or more source-supported expression relationships; target the actual deviating feature rather than retouch the whole face.",
+      "failure": "The model makes a neutral person cheerful while preserving clothing.",
+      "acceptance": "Reject unwanted emotion change; use scoped facial correction if supported."
+    },
+    {
+      "id": "ROUTE-18",
+      "lesson_ref": "AC-IV-168",
+      "problem": "Pose and contact drift",
+      "evidence": "Observed fingers overlap glass rim. Candidate grip is detached. Correct contact relationship rather than beautify hands.",
+      "action": "Compare visible joint relationships, contact and occlusions. Isolate or reject drift before simplifying texture.",
+      "failure": "A cup appears floating because fingers no longer overlap its body.",
+      "acceptance": "Restore source-supported contact using a bounded editor or reject the candidate."
+    },
+    {
+      "id": "ROUTE-19",
+      "lesson_ref": "AC-IV-169",
+      "problem": "Missing or invented objects",
+      "evidence": "Original has two people and one glass; candidate has two people and two glasses. Reject unjustified count change.",
+      "action": "Compare each salient item in source versus output; classify missing, added, altered or uncertain. Route a specific correction.",
+      "failure": "A renderer adds a third ice cube or removes a distinct necklace.",
+      "acceptance": "Retain count and geometry when observed; never invent invisible objects."
+    },
+    {
+      "id": "ROUTE-20",
+      "lesson_ref": "AC-IV-170",
+      "problem": "Lettering failures",
+      "evidence": "Unreadable logo: preserve visible fragment or ask for evidence. Do not assert exact wording.",
+      "action": "Read source crop; if legibility is confirmed, preserve exact observed words and placement. If not, mark unknown and preserve visible strokes.",
+      "failure": "A \"Surf Fest\" glass displays \"Surf Feel\" after stylization.",
+      "acceptance": "Compare glyphs to verified source; refuse confident guesswork."
+    },
+    {
+      "id": "ROUTE-21",
+      "lesson_ref": "AC-IV-171",
+      "problem": "Transparency failures",
+      "evidence": "Rim vanished from isolated PNG but exists raw: inspect alpha and boundary segmentation, not generative prompt.",
+      "action": "Check raw silhouette, highlights, liquid boundary and ice; compare isolation mask and binary proof separately. Repair only the earliest defective stage.",
+      "failure": "Raw glass is faithful but segmentation removes transparent rim.",
+      "acceptance": "Route mask/boundary correction rather than changing the generator."
+    },
+    {
+      "id": "ROUTE-22",
+      "lesson_ref": "AC-IV-172",
+      "problem": "Seam and blending defects",
+      "evidence": "Local patch introduces gray seam. Check palette after authorized blending without changing unrelated areas.",
+      "action": "Inspect inside region, buffer and exterior at aligned scale. Use verified local compositing or controlled binary refinement if allowed.",
+      "failure": "Eye repair has a narrow gray halo in a binary proof.",
+      "acceptance": "Correct seam within scope, verify palette and preserve neighboring marks."
+    },
+    {
+      "id": "ROUTE-23",
+      "lesson_ref": "AC-IV-173",
+      "problem": "Comparing candidate families",
+      "evidence": "Candidate ledger: A best identity, B best style but wrong identity, C both pass. Only C eligible if all gates pass.",
+      "action": "First filter by hard gates, then compare style, readability, feature integrity, physical risk and cost using consistent criteria.",
+      "failure": "A late candidate replaces an earlier faithful version without comparison.",
+      "acceptance": "Present side-by-side qualifying choices and retain the current approved result."
+    },
+    {
+      "id": "ROUTE-24",
+      "lesson_ref": "AC-IV-174",
+      "problem": "Scoring versus gating",
+      "evidence": "Hard gates are logical filters, not weights. Ranking an invalid artifact against valid art is misleading.",
+      "action": "Report gate status as pass/fail/unknown independently, then ordinal style scores with evidence. Rank only eligible candidates.",
+      "failure": "A high score compensates for a missing subject in an average.",
+      "acceptance": "Make hard-gate failure ineligible and show the specific reason."
+    },
+    {
+      "id": "ROUTE-25",
+      "lesson_ref": "AC-IV-175",
+      "problem": "Confidence in critique",
+      "evidence": "Confidence ledger: source crop too dark to verify far eye. Mark unknown critical fact and seek evidence.",
+      "action": "Record region, evidence, severity, uncertainty, likely cause and next inspection. Ask for larger crop or artist review on ambiguous details.",
+      "failure": "Critic labels an occluded finger missing when it was never visible.",
+      "acceptance": "Mark uncertain and avoid unauthorized completion; gather evidence."
+    },
+    {
+      "id": "ROUTE-26",
+      "lesson_ref": "AC-IV-176",
+      "problem": "Bounded correction loops",
+      "evidence": "Set candidate count, deadline and memory budget via host. A repeated identical failure stops the loop.",
+      "action": "Set max candidate count, elapsed/resource bounds, allowed actions and stopping gates. Log outcomes and stop when no supported improvement remains.",
+      "failure": "The Director repeats identical requests until it happens to like an output.",
+      "acceptance": "Detect duplicate manifest/hypothesis; stop and ask artist or return best eligible proof."
+    },
+    {
+      "id": "ROUTE-27",
+      "lesson_ref": "AC-IV-177",
+      "problem": "One-defect correction planning",
+      "evidence": "Nose shape and print contrast fail in different stages. Correct nose before downstream proof adjustment.",
+      "action": "Prioritize critical identity and inventory defects, then style, then finishing; assign one bounded repair and verify it before next.",
+      "failure": "A multi-region repair changes expression while only attempting to improve sleeves.",
+      "acceptance": "Compare targeted and protected regions, preserving successful work."
+    },
+    {
+      "id": "ROUTE-28",
+      "lesson_ref": "AC-IV-178",
+      "problem": "Stop on successful proof",
+      "evidence": "Accepted desired style and checks pass. Return candidate; no unnecessary extra seeds.",
+      "action": "Compare current candidate to acceptance criteria and target dimensions. Present it for review and stop automatic mutation.",
+      "failure": "A high-quality stencil is repeatedly regenerated in pursuit of an unspecified perfect result.",
+      "acceptance": "Record stop reason and retain accepted version; offer optional experiments separately."
+    },
+    {
+      "id": "ROUTE-29",
+      "lesson_ref": "AC-IV-179",
+      "problem": "Stop on unavailable capability",
+      "evidence": "Unknown regional editor: stop dispatch; provide manual region instruction and preserve immutable proof.",
+      "action": "If regional editing is unverified, retain candidate and provide manual local instructions or request authorization for a verified deterministic repair.",
+      "failure": "The Director claims a named Makeup tool ran despite missing backend.",
+      "acceptance": "Report blocked/proposed state and show unchanged parent."
+    },
+    {
+      "id": "ROUTE-30",
+      "lesson_ref": "AC-IV-180",
+      "problem": "Handling an unsuccessful execution",
+      "evidence": "Old preview is not the failed job's output. Show actual state and prior artifact separately.",
+      "action": "Capture exact error class and observed facts; distinguish failed, blocked, cancelled and unknown. Preserve last successful candidate.",
+      "failure": "The UI displays a previous preview under a success badge after a new job failed.",
+      "acceptance": "Associate preview with its real revision and show new job failure honestly."
+    },
+    {
+      "id": "ROUTE-31",
+      "lesson_ref": "AC-IV-181",
+      "problem": "Rollback and branching",
+      "evidence": "Select old approved revision if authorized, retaining both branches; never rewrite the photo.",
+      "action": "Maintain immutable source and version lineage. Promote/rollback only through host-approved revision control with current-version checks.",
+      "failure": "The Director overwrites original image to restore an older proof.",
+      "acceptance": "Select authorized pointer or create a new authorized copy, not destructive rewriting."
+    },
+    {
+      "id": "ROUTE-32",
+      "lesson_ref": "AC-IV-182",
+      "problem": "Artist feedback as preference data",
+      "evidence": "Record preference with category, subject role, region and scope; current explicit request overrides unrelated memory.",
+      "action": "Store style, subject type, region, decision, evidence and scope as a structured local preference. Keep permission and factual evidence above preferences.",
+      "failure": "A preference for heavy shadows in one Noir project is imposed on Fine contour portraits.",
+      "acceptance": "Retrieve only relevant scoped preferences; allow correction and override."
+    },
+    {
+      "id": "ROUTE-33",
+      "lesson_ref": "AC-IV-183",
+      "problem": "Transfer-oriented review",
+      "evidence": "Export test: actual dimensions, mark polarity, orientation and material risk; art quality alone is insufficient.",
+      "action": "Inspect actual output dimensions, mirrored transfer if intended, and material test where needed. Keep proof and final export linked.",
+      "failure": "A beautiful source proof is printed backward or at unintended scale.",
+      "acceptance": "Check physical orientation/size and receive artist approval before irreversible fabrication."
+    },
+    {
+      "id": "ROUTE-34",
+      "lesson_ref": "AC-IV-184",
+      "problem": "Iterative direction final drill",
+      "evidence": "First fix source eye in raw, then adjust derived proof's mouth separation, checking each revision.",
+      "action": "Given a good raw portrait with one wrong eye and a threshold-closed lip, solve separately: scoped eye repair if supported, then lip refinement; keep all parents.",
+      "failure": "The Director globally regenerates both defects, loses approved silhouette and declares success.",
+      "acceptance": "Pass only if both corrections are verified, no protected changes occur and operations stay within authorization."
+    },
+    {
+      "id": "ROUTE-35",
+      "lesson_ref": "AC-IV-185",
+      "problem": "Acceptance handoff and proof record",
+      "evidence": "Qualifying technical outcome is ready for review; require explicit current approval for promotion and export.",
+      "action": "Prepare a result report with source and parent IDs, candidate ID, current gates, unresolved risks, receipt and next authorization needed. Let the artist choose promotion.",
+      "failure": "The Director labels a technically decoded proof as artist-approved and automatically exports it.",
+      "acceptance": "Check verified gate status and actual approval record separately before promotion or export."
+    }
+  ],
+  "classifier": [
+    "If raw correct but proof wrong: verified refinement",
+    "If raw wrong globally: justified generation branch if supported",
+    "If raw local defect and editor verified: scoped repair",
+    "If alpha removes feature: mask boundary review",
+    "If actual output invalid/stale: execution/provenance review",
+    "If export orientation or size only: deterministic export",
+    "If unavailable: report blocked and offer proposal"
+  ]
+}

@@ -1,0 +1,900 @@
+{
+  "version": "4.0",
+  "trees": [
+    {
+      "tree_id": "TREE-DENOISE",
+      "title": "Source departure",
+      "status": "proposed_advisory",
+      "root": "correct_stage",
+      "nodes": {
+        "correct_stage": {
+          "type": "observe",
+          "evidence_key": "correct_stage",
+          "question": "Defect exists in raw generation, not only proof",
+          "if_true": "verified",
+          "if_false": "route_stage",
+          "if_unknown": "inspect"
+        },
+        "verified": {
+          "type": "observe",
+          "evidence_key": "verified",
+          "question": "Actual source-departure control and domain verified",
+          "if_true": "drift",
+          "if_false": "unsupported",
+          "if_unknown": "unsupported"
+        },
+        "drift": {
+          "type": "observe",
+          "evidence_key": "drift",
+          "question": "Observed identity drift is excessive",
+          "if_true": "less",
+          "if_false": "weak",
+          "if_unknown": "inspect"
+        },
+        "weak": {
+          "type": "observe",
+          "evidence_key": "weak",
+          "question": "Source retained but style transformation too weak",
+          "if_true": "more",
+          "if_false": "inspect",
+          "if_unknown": "inspect"
+        },
+        "route_stage": {
+          "type": "recommendation_terminal",
+          "action": "Route to responsible postprocess stage.",
+          "dispatch": false
+        },
+        "inspect": {
+          "type": "recommendation_terminal",
+          "action": "Inspect raw and source; do not assume parameter cause.",
+          "dispatch": false
+        },
+        "unsupported": {
+          "type": "recommendation_terminal",
+          "action": "No invented denoise value; stop or verified alternative.",
+          "dispatch": false
+        },
+        "less": {
+          "type": "recommendation_terminal",
+          "action": "Try one supported lower departure relative to proven baseline; compare identity and style.",
+          "dispatch": false
+        },
+        "more": {
+          "type": "recommendation_terminal",
+          "action": "Try one supported higher departure relative to proven baseline; compare identity and style.",
+          "dispatch": false
+        }
+      }
+    },
+    {
+      "tree_id": "TREE-GUIDANCE",
+      "title": "Instruction adherence",
+      "status": "proposed_advisory",
+      "root": "mapped",
+      "nodes": {
+        "mapped": {
+          "type": "observe",
+          "evidence_key": "mapped",
+          "question": "Actual guidance implementation and binding verified",
+          "if_true": "conflict",
+          "if_false": "unsupported",
+          "if_unknown": "unsupported"
+        },
+        "conflict": {
+          "type": "observe",
+          "evidence_key": "conflict",
+          "question": "Prompt conflict, leakage or source binding defect found",
+          "if_true": "repair_prompt",
+          "if_false": "trial",
+          "if_unknown": "inspect"
+        },
+        "unsupported": {
+          "type": "recommendation_terminal",
+          "action": "Do not send arbitrary CFG or negative inputs.",
+          "dispatch": false
+        },
+        "repair_prompt": {
+          "type": "recommendation_terminal",
+          "action": "Fix the evidenced instruction/binding issue first.",
+          "dispatch": false
+        },
+        "trial": {
+          "type": "recommendation_terminal",
+          "action": "Change one supported guidance setting relative to baseline and compare.",
+          "dispatch": false
+        },
+        "inspect": {
+          "type": "recommendation_terminal",
+          "action": "Inspect binding and contradictory instructions.",
+          "dispatch": false
+        }
+      }
+    },
+    {
+      "tree_id": "TREE-ADAPTER",
+      "title": "Weak or excessive style",
+      "status": "proposed_advisory",
+      "root": "loaded",
+      "nodes": {
+        "loaded": {
+          "type": "observe",
+          "evidence_key": "loaded",
+          "question": "Compatible adapter loaded with receipt",
+          "if_true": "scale",
+          "if_false": "block",
+          "if_unknown": "block"
+        },
+        "scale": {
+          "type": "observe",
+          "evidence_key": "scale",
+          "question": "Actual adapter-scale parameter supported",
+          "if_true": "leakage",
+          "if_false": "fixed",
+          "if_unknown": "fixed"
+        },
+        "leakage": {
+          "type": "observe",
+          "evidence_key": "leakage",
+          "question": "Reference/adapter subject leakage appears",
+          "if_true": "reduce",
+          "if_false": "evaluate",
+          "if_unknown": "inspect"
+        },
+        "block": {
+          "type": "recommendation_terminal",
+          "action": "Report adapter unavailable/unknown; no download.",
+          "dispatch": false
+        },
+        "fixed": {
+          "type": "recommendation_terminal",
+          "action": "Use verified fixed adapter with concise compatible prompt; compare proof.",
+          "dispatch": false
+        },
+        "reduce": {
+          "type": "recommendation_terminal",
+          "action": "Trial reduced supported influence or revise reference roles; hard-gate identity.",
+          "dispatch": false
+        },
+        "evaluate": {
+          "type": "recommendation_terminal",
+          "action": "Test one baseline-relative scale change only if specific style deficit supports it.",
+          "dispatch": false
+        },
+        "inspect": {
+          "type": "recommendation_terminal",
+          "action": "Verify style and source inventory.",
+          "dispatch": false
+        }
+      }
+    },
+    {
+      "tree_id": "TREE-SEED",
+      "title": "Stochastic variation",
+      "status": "proposed_advisory",
+      "root": "binding",
+      "nodes": {
+        "binding": {
+          "type": "observe",
+          "evidence_key": "binding",
+          "question": "Inputs and actual workflow verified",
+          "if_true": "repeat",
+          "if_false": "fix",
+          "if_unknown": "fix"
+        },
+        "repeat": {
+          "type": "observe",
+          "evidence_key": "repeat",
+          "question": "Defect plausibly stochastic and new seed authorized",
+          "if_true": "budget",
+          "if_false": "fix",
+          "if_unknown": "fix"
+        },
+        "budget": {
+          "type": "observe",
+          "evidence_key": "budget",
+          "question": "Remaining approved candidate/resource budget",
+          "if_true": "new",
+          "if_false": "stop",
+          "if_unknown": "stop"
+        },
+        "new": {
+          "type": "recommendation_terminal",
+          "action": "Generate one verified alternative seed, hold other factors and retain prior proof.",
+          "dispatch": false
+        },
+        "stop": {
+          "type": "recommendation_terminal",
+          "action": "Stop; show best qualifying candidate and limitations.",
+          "dispatch": false
+        },
+        "fix": {
+          "type": "recommendation_terminal",
+          "action": "Diagnose actual cause; don't seed-search unsupported or repeatable structural defects.",
+          "dispatch": false
+        }
+      }
+    },
+    {
+      "tree_id": "TREE-RESOLUTION",
+      "title": "Representation and scale",
+      "status": "proposed_advisory",
+      "root": "geometry",
+      "nodes": {
+        "geometry": {
+          "type": "observe",
+          "evidence_key": "geometry",
+          "question": "Input mapping preserves protected aspect and crop",
+          "if_true": "representation",
+          "if_false": "mapping",
+          "if_unknown": "inspect"
+        },
+        "representation": {
+          "type": "observe",
+          "evidence_key": "representation",
+          "question": "Defect plausibly due to insufficient representation in raw",
+          "if_true": "fit",
+          "if_false": "stage",
+          "if_unknown": "inspect"
+        },
+        "fit": {
+          "type": "observe",
+          "evidence_key": "fit",
+          "question": "Verified higher dimensions fit observed resource budget",
+          "if_true": "trial",
+          "if_false": "regional",
+          "if_unknown": "regional"
+        },
+        "mapping": {
+          "type": "recommendation_terminal",
+          "action": "Repair approved crop/padding mapping.",
+          "dispatch": false
+        },
+        "stage": {
+          "type": "recommendation_terminal",
+          "action": "Inspect responsible non-resolution stage.",
+          "dispatch": false
+        },
+        "inspect": {
+          "type": "recommendation_terminal",
+          "action": "Compare source, actual model input and raw.",
+          "dispatch": false
+        },
+        "trial": {
+          "type": "recommendation_terminal",
+          "action": "Change supported dimensions alone and compare without inventing detail.",
+          "dispatch": false
+        },
+        "regional": {
+          "type": "recommendation_terminal",
+          "action": "Consider verified scoped edit or approved smaller result; no invented capability.",
+          "dispatch": false
+        }
+      }
+    },
+    {
+      "tree_id": "TREE-MASK",
+      "title": "Regional correction",
+      "status": "proposed_advisory",
+      "root": "local",
+      "nodes": {
+        "local": {
+          "type": "observe",
+          "evidence_key": "local",
+          "question": "Defect localized and scope authorized",
+          "if_true": "editor",
+          "if_false": "global",
+          "if_unknown": "inspect"
+        },
+        "editor": {
+          "type": "observe",
+          "evidence_key": "editor",
+          "question": "Verified editor, polarity and parent coordinate mapping",
+          "if_true": "overlay",
+          "if_false": "proposal",
+          "if_unknown": "proposal"
+        },
+        "overlay": {
+          "type": "observe",
+          "evidence_key": "overlay",
+          "question": "Mask overlay and protected border accepted",
+          "if_true": "run",
+          "if_false": "repair_mask",
+          "if_unknown": "repair_mask"
+        },
+        "run": {
+          "type": "recommendation_terminal",
+          "action": "Dispatch one authorized child; verify local fix and exterior.",
+          "dispatch": false
+        },
+        "repair_mask": {
+          "type": "recommendation_terminal",
+          "action": "Correct mask mapping or request review before dispatch.",
+          "dispatch": false
+        },
+        "proposal": {
+          "type": "recommendation_terminal",
+          "action": "Report unavailable/unknown and offer manual bounded proposal.",
+          "dispatch": false
+        },
+        "global": {
+          "type": "recommendation_terminal",
+          "action": "Assess earliest stage and potential authorized new branch.",
+          "dispatch": false
+        },
+        "inspect": {
+          "type": "recommendation_terminal",
+          "action": "Gather evidence for localization.",
+          "dispatch": false
+        }
+      }
+    },
+    {
+      "tree_id": "TREE-BINARY",
+      "title": "Proof refinement",
+      "status": "proposed_advisory",
+      "root": "raw",
+      "nodes": {
+        "raw": {
+          "type": "observe",
+          "evidence_key": "raw",
+          "question": "Important feature is correct in raw and absent/altered in proof",
+          "if_true": "control",
+          "if_false": "generation",
+          "if_unknown": "inspect"
+        },
+        "control": {
+          "type": "observe",
+          "evidence_key": "control",
+          "question": "Verified threshold or scoped binary control available",
+          "if_true": "trial",
+          "if_false": "proposal",
+          "if_unknown": "proposal"
+        },
+        "trial": {
+          "type": "recommendation_terminal",
+          "action": "Adjust one supported proof setting; verify important topology/palette and scale.",
+          "dispatch": false
+        },
+        "proposal": {
+          "type": "recommendation_terminal",
+          "action": "Describe manual or approved alternative without editing.",
+          "dispatch": false
+        },
+        "generation": {
+          "type": "recommendation_terminal",
+          "action": "Inspect raw generation or earlier source/geometry binding.",
+          "dispatch": false
+        },
+        "inspect": {
+          "type": "recommendation_terminal",
+          "action": "Align and compare raw versus proof.",
+          "dispatch": false
+        }
+      }
+    },
+    {
+      "tree_id": "TREE-MEMORY",
+      "title": "Resource preflight and OOM",
+      "status": "proposed_advisory",
+      "root": "headroom",
+      "nodes": {
+        "headroom": {
+          "type": "observe",
+          "evidence_key": "headroom",
+          "question": "Actual tested workload fits observed current headroom",
+          "if_true": "run",
+          "if_false": "alternative",
+          "if_unknown": "alternative"
+        },
+        "alternative": {
+          "type": "observe",
+          "evidence_key": "alternative",
+          "question": "Verified authorized lower-resource configuration exists",
+          "if_true": "changed",
+          "if_false": "blocked",
+          "if_unknown": "blocked"
+        },
+        "changed": {
+          "type": "observe",
+          "evidence_key": "changed",
+          "question": "Revised resource or workload conditions documented",
+          "if_true": "run",
+          "if_false": "blocked",
+          "if_unknown": "blocked"
+        },
+        "run": {
+          "type": "recommendation_terminal",
+          "action": "Execute only scoped verified job; observe memory and terminal receipt.",
+          "dispatch": false
+        },
+        "blocked": {
+          "type": "recommendation_terminal",
+          "action": "Report resource limitation and retain parent; avoid repeated identical attempts.",
+          "dispatch": false
+        }
+      }
+    },
+    {
+      "tree_id": "TREE-REPRO",
+      "title": "Controlled trial",
+      "status": "proposed_advisory",
+      "root": "manifest",
+      "nodes": {
+        "manifest": {
+          "type": "observe",
+          "evidence_key": "manifest",
+          "question": "Exact inputs, model, graph and effective controls recorded",
+          "if_true": "one",
+          "if_false": "record",
+          "if_unknown": "record"
+        },
+        "one": {
+          "type": "observe",
+          "evidence_key": "one",
+          "question": "Only intended factor changed (or deviations recorded)",
+          "if_true": "measure",
+          "if_false": "confound",
+          "if_unknown": "confound"
+        },
+        "record": {
+          "type": "recommendation_terminal",
+          "action": "Complete manifest or report unknown evidence.",
+          "dispatch": false
+        },
+        "measure": {
+          "type": "recommendation_terminal",
+          "action": "Apply same acceptance gates, compare quality and costs.",
+          "dispatch": false
+        },
+        "confound": {
+          "type": "recommendation_terminal",
+          "action": "Report exploratory difference only; rerun matched if budget permits.",
+          "dispatch": false
+        }
+      }
+    },
+    {
+      "tree_id": "TREE-STEPS",
+      "title": "Sampling schedule",
+      "status": "proposed_advisory",
+      "root": "supported",
+      "nodes": {
+        "supported": {
+          "type": "observe",
+          "evidence_key": "supported",
+          "question": "Actual sampler, scheduler, step control and valid pairing verified",
+          "if_true": "defect",
+          "if_false": "unsupported",
+          "if_unknown": "unsupported"
+        },
+        "defect": {
+          "type": "observe",
+          "evidence_key": "defect",
+          "question": "Raw defect plausibly tied to sampling resolution rather than conditioning or proof",
+          "if_true": "trial",
+          "if_false": "route",
+          "if_unknown": "route"
+        },
+        "trial": {
+          "type": "recommendation_terminal",
+          "action": "Test one accepted step/scheduler change at fixed other conditions; record requested/effective steps.",
+          "dispatch": false
+        },
+        "route": {
+          "type": "recommendation_terminal",
+          "action": "Diagnose responsible binding or proof stage.",
+          "dispatch": false
+        },
+        "unsupported": {
+          "type": "recommendation_terminal",
+          "action": "Do not invent scheduler or steps.",
+          "dispatch": false
+        }
+      }
+    },
+    {
+      "tree_id": "TREE-POLARITY",
+      "title": "Output orientation and mark mapping",
+      "status": "proposed_advisory",
+      "root": "known",
+      "nodes": {
+        "known": {
+          "type": "observe",
+          "evidence_key": "known",
+          "question": "Artist-approved intended mark polarity and transfer orientation known",
+          "if_true": "det",
+          "if_false": "clarify",
+          "if_unknown": "clarify"
+        },
+        "det": {
+          "type": "observe",
+          "evidence_key": "det",
+          "question": "Verified exact transform and output mapping available",
+          "if_true": "proof",
+          "if_false": "proposal",
+          "if_unknown": "proposal"
+        },
+        "proof": {
+          "type": "recommendation_terminal",
+          "action": "Create candidate via deterministic mapping and verify true dimensions/orientation/palette.",
+          "dispatch": false
+        },
+        "clarify": {
+          "type": "recommendation_terminal",
+          "action": "Ask artist before irreversible or consequential export.",
+          "dispatch": false
+        },
+        "proposal": {
+          "type": "recommendation_terminal",
+          "action": "Return safe written procedure, not execution.",
+          "dispatch": false
+        }
+      }
+    },
+    {
+      "tree_id": "TREE-STOP",
+      "title": "Correction loop decision",
+      "status": "proposed_advisory",
+      "root": "pass",
+      "nodes": {
+        "pass": {
+          "type": "observe",
+          "evidence_key": "pass",
+          "question": "All applicable acceptance gates pass",
+          "if_true": "review",
+          "if_false": "budget",
+          "if_unknown": "budget"
+        },
+        "budget": {
+          "type": "observe",
+          "evidence_key": "budget",
+          "question": "Authorized resources and candidate budget remain",
+          "if_true": "hypothesis",
+          "if_false": "stop",
+          "if_unknown": "stop"
+        },
+        "hypothesis": {
+          "type": "observe",
+          "evidence_key": "hypothesis",
+          "question": "A new supported correction hypothesis or resolved transient cause exists",
+          "if_true": "retry",
+          "if_false": "stop",
+          "if_unknown": "stop"
+        },
+        "review": {
+          "type": "recommendation_terminal",
+          "action": "Return candidate for artist approval; stop automatic edits.",
+          "dispatch": false
+        },
+        "retry": {
+          "type": "recommendation_terminal",
+          "action": "Produce one authorized candidate and evaluate again.",
+          "dispatch": false
+        },
+        "stop": {
+          "type": "recommendation_terminal",
+          "action": "Return last approved artifact and honest unresolved issues.",
+          "dispatch": false
+        }
+      }
+    }
+  ],
+  "evaluation": "Resolve observed evidence booleans using trusted host evidence or artist review. Unknown follows if_unknown. Terminal is recommendation only; never execute from tree text. Validate actual scope/capability separately.",
+  "parameter_lessons": [
+    {
+      "lesson_ref": "AC-IV-081",
+      "title": "Parameter names are contracts",
+      "principle": "A parameter has meaning only in the actual execution interface. Similar names across engines may map to distinct algorithms or be ignored.",
+      "decision": "Inspect the installed workflow graph and input schema. Record type, accepted domain, default, applicability, mapping and provenance before using a setting.",
+      "diagnostic": "A wrapper displays \"strength\" even though its graph does not consume the field.",
+      "verification": "Check submitted value and actual bound value, then test an observable effect if practical.",
+      "illustrative_trial": "Preflight table: field supplied | actual input | accepted domain | effective value. Leave unknowns explicit; do not estimate them."
+    },
+    {
+      "lesson_ref": "AC-IV-082",
+      "title": "Denoising as departure from source",
+      "principle": "In image-conditioned denoising workflows, strength may control noise or traversed steps; increased departure can improve transformation but weaken fidelity. Exact semantics vary.",
+      "decision": "Start from a previously verified source-preserving fixture. Change strength alone within the accepted local range when the output is too close to the photo.",
+      "diagnostic": "A large jump yields stylish shadows but replaces eyes and objects.",
+      "verification": "Compare landmarks, inventory and style, recording actual effective steps if exposed.",
+      "illustrative_trial": "Baseline A uses verified departure d; B uses one allowed alternative d'. Keep source, seed policy and graph fixed; measure landmarks and style."
+    },
+    {
+      "lesson_ref": "AC-IV-083",
+      "title": "Too little denoising",
+      "principle": "When conditioning overwhelms change, the result may retain photo texture, grayscale or ineffective contour organization. This is a hypothesis, not a diagnosis from appearance alone.",
+      "decision": "Inspect raw output and compare the submitted/effective strength; test a small permitted increase if the source is properly bound and style insufficient.",
+      "diagnostic": "The actual strength is unchanged because an inactive UI control was adjusted.",
+      "verification": "Require a verified parameter delta and matched proof showing the revised effect.",
+      "illustrative_trial": "If input mapped correctly, A produces photo-like texture. B changes only verified strength. Stop if geometry drifts or the field is ignored."
+    },
+    {
+      "lesson_ref": "AC-IV-084",
+      "title": "Excessive denoising",
+      "principle": "Large effective departure may allow replacement of source features, background and pose. A new result can look attractive yet fail identity.",
+      "decision": "Check aligned landmarks and new objects; try a lower supported effective departure, or a localized edit on the successful parent.",
+      "diagnostic": "More prompt constraints are appended while the model continues drifting.",
+      "verification": "Keep candidate versions and prioritize structural gates over attractive rendering.",
+      "illustrative_trial": "Compare aligned nose, eye and hat silhouette against source after lowering only the observed departure control; no universal numeric recommendation."
+    },
+    {
+      "lesson_ref": "AC-IV-085",
+      "title": "Guidance and conditioning",
+      "principle": "Guidance can influence the relationship between model output and conditioning. Implementations may be classifier-free, distilled, embedded or unavailable.",
+      "decision": "Read the local interface before selecting or comparing guidance values. Use a known good setting and a single-variable test for a specific symptom.",
+      "diagnostic": "A value copied from an unrelated model causes distorted texture or no effect.",
+      "verification": "Log actual setting, prompt binding and quality difference.",
+      "illustrative_trial": "Record guidance mechanism, verified range and whether text conditioning really reaches it. Test relative to proven baseline, not model-family lore."
+    },
+    {
+      "lesson_ref": "AC-IV-086",
+      "title": "Classifier-free guidance",
+      "principle": "Classic CFG combines conditional and unconditional estimates; increasing influence can improve condition adherence or introduce artifacts. Different pipelines may use different mechanisms.",
+      "decision": "Verify whether the workflow actually computes CFG and whether its unconditional or negative input is active. Test within documented local bounds.",
+      "diagnostic": "A purported CFG adjustment has no effect because only distilled guidance is used.",
+      "verification": "Treat inactive settings as unsupported rather than claiming an optimal number.",
+      "illustrative_trial": "Do not simulate CFG by writing a label. For a real CFG path, compare actual supported conditional/unconditional settings and the same prompt."
+    },
+    {
+      "lesson_ref": "AC-IV-087",
+      "title": "FLUX guidance distinctions",
+      "principle": "Some documented FLUX interfaces expose different guidance-related arguments; support varies by variant and backend. A name in external documentation is not a local promise.",
+      "decision": "Distinguish actual guidance input, true CFG if implemented, and negative text conditioning. Record separately and never map them by name alone.",
+      "diagnostic": "A negative prompt is supplied to a path that never performs the corresponding guidance.",
+      "verification": "Mark capability unknown or unsupported until an actual local test verifies it.",
+      "illustrative_trial": "Schema example: guidance-related field A verified; negative field B unknown. Omit B and avoid claiming negative conditioning."
+    },
+    {
+      "lesson_ref": "AC-IV-088",
+      "title": "Under-guided or over-guided diagnosis",
+      "principle": "Instruction nonadherence can arise from poor source binding, unsupported conditioning, competing words or parameter settings. Visual defects rarely prove a unique cause.",
+      "decision": "Check bindings and contradictions first, then compare a matched guidance experiment if support is known.",
+      "diagnostic": "The Director changes guidance for an invented hat caused by a style-reference content leak.",
+      "verification": "Use evidence of the failure mechanism and compare actual outcomes.",
+      "illustrative_trial": "Decision order: verify source and reference bindings; inspect prompt contradictions; only then test known guidance if plausible."
+    },
+    {
+      "lesson_ref": "AC-IV-089",
+      "title": "Seeds and random state",
+      "principle": "A seed initializes an RNG; reproducibility also depends on workflow, software, model weights, device, scheduler and state. Reusing a seed alone is insufficient.",
+      "decision": "Record seed plus exact model, adapter, graph, dimensions, input IDs, sampler, precision and version. Use matched seeds for comparisons when supported.",
+      "diagnostic": "A repeat produces different output because the workflow changed.",
+      "verification": "Report that conditions differ or nondeterminism remains; never claim identical pixels without checking.",
+      "illustrative_trial": "Manifest: seed, fixed source ID, graph fingerprint, adapter ID, resolution, scheduler, actual environment. Same seed with different graph isn't matched."
+    },
+    {
+      "lesson_ref": "AC-IV-090",
+      "title": "Seed exploration",
+      "principle": "Changing seed explores a different sample without changing intended instruction. It can address stochastic composition failures but does not repair an unsupported capability.",
+      "decision": "Use a small artist-approved seed budget after verifying prompt and source bindings. Compare the new candidate to the best retained proof.",
+      "diagnostic": "Unlimited seed searching consumes VRAM and time while the same defect recurs.",
+      "verification": "End when budget is exhausted or no new hypothesis remains.",
+      "illustrative_trial": "One additional authorized seed only; compare with prior proof. If the same missing glass reappears, inspect binding instead of searching endlessly."
+    },
+    {
+      "lesson_ref": "AC-IV-091",
+      "title": "Sampling steps",
+      "principle": "Steps influence how a particular scheduler traverses the generative process. More is not universally better and may increase time or oversharpen specific outputs.",
+      "decision": "Use a tested baseline, then vary steps alone within the actual permitted domain when the raw output appears insufficiently resolved.",
+      "diagnostic": "A workflow's effective steps differ from the displayed request due to strength or scheduler behavior.",
+      "verification": "Record requested and effective steps where available; compare quality/time tradeoff.",
+      "illustrative_trial": "Trial A/B: a documented alternative step count, all other factors fixed. Record actual duration and raw plane quality; stop if no benefit."
+    },
+    {
+      "lesson_ref": "AC-IV-092",
+      "title": "Samplers and schedulers",
+      "principle": "A sampler and schedule determine the sequence and integration of denoising or flow steps. Compatibility is model- and implementation-dependent.",
+      "decision": "Discover available options and supported pairing. Keep step count and other settings matched for a sampler comparison where the workflow permits.",
+      "diagnostic": "A sampler selected from another model's tutorial is missing locally.",
+      "verification": "Stay with verified options; reject unsupported names.",
+      "illustrative_trial": "One supported sampler/schedule pairing versus another with matched controls. Reject incompatible combinations before dispatch."
+    },
+    {
+      "lesson_ref": "AC-IV-093",
+      "title": "Resolution and latent dimensions",
+      "principle": "Changing image size changes compute cost and how features are represented. Some workflows require dimensions aligned to model constraints.",
+      "decision": "Read real accepted dimensions; preserve the source aspect ratio through approved padding or crop, not arbitrary stretch.",
+      "diagnostic": "A requested square causes horizontal compression of a face.",
+      "verification": "Record source-to-model transform and verify geometry in decoded output.",
+      "illustrative_trial": "Use source-to-canvas transform M; candidate coordinate evidence must be interpreted through M. Never stretch to meet a square constraint."
+    },
+    {
+      "lesson_ref": "AC-IV-094",
+      "title": "Small faces at generation scale",
+      "principle": "A distant face may occupy too few pixels for reliable identity. Larger global resolution may be unaffordable or insufficient.",
+      "decision": "Evaluate face size in the raw candidate; if a local edit engine is verified, make an aligned regional candidate with appropriate context and scoped merge.",
+      "diagnostic": "Upscaling a tiny inaccurate eye appears sharper without restoring likeness.",
+      "verification": "Compare local evidence at original scale and final print scale; do not claim new facts.",
+      "illustrative_trial": "Measure face region pixel dimensions in raw; if too little information, consider verified regional editing rather than fabricated enlarged details."
+    },
+    {
+      "lesson_ref": "AC-IV-095",
+      "title": "Adapter strength",
+      "principle": "Adapter scaling changes the contribution of an installed adaptation in implementations that expose such control. Values may not share semantics across engines.",
+      "decision": "Verify the specific scale binding; compare a modest tested change against an adapter-on baseline if style is weak or excessive.",
+      "diagnostic": "Increasing scale intensifies learned subject leakage or reduces adherence to source.",
+      "verification": "Evaluate style characteristics separately from identity and source inventory.",
+      "illustrative_trial": "Change one verified adapter scale; inspect source count and style leakage. Keep exact adapter identity and actual effective scale recorded."
+    },
+    {
+      "lesson_ref": "AC-IV-096",
+      "title": "Multiple adapters",
+      "principle": "Combining adapters may introduce interacting style or identity tendencies. Some engines support mixing, some don't, and combinations require compatibility evidence.",
+      "decision": "Prefer one approved adapter for a given style. If mixing is supported and authorized, isolate the contribution of each using matched trials.",
+      "diagnostic": "Two style adapters produce conflicting engraving grammar or unexpected motifs.",
+      "verification": "Record each adapter identity and scale; reject unsupported combinations.",
+      "illustrative_trial": "Compare independently supported adapters before any authorized mixing. Never assume linear combination or compatibility from filenames."
+    },
+    {
+      "lesson_ref": "AC-IV-097",
+      "title": "Reference conditioning strength",
+      "principle": "Where a workflow exposes reference influence, stronger conditioning can transfer content along with style. The accepted range and input roles are implementation-specific.",
+      "decision": "Use source conditioning for geometry and separate style reference only if supported. Reduce verified reference influence if copied props appear.",
+      "diagnostic": "A face takes the reference subject's nose instead of the source's.",
+      "verification": "Compare source and reference inventories and verify actual role mapping.",
+      "illustrative_trial": "Reference role audit: source lacks hat, reference has hat, output has hat. Recheck binding before testing reference strength."
+    },
+    {
+      "lesson_ref": "AC-IV-098",
+      "title": "Structural control weight",
+      "principle": "A compatible control may constrain edges, pose or depth. Too much influence may preserve irrelevant texture; too little may permit structural drift.",
+      "decision": "Inspect the control map before tuning its supported influence. Trial one change using the same map and source.",
+      "diagnostic": "A noisy edge map produces distracting hair scratches throughout the proof.",
+      "verification": "Correct or reject the map first; then compare source fidelity and hierarchy.",
+      "illustrative_trial": "Control overlay: edge hint includes background clutter; meaningful silhouette remains. Reject the guide or reduce only actual supported influence."
+    },
+    {
+      "lesson_ref": "AC-IV-099",
+      "title": "Mask extent and feathering",
+      "principle": "A mask margin affects context and blending; feathering softens transitions but may alter protected pixels or introduce grayscale. Exact semantics depend on the editor.",
+      "decision": "Review polarity, coordinates and actual blend behavior. Choose only the smallest permitted mask with enough anatomical context.",
+      "diagnostic": "A softened seam changes adjacent text outside the approved region.",
+      "verification": "Diff against immutable parent and validate pixel palette independently.",
+      "illustrative_trial": "Preview intended mask; check transform and polarity; compare exact exterior pixels or explicitly approved tolerance after the child returns."
+    },
+    {
+      "lesson_ref": "AC-IV-100",
+      "title": "Preprocessing and parameter confounds",
+      "principle": "Resize, crop, orientation, color conversion and normalization may alter the effective input before model parameters act.",
+      "decision": "Capture the actual model input or a verified preview along with the source mapping. Keep preprocessing fixed during experiments.",
+      "diagnostic": "A strength trial also changes aspect mapping, invalidating causal inference.",
+      "verification": "Compare the run manifests and isolate the intended change.",
+      "illustrative_trial": "Inspect the actual model input under matched resize and normalization; if a transform differs, call the trial exploratory."
+    },
+    {
+      "lesson_ref": "AC-IV-101",
+      "title": "Raw output versus postprocess",
+      "principle": "Generation settings affect the raw candidate, while threshold, trim, alpha or morphological settings affect derived proofs. Separate these boundaries.",
+      "decision": "Save immutable raw output and downstream proof lineage; test postprocessing alone when the raw image is already correct.",
+      "diagnostic": "The Director increases model guidance to fix a highlight removed by thresholding.",
+      "verification": "Compare raw-to-proof region and adjust the responsible stage only.",
+      "illustrative_trial": "Locate earliest artifact where a lip channel disappears: source, raw, derived proof or export. Repair that stage."
+    },
+    {
+      "lesson_ref": "AC-IV-102",
+      "title": "Threshold tuning",
+      "principle": "Threshold determines how intensities become foreground or background. A global threshold may split shadows or erase fine white features.",
+      "decision": "On a duplicate raw candidate, sweep a small documented set of permitted thresholds while retaining identical geometry. Inspect the printed scale.",
+      "diagnostic": "A threshold that improves background makes both pupils vanish.",
+      "verification": "Choose by regional gates and feature continuity, not black coverage alone.",
+      "illustrative_trial": "Threshold trial: A preserves highlights but grey debris remains; B removes debris but closes mouth. Neither passes if hard gates fail."
+    },
+    {
+      "lesson_ref": "AC-IV-103",
+      "title": "Morphology kernel dimensions",
+      "principle": "A pixel kernel has a physical effect that changes with resolution and polarity. A fixed number of pixels is not a universal engraving setting.",
+      "decision": "Estimate the intended feature width from pixel-to-mm mapping; test minimal scoped morphology with verified polarity.",
+      "diagnostic": "Dilation closes a white channel separating lips and beard.",
+      "verification": "Compare topology and smallest retained features across candidate proofs.",
+      "illustrative_trial": "Kernel effect relative to print scale changes when resolution changes. Record polarity and kernel dimensions before comparing proof."
+    },
+    {
+      "lesson_ref": "AC-IV-104",
+      "title": "Output polarity",
+      "principle": "A black shape may represent engraved material or unengraved area depending on process, preview and transfer technique. Invert only as an explicit mapping.",
+      "decision": "Record which color corresponds to intended action and confirm the transfer orientation. Use an exact deterministic invert when needed.",
+      "diagnostic": "The artist etches the opposite region because preview polarity was ambiguous.",
+      "verification": "Show labeled preview and compare expected physical effect; obtain confirmation.",
+      "illustrative_trial": "Use labelled before/after previews for inversion. Confirm material mark mapping instead of assuming black always means engraved."
+    },
+    {
+      "lesson_ref": "AC-IV-105",
+      "title": "Precision and quantization",
+      "principle": "Lower precision or quantized weights may reduce memory but can change compatibility, speed or output. Some operations require higher precision or specific backends.",
+      "decision": "Select only an already installed compatible precision variant. Compare quality and measured resource use on a held fixture.",
+      "diagnostic": "A quantized variant loads but produces error or altered fine details.",
+      "verification": "Require successful decode and acceptance gates, not memory savings alone.",
+      "illustrative_trial": "Compare existing compatible precision variants only, at matched conditions. Log output validity, feature fidelity and memory observation."
+    },
+    {
+      "lesson_ref": "AC-IV-106",
+      "title": "VRAM preflight",
+      "principle": "Reported GPU capacity is not free memory. Live allocations, cached reservations, display usage and other applications matter.",
+      "decision": "Record available/headroom evidence using host-approved diagnostics. Test modest supported resolution and sequential loading where verified.",
+      "diagnostic": "A model is launched based on the full 6 GB capacity while another uses most of it.",
+      "verification": "Block or reduce work using authorized alternatives; preserve current artwork.",
+      "illustrative_trial": "Live preflight result: unavailable headroom for chosen graph. Queue no render until an authorized feasible route exists."
+    },
+    {
+      "lesson_ref": "AC-IV-107",
+      "title": "PyTorch cached versus allocated",
+      "principle": "PyTorch tracks memory allocated for tensors and memory reserved by its caching allocator. Clearing unused cache does not release live tensors.",
+      "decision": "Inspect available diagnostics and unload inactive components only through supported operations. Do not kill unrelated processes or delete files.",
+      "diagnostic": "The Director claims clearing cache frees all occupied VRAM.",
+      "verification": "Record memory observations before and after and only claim measured changes.",
+      "illustrative_trial": "Example report separates allocated and reserved memory. No claim that cache clearing frees active component tensors."
+    },
+    {
+      "lesson_ref": "AC-IV-108",
+      "title": "OOM recovery",
+      "principle": "An out-of-memory error indicates a resource failure, not an artistic defect. Repeating the same invocation without changing conditions may repeat failure.",
+      "decision": "Stop the failed job, keep parent, collect the observed error. Use a verified lower-memory mode, smaller approved resolution or serialized processing if available.",
+      "diagnostic": "The Director loops on the failed run and fills the queue.",
+      "verification": "Require resource preflight and a revised plan before retry; mark blocked if unavailable.",
+      "illustrative_trial": "After OOM, a revised smaller approved canvas may be tested only if actual graph accepts it and resource preflight succeeds."
+    },
+    {
+      "lesson_ref": "AC-IV-109",
+      "title": "CPU alternatives",
+      "principle": "CPU processing may be suitable for deterministic operations or supported small models but can be much slower for generators. CPU availability doesn't imply all operations work.",
+      "decision": "Check whether the actual engine supports the CPU path and test with a bounded fixture. Explain time/quality differences before substitution.",
+      "diagnostic": "A CPU fallback silently runs for hours when the user wanted a quick proof.",
+      "verification": "Report provider and resource budget; allow cancellation.",
+      "illustrative_trial": "CPU candidate: measure actual fixture runtime rather than promising acceleration from an available provider name."
+    },
+    {
+      "lesson_ref": "AC-IV-110",
+      "title": "Batching alternatives",
+      "principle": "Generating many candidates concurrently increases memory pressure and review burden. Sequential candidate generation can preserve controlled comparison and user choice.",
+      "decision": "Limit count to artist budget; retain each receipt and result, and generate one candidate at a time if verified memory limits favor it.",
+      "diagnostic": "A batch of eight exhausts memory although single-run proofs succeed.",
+      "verification": "Log completed and failed candidates separately; never discard prior approved art.",
+      "illustrative_trial": "Three sequential alternatives under budget preserve candidate lineage; abort remaining trials when the gate-passing desired result is achieved."
+    },
+    {
+      "lesson_ref": "AC-IV-111",
+      "title": "Baseline selection",
+      "principle": "A good starting configuration is a proven local baseline for the task class and style, not a universal value memorized from a tutorial.",
+      "decision": "Select a manifest with same engine, compatible model, adapter, workflow and task. If no baseline exists, run a small authorized calibration fixture.",
+      "diagnostic": "A portrait baseline is copied to a regional mask editor with different parameters.",
+      "verification": "Check semantic compatibility and actual accepted domain first.",
+      "illustrative_trial": "Baseline record must match operation and version. If missing, mark uncalibrated, use approved small tests, and store observed outcomes."
+    },
+    {
+      "lesson_ref": "AC-IV-112",
+      "title": "One variable at a time",
+      "principle": "Controlled comparisons need consistent source, workflow, parameters, preprocessing and evaluation. Change only one intended factor, and record unintended deviations.",
+      "decision": "Compare baseline and variant with same seed policy, resolution and input. Use identical criteria; keep both candidate IDs.",
+      "diagnostic": "A trial changes denoise and guidance simultaneously and attributes improvement to guidance.",
+      "verification": "Treat it as a multi-factor exploratory result, not a causal test.",
+      "illustrative_trial": "Matched manifest diff isolates only one altered setting; if source or graph differs, attribution is invalid."
+    },
+    {
+      "lesson_ref": "AC-IV-113",
+      "title": "Measurement beyond appearance",
+      "principle": "Quality, duration, memory, artifact size and failure status are distinct measurements. A visually strong result may not be reliable or affordable.",
+      "decision": "Record gates first, then style score, runtime and observed peak memory for qualifying candidates. Use comparable conditions.",
+      "diagnostic": "A fast but distorted portrait is ranked above a faithful slower version.",
+      "verification": "Reject failed hard gates before considering efficiency.",
+      "illustrative_trial": "Comparison table: all candidates fail identity except B. Only after B passes remaining gates consider cost and style rank."
+    },
+    {
+      "lesson_ref": "AC-IV-114",
+      "title": "Reproducibility records",
+      "principle": "A run manifest needs immutable input IDs, parameter provenance, engine versions, graph, adapter, seed, device, output and receipt. Missing evidence must remain visible.",
+      "decision": "Record known and unknown fields separately. Compare artifact hashes for exact repeatability and use regional review for meaningful differences.",
+      "diagnostic": "A filename is reused for a different model weight and the comparison is mislabeled.",
+      "verification": "Use actual identity or checksum where accessible; keep original artifacts read-only.",
+      "illustrative_trial": "Repeat proof: compare actual artifact hashes for exact reproducibility; if they differ, document variation and evaluate semantic differences."
+    },
+    {
+      "lesson_ref": "AC-IV-115",
+      "title": "Parameter decision examination",
+      "principle": "Parametric control is a scientific discipline: choose a symptom, formulate a plausible cause, verify the relevant controls, change one and inspect outcomes.",
+      "decision": "Given weak Icon style with intact identity and grey texture, inspect raw, verify adapter load, and test either confirmed adapter influence or downstream binary treatment depending on evidence.",
+      "diagnostic": "The Director recommends exact universal settings with no capability evidence.",
+      "verification": "Pass when plan includes relevant control, tested domain, comparison metrics, resource budget and stopping criteria.",
+      "illustrative_trial": "Review exercise: proposed control, observed binding, authorized domain, isolated trial, gate comparison, resource budget, stop outcome."
+    }
+  ]
+}
