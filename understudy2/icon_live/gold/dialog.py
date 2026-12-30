@@ -198,5 +198,9 @@ class IconDialog(PreviousDialog):
         if self.raw is None:raise ValueError("Generate a stencil first.")
         im=self.original_take if self.bypass.isChecked() and self.original_take is not None else self.raw
         if not self.binary.isChecked():return im.copy()
+        if not self.bypass.isChecked() and (self.record or {}).get("direction33_proof"):
+            from .direction33 import approved_proof
+            chosen=approved_proof(self.record,im,self.threshold.value(),self.ink_mode.currentText(),self.face_detail23.value())
+            if chosen is not None:return chosen
         from .finish20 import render
         return render(im,self.threshold.value(),self.ink_mode.currentText(),(self.record or {}).get("settings",{}).get("portrait",False),record=self.record,face_detail=self.face_detail23.value())

@@ -1,0 +1,38 @@
+[
+  {
+    "path": "understudy2\\icon_live\\gold\\director341.py",
+    "backup": "0.bak",
+    "before": null,
+    "after": "d7a84ff91747ee5a2cd0e0bf14d90c071793d00d4b810d0193302fb93ed3f26d"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\proofs341.py",
+    "backup": "1.bak",
+    "before": null,
+    "after": "9fe54b1e68d53580f691ffae61aed6ea66a613439bb02533b33cb532eb85a29c"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\director343.py",
+    "backup": "2.bak",
+    "before": null,
+    "after": "f5b1e40360d8b8ddafc9ed1fa711675446d2ca931537e87c475bdd3c88850ea7"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\director342.py",
+    "backup": "3.bak",
+    "before": null,
+    "after": "465c3725af30d708043fa93fc774084d4f7a51ed1b003dfc46ab6d1b1225d31c"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\layout26.py",
+    "backup": "4.bak",
+    "before": "5bf7deaf67e63345d82d622888bf81cc91bb778407b0c9859b8210c699d2ca9b",
+    "after": "faedf87f1f0ea0d11f7ef89c7cd0e4a6dd6898ff00122837906001ed86c72863"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\director343_ui.py",
+    "backup": "5.bak",
+    "before": null,
+    "after": "6bddb55619c9005596e20771c5f052e0c8d2a4163f99b1f3e74cae91f32636ea"
+  }
+]

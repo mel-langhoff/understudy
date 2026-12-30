@@ -1,0 +1,20 @@
+[
+  {
+    "path": "understudy2\\icon_live\\gold\\layout26.py",
+    "backup": "0.bak",
+    "before": "aad9f64b4fdd6d3ede43d3e89ca93ad79b9ab21ab076e10ddb0b8cc1d42a7795",
+    "after": "1dce9c8f867f5b53c20e0205850b423a058a85408cab76f8099d099ab5249012"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\direction30.py",
+    "backup": "1.bak",
+    "before": null,
+    "after": "768ffa1b08f30f15478bc9ff8f8afa8bf051a0dddd5d8b4c882a51ea9ab60c9c"
+  },
+  {
+    "path": "understudy2\\icon_live\\gold\\direction30_ui.py",
+    "backup": "2.bak",
+    "before": null,
+    "after": "c60c8fe8270cb81a1ae226f32fd00024c7e59175720501a79ccd0441e68cf561"
+  }
+]
