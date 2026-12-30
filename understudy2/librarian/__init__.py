@@ -1,4 +1,4 @@
-"""Local textbook discovery, indexing and explicitly curated educational advice."""
+"""Local textbook discovery, automatic indexing and opt-out reference retrieval."""
 from __future__ import annotations
 import contextlib, hashlib, json, logging, re, sqlite3
 from pathlib import Path
@@ -26,8 +26,14 @@ def db(backstage):
         CREATE INDEX IF NOT EXISTS idx_chunks_book ON chunks(book_id);
         CREATE TABLE IF NOT EXISTS events(id INTEGER PRIMARY KEY,created TEXT DEFAULT CURRENT_TIMESTAMP,stage TEXT NOT NULL,lesson TEXT NOT NULL,book TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS retrievals(id INTEGER PRIMARY KEY,created TEXT DEFAULT CURRENT_TIMESTAMP,volume TEXT NOT NULL,stage TEXT NOT NULL,report TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS library_settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);
         """)
-        with conn:yield conn
+        # Migrate 1.0 pending books once. Superseded revisions stay disabled.
+        # Subsequent user-selected disable settings are never reset.
+        with conn:
+            if conn.execute("INSERT OR IGNORE INTO library_settings VALUES('auto_activation_v1','1')").rowcount:
+                conn.execute("UPDATE books SET enabled=1 WHERE id IN (SELECT book_id FROM paths)")
+            yield conn
     finally:conn.close()
 
 def structured_text(text, markdown=False):
@@ -97,7 +103,7 @@ def import_book(backstage,path,*,index=True):
     if not entries:raise ValueError("No extractable text. Scanned PDFs need OCR first.")
     if hash_file(path)!=digest:raise ValueError("File changed during import. Try again after the copy finishes.")
     with db(backstage) as c:
-        c.execute("INSERT OR IGNORE INTO books(id,title,path,kind) VALUES(?,?,?,?)",(digest,path.stem,str(path),path.suffix.lower()))
+        c.execute("INSERT OR IGNORE INTO books(id,title,path,kind,enabled) VALUES(?,?,?,?,1)",(digest,path.stem,str(path),path.suffix.lower()))
         c.executemany("INSERT OR IGNORE INTO chunks(id,book_id,page,chapter,body) VALUES(?,?,?,?,?)",entries)
         c.execute("INSERT OR REPLACE INTO paths VALUES(?,?)",(str(path),digest))
         c.execute("UPDATE books SET enabled=0 WHERE id NOT IN (SELECT book_id FROM paths)")
@@ -108,7 +114,7 @@ def import_book(backstage,path,*,index=True):
 
 def books(backstage):
     with db(backstage) as c:
-        return [dict(r) for r in c.execute("SELECT b.*,count(ch.id) AS passages,count(ch.advice) AS approved FROM books b LEFT JOIN chunks ch ON b.id=ch.book_id GROUP BY b.id ORDER BY b.created DESC,b.title")]
+        return [dict(r) for r in c.execute("SELECT b.*,count(ch.id) AS passages,CASE WHEN b.enabled=1 THEN count(ch.id) ELSE 0 END AS available FROM books b LEFT JOIN chunks ch ON b.id=ch.book_id GROUP BY b.id ORDER BY b.created DESC,b.title")]
 
 def chunks(backstage,book_id=None):
     with db(backstage) as c:
@@ -116,7 +122,7 @@ def chunks(backstage,book_id=None):
         return [dict(r) for r in c.execute(sql+(" WHERE book_id=?" if book_id else "")+" ORDER BY b.title,ch.rowid", (book_id,) if book_id else ())]
 
 def lesson(row,approved=False):
-    return k.Lesson("imported",row["id"],row["page"],row["title"]+" — "+row["chapter"],"",row["advice"] if approved else row["body"])
+    return k.Lesson("imported",row["id"],row["page"],row["title"]+" — "+row["chapter"],"",(row["advice"] or row["body"]) if approved else row["body"])
 
 def index_book(backstage,book_id):
     if not (k.home(backstage)/"model-ready").is_file():return 0,"Knowing model not prepared; keyword search available."
@@ -147,17 +153,14 @@ def set_enabled(backstage,book_id,enabled):
     with db(backstage) as c:
         if not c.execute("UPDATE books SET enabled=? WHERE id=?",(int(enabled),book_id)).rowcount:raise ValueError("Unknown book.")
 
-def approve(backstage,chunk_id,advice):
-    """Only explicit artist-authored/reviewed concise guidance enters runtime."""
-    advice=advice.strip() if advice else None
-    if advice and len(advice)>600:raise ValueError("Keep approved advice within 600 characters.")
-    with db(backstage) as c:
-        if not c.execute("UPDATE chunks SET advice=? WHERE id=?",(advice,chunk_id)).rowcount:raise ValueError("Unknown passage.")
-
 def approved_lessons(backstage):
+    """Compatibility hook for Knowing. All enabled passages are references.
+    Preserve earlier artist-written advice when available; never turn raw
+    passage text into a claim of manual review.
+    """
     if not (base(backstage)/"library.sqlite3").exists():return []
     with db(backstage) as c:
-        return [lesson(dict(row),True) for row in c.execute("SELECT ch.*,b.title,b.enabled FROM chunks ch JOIN books b ON ch.book_id=b.id WHERE b.enabled=1 AND ch.advice IS NOT NULL")]
+        return [lesson(dict(row),True) for row in c.execute("SELECT ch.*,b.title,b.enabled FROM chunks ch JOIN books b ON ch.book_id=b.id WHERE b.enabled=1")]
 
 def search(backstage,query,scope="all",semantic=True):
     rows=chunks(backstage) if scope in ("all","imported") else []

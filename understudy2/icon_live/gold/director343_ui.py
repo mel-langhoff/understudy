@@ -56,6 +56,11 @@ class Unchained(QDialog):
         sam.setWordWrap(True);v.addWidget(sam);self.sampler_label=sam
         options=QHBoxLayout();v.addLayout(options)
         self.directed=QCheckBox("Use approved source direction");options.addWidget(self.directed)
+        self.examiner=QCheckBox("Examiner · two-pass")
+        from ...examiner import enabled as _examiner_enabled
+        self.examiner.setChecked(_examiner_enabled(self.session.backstage))
+        self.examiner.setToolTip("Re-examine original photo with targeted textbook lessons; adds one local CPU vision pass.")
+        v.addWidget(self.examiner)
         self.material=QComboBox();self.material.addItems(list(director341.MATERIALS));options.addWidget(self.material)
         self.material.currentTextChanged.connect(self.change_material)
         self.inspect_btn=button(options,"Read source",self.inspect)
@@ -96,6 +101,15 @@ class Unchained(QDialog):
         self.makeup_btn=button(options3,"Try Makeup (optional)",self.makeup)
         self.review_btn=button(options3,"Ask Alphonse to critique",self.critique)
         self.folder_btn=button(options3,"Open saved files",self.open_folder)
+        from ...stagehand import PROFILES,DEFAULT
+        stagebar=QHBoxLayout();v.addLayout(stagebar);stagebar.addWidget(QLabel("FLUX control"))
+        self.stage_profile=QComboBox()
+        for key,label in PROFILES.items():self.stage_profile.addItem(label,key)
+        self.stage_profile.setCurrentIndex(self.stage_profile.findData(DEFAULT))
+        self.stage_profile.setToolTip("Obedience changes the prompt only; Likeness tests lower denoise only. Unchecked direction retains the exact baseline.")
+        stagebar.addWidget(self.stage_profile,1)
+        self.stage_audit_btn=button(stagebar,"Audit rendered take",self.audit_stagehand)
+        self._stagehand_plan=None
         self.notes=QPlainTextEdit();self.notes.setReadOnly(True);self.notes.setMaximumHeight(130)
         self.notes.setPlainText("Baseline prompt: "+BASE_PROMPT+"\nRead source, verify and edit inventory, then approve it. Unchecked direction = unchanged baseline.");v.addWidget(self.notes)
         self.status=QLabel("Ready · no automatic repair, no automatic GPU retry");self.status.setWordWrap(True);v.addWidget(self.status)
@@ -104,10 +118,11 @@ class Unchained(QDialog):
         self.keep_btn=button(actions,"Use viewed proof in Gold",self.keep)
         self.cancel_btn=button(actions,"Cancel work",self.cancel)
         self.close_btn=button(actions,"Close",self.reject)
-        self.timer=QTimer(self);self.timer.timeout.connect(self.poll);self.sync()
+        self.timer=QTimer(self);self.timer.timeout.connect(self.poll);self.stage_profile.currentIndexChanged.connect(self.refresh_stagehand);self.directed.toggled.connect(self.refresh_stagehand);self.sync()
     def sync(self):
         idle=self.work is None;s=self.session;ready=s.raw is not None
-        self.directed.setEnabled(idle and not s.started);self.generate_btn.setEnabled(idle and not s.started)
+        self.stage_profile.setEnabled(idle and not s.started);self.stage_audit_btn.setEnabled(idle and ready and s.folder is not None)
+        self.directed.setEnabled(idle and not s.started);self.generate_btn.setEnabled(idle and not s.started);self.examiner.setEnabled(idle and not s.started)
         self.reuse_btn.setEnabled(idle and not s.started);self.inspect_btn.setEnabled(idle and not s.started);self.approve_btn.setEnabled(idle and not s.started)
         self.scholar.setEnabled(idle and not s.started);self.study_btn.setEnabled(idle and not s.started);self.inventory.setReadOnly(not idle or s.started);self.material.setEnabled(idle and not s.started)
         self.recipe.setEnabled(idle and ready);self.region_btn.setEnabled(idle and ready);self.views[1].can_select=idle and ready and self.version!="34.1"
@@ -126,9 +141,11 @@ class Unchained(QDialog):
         self.session.material=value
     def inventory_changed(self):
         self.session.approved_items=[];self.session.data.pop("approved_inventory",None)
+        self._stagehand_plan=None
         if hasattr(self,"timer"):self.sync()
     def inspect(self):
         self.session.scholar_enabled=self.scholar.isChecked()
+        self.session.examiner_enabled=self.examiner.isChecked()
         self.begin("inventory",self.session.inspect)
     def study_example(self):
         from ...visual_scholar import core,study
@@ -160,7 +177,9 @@ class Unchained(QDialog):
     def approve_inventory(self):
         try:
             self.session.approve_inventory(self.inventory.toPlainText())
-            self.directed.setChecked(True);self.status.setText("Source facts approved by artist. Ready to draw.");self.sync()
+            self.directed.setChecked(True)
+            self.refresh_stagehand()
+            self.status.setText("Source facts approved. Review the Interpreter preview, then draw.");self.sync()
         except Exception as exc:QMessageBox.warning(self,"Inventory",str(exc))
     def select_region(self,box):
         self.session.set_region(box);self.region_label.setText("Region selected · "+str(box))
@@ -200,11 +219,35 @@ class Unchained(QDialog):
             self.session.rate(self.variant.currentData(),self.threshold.value(),rating,comment)
             self.status.setText("Rating saved locally. No model weights changed.");self.preferences()
         except Exception as exc:QMessageBox.warning(self,"Rating",str(exc))
+    def refresh_stagehand(self,*_):
+        self._stagehand_plan=None
+        if self.session.started or (self.directed.isChecked() and not self.session.approved_items):return
+        try:
+            from ...stagehand import summary
+            from ...interpreter import summary as interpreter_summary
+            planned=self.session.stagehand_preview(self.stage_profile.currentData(),self.directed.isChecked())
+            self._stagehand_plan=planned
+            self.sampler_label.setText(summary(planned).splitlines()[1])
+            report=self.session.data.get("interpreter_preview",{}) if self.directed.isChecked() else {}
+            extra=("\n\nKnowledge receipts:\n"+interpreter_summary(report)+"\n"+"\n".join(report.get("warnings",[]))) if report else ""
+            self.notes.setPlainText("Actual proposed FLUX prompt:\n"+planned.prompt+"\n\n"+summary(planned)+extra)
+        except Exception as exc:self.notes.setPlainText("FLUX preview unavailable: "+str(exc))
+    def audit_stagehand(self):
+        if not self.session.folder:return
+        try:
+            from ...stagehand.audit import audit
+            import json
+            self.notes.appendPlainText("\nFLUX audit (descriptive CPU metrics, not a quality score):\n"+json.dumps(audit(self.session.folder),indent=2))
+        except Exception as exc:QMessageBox.warning(self,"FLUX audit",str(exc))
     def generate(self):
         directed=self.directed.isChecked()
         if directed and not self.session.approved_items:
             QMessageBox.warning(self,"Source inventory","Read or enter facts, then approve the inventory before drawing.");return
-        self.begin("generate",lambda emit,cancel:self.session.generate(directed,emit,cancel))
+        if self._stagehand_plan is None:self.refresh_stagehand()
+        planned=self._stagehand_plan
+        if planned is None:
+            QMessageBox.warning(self,"FLUX control","Review the FLUX preview before drawing.");return
+        self.begin("generate",lambda emit,cancel:self.session.generate(directed,emit,cancel,stagehand_plan=planned))
     def reuse(self):
         rows=self.session.reusable_takes()
         if not rows:QMessageBox.information(self,"Saved takes","No matching Icon 34.0 raw found for this photo.");return
@@ -243,6 +286,9 @@ class Unchained(QDialog):
                 if self.phase=="inventory" and not error:
                     self.inventory.setPlainText(director341.lines(result["items"]))
                     self.notes.appendPlainText("\nUncertainty: "+result["uncertainty"]+"\nLow-confidence proposals omitted. Check every fact before approving.")
+                    from ...examiner import summary as _examiner_summary
+                    report=self.session.data.get("examiner",{})
+                    if report:self.notes.appendPlainText("\n"+_examiner_summary(report))
                     self.status.setText("Review and edit the source inventory; click Approve inventory.")
                 elif self.phase=="scholar" and not error and not self.cancelled:
                     from ...visual_scholar import core
@@ -272,6 +318,9 @@ class Unchained(QDialog):
                     self.status.setText("Makeup attempt finished. Original AI preserved.")
                 elif self.phase=="critique" and not error:
                     self.notes.appendPlainText("\nAlphonse · source-bound critique\n"+"\n".join(f"{x['region']} · {x['stage']} ({x['confidence']}): {x['evidence']} → {x['action']}" for x in result["issues"])+"\nUncertainty: "+result["uncertainty"])
+                    from ...stagehand import correction_advice
+                    advice=correction_advice(result,self.session.data.get("stagehand",{}).get("profile","original"))
+                    self.notes.appendPlainText("\nStagehand next experiment (advisory):\n"+"\n".join(advice))
                     self.status.setText("Critique is advisory. No automatic redraw or approval.")
                 if error:self.notes.appendPlainText("\n"+str(error).splitlines()[0]);self.status.setText("Stopped. "+str(error).splitlines()[0])
                 if self.cancelled:self.status.setText("Cancelled. Existing images preserved; check ComfyUI if rendering was interrupted.")

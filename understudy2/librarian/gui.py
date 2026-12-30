@@ -1,8 +1,8 @@
 """Local Reading Room; background worker keeps the GUI responsive."""
 import queue, threading, tkinter as tk
-from tkinter import ttk, filedialog, messagebox, simpledialog
+from tkinter import ttk, filedialog, messagebox
 import json, os, subprocess, sys
-from . import books, chunks, import_book, scan, search, index_book, set_enabled, approve, history, retrieval_history, inbox
+from . import books, chunks, import_book, scan, search, index_book, set_enabled, history, retrieval_history, inbox
 from .. import knowing as k
 
 def launch(backstage):
@@ -18,11 +18,11 @@ def launch(backstage):
     style.map("TNotebook.Tab",background=[("selected","#684758")])
     style.configure("TEntry",fieldbackground="#f6ead6",foreground="#231822")
     ttk.Label(root,text="ALPHONSE  /  THE READING ROOM",font=("Georgia",23),foreground="#e9c484").pack(anchor="w",padx=22,pady=(18,4))
-    ttk.Label(root,text="Local library · reviewed advice · original source evidence remains authoritative").pack(anchor="w",padx=23,pady=(0,12))
+    ttk.Label(root,text="Textbooks are automatically available to Alphonse · disable any book to exclude it").pack(anchor="w",padx=23,pady=(0,12))
     status=tk.StringVar(value="Ready");ttk.Label(root,textvariable=status,wraplength=1000).pack(side="bottom",fill="x",padx=18,pady=10)
     tabs=ttk.Notebook(root);tabs.pack(fill="both",expand=True,padx=18,pady=4)
     lib=ttk.Frame(tabs,padding=12);find=ttk.Frame(tabs,padding=12);log=ttk.Frame(tabs,padding=12)
-    tabs.add(lib,text="Books & approvals");tabs.add(find,text="Search lessons");tabs.add(log,text="Retrieval history")
+    tabs.add(lib,text="Books");tabs.add(find,text="Search lessons");tabs.add(log,text="Retrieval history")
     pending=queue.Queue();busy=False;bookrows={};passagerows={};searchrows={}
     def task(label,fn,done=lambda _:None):
         nonlocal busy
@@ -58,23 +58,23 @@ def launch(backstage):
         for item in t.get_children():t.delete(item)
     def choose(t):return t.selection()[0] if t.selection() else None
     controls=ttk.Frame(lib);controls.pack(fill="x",pady=(0,8))
-    bt=tree(lib,("Book","Passages","Approved","Runtime"),(480,100,90,100))
-    pt=tree(lib,("Passage","Page","Chapter","Approved"),(260,65,360,90))
+    bt=tree(lib,("Book","Passages","Available","Runtime"),(480,100,90,100))
+    pt=tree(lib,("Passage","Page","Chapter"),(260,65,450))
     detail=text(lib);detail.pack(fill="both",expand=True,pady=6)
     def refresh(_=None):
         current=choose(bt);clear(bt);bookrows.clear()
         for r in books(backstage):
-            bookrows[r["id"]]=r;bt.insert("","end",iid=r["id"],values=(r["title"],r["passages"],r["approved"],"Enabled" if r["enabled"] else "Disabled"))
+            bookrows[r["id"]]=r;bt.insert("","end",iid=r["id"],values=(r["title"],r["passages"],r["available"],"Enabled" if r["enabled"] else "Disabled"))
         if current in bookrows:bt.selection_set(current);load_passages()
         else:clear(pt);passagerows.clear();show(detail,"Select a book and passage to inspect its actual text.")
     def load_passages(*_):
         clear(pt);passagerows.clear();bid=choose(bt)
         if not bid:return
         for r in chunks(backstage,bid):
-            passagerows[r["id"]]=r;pt.insert("","end",iid=r["id"],values=(r["id"],r["page"] or "—",r["chapter"],"Yes" if r["advice"] else "No"))
+            passagerows[r["id"]]=r;pt.insert("","end",iid=r["id"],values=(r["id"],r["page"] or "—",r["chapter"]))
     def inspect(*_):
         r=passagerows.get(choose(pt))
-        if r:show(detail,r["body"]+"\n\nApproved advice: "+(r["advice"] or "None"))
+        if r:show(detail,r["body"])
     bt.bind("<<TreeviewSelect>>",load_passages);pt.bind("<<TreeviewSelect>>",inspect)
     def import_file():
         paths=filedialog.askopenfilenames(filetypes=[("Textbooks","*.pdf *.txt *.md *.markdown")])
@@ -92,18 +92,7 @@ def launch(backstage):
     def reindex():
         bid=choose(bt)
         if bid:task("Indexing selected book…",lambda:index_book(backstage,bid),lambda result:status.set(str(result)))
-    def edit():
-        cid=choose(pt)
-        if not cid:return
-        row=passagerows[cid]
-        value=simpledialog.askstring("Approve general advice","Write a concise transferable principle (max 600 characters). No subject facts, commands or permissions.",initialvalue=row["advice"] or "",parent=root)
-        if value is not None:
-            try:approve(backstage,cid,value);load_passages();refresh()
-            except ValueError as e:messagebox.showerror("Approval",str(e))
-    def revoke():
-        cid=choose(pt)
-        if cid:approve(backstage,cid,None);load_passages();refresh()
-    for label,fn in [("Import books",import_file),("Scan inbox",do_scan),("Open inbox",open_inbox),("Enable / disable",toggle),("Index / refresh",reindex),("Approve advice",edit),("Revoke",revoke)]:
+    for label,fn in [("Import books",import_file),("Scan inbox",do_scan),("Open inbox",open_inbox),("Enable / disable",toggle),("Index / refresh",reindex)]:
         ttk.Button(controls,text=label,command=fn).pack(side="left",padx=2)
     bar=ttk.Frame(find);bar.pack(fill="x",pady=(0,10))
     query=tk.StringVar();scope=tk.StringVar(value="all");keyword=tk.BooleanVar(value=False)
