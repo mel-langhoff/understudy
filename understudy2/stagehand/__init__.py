@@ -18,6 +18,8 @@ def priorities(rows):
     uncertainty. Never override artist-authored treatments."""
     out=[]
     for row in rows:
+        # Interpreter 3 owns tonal classification and wording; do not reapply legacy color heuristics.
+        if row.get("tonal") is not None:continue
         if not row.get("compiled") or row.get("status") in ("artist_instruction","distinct_artist_instruction","uncertain","white_background"):continue
         region=row.get("region");fact=row.get("fact","")
         if region=="facial hair" and match(r"\bwhite\b",fact) and not match(r"\b(?:not|no|without)\s+white\b",fact):

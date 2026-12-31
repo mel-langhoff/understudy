@@ -132,8 +132,8 @@ def load_references(backstage):
     if "doctrine" not in volumes:return [],"doctrine_disabled"
     docs=[d for v in volumes if v in ("doctrine","seeing","command") for d in k.corpus(v)]
     try:
-        from ..librarian import approved_lessons
-        docs+=instructional_imports(approved_lessons(backstage))
+        from ..librarian import instructional_lessons
+        docs+=instructional_lessons(backstage,style="icon")
     except ImportError:pass
     return docs,"keyword"
 

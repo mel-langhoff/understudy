@@ -1,0 +1,12 @@
+[
+  {
+    "path": "understudy2/greenroom/connected.py",
+    "before": null,
+    "after": "46a297d55cdcf8b4a3884590b318a6435ca346b5406e227157a309dd6e04dc3c"
+  },
+  {
+    "path": "understudy2/greenroom/lounge.py",
+    "before": "7282f2bb935babca125a4a78ea834121bb216e369715ccca876d3c759d269200",
+    "after": "78f43847e39ea7bd91d8aab8249d9c2a66d061e784fc1b80d01f933d8b142e06"
+  }
+]

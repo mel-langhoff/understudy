@@ -2,11 +2,12 @@
 import queue, threading, tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 import json, os, subprocess, sys
-from . import books, chunks, import_book, scan, search, index_book, set_enabled, history, retrieval_history, inbox
+from . import books, classified_chunks, import_book, scan, search, index_book, set_enabled, history, retrieval_history, inbox
 from .. import knowing as k
+from . import catalog
 
 def launch(backstage):
-    root=tk.Tk();root.title("Understudy · Alphonse's Reading Room");root.geometry("1120x750");root.minsize(800,520)
+    root=tk.Tk();root.title("Understudy · Alphonse's Reading Room 2.0");root.geometry("1120x750");root.minsize(800,520)
     root.configure(bg="#241b24")
     style=ttk.Style(root);style.theme_use("clam")
     style.configure(".",background="#2b222b",foreground="#f6ead6",font=("Segoe UI",10))
@@ -17,8 +18,8 @@ def launch(backstage):
     style.configure("TNotebook.Tab",padding=(15,8),background="#392a35")
     style.map("TNotebook.Tab",background=[("selected","#684758")])
     style.configure("TEntry",fieldbackground="#f6ead6",foreground="#231822")
-    ttk.Label(root,text="ALPHONSE  /  THE READING ROOM",font=("Georgia",23),foreground="#e9c484").pack(anchor="w",padx=22,pady=(18,4))
-    ttk.Label(root,text="Textbooks are automatically available to Alphonse · disable any book to exclude it").pack(anchor="w",padx=23,pady=(0,12))
+    ttk.Label(root,text="ALPHONSE  /  THE READING ROOM 2.0",font=("Georgia",23),foreground="#e9c484").pack(anchor="w",padx=22,pady=(18,4))
+    ttk.Label(root,text="Automatic study · diagnostic and reference pages remain accessible, but are not live instructions").pack(anchor="w",padx=23,pady=(0,12))
     status=tk.StringVar(value="Ready");ttk.Label(root,textvariable=status,wraplength=1000).pack(side="bottom",fill="x",padx=18,pady=10)
     tabs=ttk.Notebook(root);tabs.pack(fill="both",expand=True,padx=18,pady=4)
     lib=ttk.Frame(tabs,padding=12);find=ttk.Frame(tabs,padding=12);log=ttk.Frame(tabs,padding=12)
@@ -58,23 +59,23 @@ def launch(backstage):
         for item in t.get_children():t.delete(item)
     def choose(t):return t.selection()[0] if t.selection() else None
     controls=ttk.Frame(lib);controls.pack(fill="x",pady=(0,8))
-    bt=tree(lib,("Book","Passages","Available","Runtime"),(480,100,90,100))
-    pt=tree(lib,("Passage","Page","Chapter"),(260,65,450))
+    bt=tree(lib,("Book","Topic","Passages","Study","Diagnostic","Runtime"),(370,100,75,75,80,90))
+    pt=tree(lib,("Passage","Page","Type","Chapter"),(245,65,110,390))
     detail=text(lib);detail.pack(fill="both",expand=True,pady=6)
     def refresh(_=None):
         current=choose(bt);clear(bt);bookrows.clear()
         for r in books(backstage):
-            bookrows[r["id"]]=r;bt.insert("","end",iid=r["id"],values=(r["title"],r["passages"],r["available"],"Enabled" if r["enabled"] else "Disabled"))
+            bookrows[r["id"]]=r;bt.insert("","end",iid=r["id"],values=(r["title"],r["topic"],r["passages"],r["study_passages"],r["diagnostic_passages"],"Enabled" if r["enabled"] else "Disabled"))
         if current in bookrows:bt.selection_set(current);load_passages()
         else:clear(pt);passagerows.clear();show(detail,"Select a book and passage to inspect its actual text.")
     def load_passages(*_):
         clear(pt);passagerows.clear();bid=choose(bt)
         if not bid:return
-        for r in chunks(backstage,bid):
-            passagerows[r["id"]]=r;pt.insert("","end",iid=r["id"],values=(r["id"],r["page"] or "—",r["chapter"]))
+        for r in classified_chunks(backstage,bid):
+            passagerows[r["id"]]=r;pt.insert("","end",iid=r["id"],values=(r["id"],r["page"] or "—",r["passage_type"],r["chapter"]))
     def inspect(*_):
         r=passagerows.get(choose(pt))
-        if r:show(detail,r["body"])
+        if r:show(detail,f'{r["passage_type"].upper()} · Live study: {"yes" if r["live_eligible"] and r["enabled"] else "no"}\n\n'+r["body"]+("\n\nSTUDY EXCERPT\n"+r["study_excerpt"] if r["study_excerpt"] else ""))
     bt.bind("<<TreeviewSelect>>",load_passages);pt.bind("<<TreeviewSelect>>",inspect)
     def import_file():
         paths=filedialog.askopenfilenames(filetypes=[("Textbooks","*.pdf *.txt *.md *.markdown")])
@@ -99,23 +100,39 @@ def launch(backstage):
     entry=ttk.Entry(bar,textvariable=query);entry.pack(side="left",fill="x",expand=True,padx=(0,8))
     ttk.Combobox(bar,textvariable=scope,values=("all","imported","doctrine","playbook","seeing","command"),state="readonly",width=13).pack(side="left")
     ttk.Checkbutton(bar,text="Keywords only",variable=keyword).pack(side="left",padx=6)
-    st=tree(find,("Title","Volume","Page","Rank"),(540,100,70,90));sd=text(find);sd.pack(fill="both",expand=True,pady=8)
+    filters=ttk.Frame(find);filters.pack(fill="x",pady=(0,8))
+    purpose=tk.StringVar(value="study");topic=tk.StringVar(value="auto");selected_book=tk.BooleanVar();disabled=tk.BooleanVar()
+    ttk.Label(filters,text="Purpose").pack(side="left")
+    ttk.Combobox(filters,textvariable=purpose,values=catalog.PURPOSES,state="readonly",width=12).pack(side="left",padx=5)
+    ttk.Label(filters,text="Topic").pack(side="left")
+    ttk.Combobox(filters,textvariable=topic,values=catalog.TOPICS,state="readonly",width=12).pack(side="left",padx=5)
+    ttk.Checkbutton(filters,text="Selected book",variable=selected_book).pack(side="left",padx=5)
+    ttk.Checkbutton(filters,text="Include disabled",variable=disabled).pack(side="left",padx=5)
+    st=tree(find,("Title","Volume","Type","Page","Rank"),(450,90,100,65,80));sd=text(find);sd.pack(fill="both",expand=True,pady=8)
     def results(result):
         clear(st);searchrows.clear()
         for i,r in enumerate(result["results"]):
-            iid=str(i);searchrows[iid]=r;st.insert("","end",iid=iid,values=(r["title"],r["volume"],r["page"] or "—",r["fusion"]))
+            iid=str(i);searchrows[iid]=r;st.insert("","end",iid=iid,values=(r["title"],r["volume"],r.get("passage_type","built-in"),r["page"] or "—",r.get("routed_score",r["fusion"])))
         status.set(f'{result["mode"]}: {len(result["results"])} results. '+str(result.get("fallback_reason") or ""))
     def do_search(*_):
         q=query.get();s=scope.get();semantic=not keyword.get()
-        if q.strip():task("Searching local lessons…",lambda:search(backstage,q,s,semantic),results)
+        bid=choose(bt) if selected_book.get() else None
+        if selected_book.get() and not bid:status.set("Select a book in Books first.");return
+        p,t,d=purpose.get(),topic.get(),disabled.get()
+        if q.strip():task("Searching local lessons…",lambda:search(backstage,q,s,semantic,purpose=p,topic=t,book=bid,include_disabled=d),results)
     def browse():
-        v=scope.get()
+        v=scope.get();bid=choose(bt) if selected_book.get() else None
+        if selected_book.get() and not bid:status.set("Select a book in Books first.");return
+        p,t,d=purpose.get(),topic.get(),disabled.get()
         def collect():
-            docs=[d for name in [*k.installed(),"seeing"] if v in ("all",name) for d in k.corpus(name)]
+            output=[]
+            if not bid and p!="diagnostic":
+                docs=[doc for name in [*k.installed(),"seeing"] if v in ("all",name) for doc in k.corpus(name)]
+                output.extend({"title":doc.title,"volume":doc.volume,**doc.entry(),"fusion":"—","passage_type":"built-in"} for doc in docs)
             if v in ("all","imported"):
-                from . import lesson
-                docs += [lesson(r) for r in chunks(backstage)]
-            return {"mode":"browse","results":[{"title":d.title,"volume":d.volume,**d.entry(),"fusion":"—"} for d in docs]}
+                for r in catalog.select(classified_chunks(backstage,bid),p,"general" if t=="auto" else t,include_disabled=d):
+                    output.append({"title":r["title"],"volume":"imported","page":r["page"],"id":r["id"],"advice":r["study_excerpt"] if p=="study" else r["body"],"fusion":"—","topic":r["topic"],"passage_type":r["passage_type"],"live_eligible":r["live_eligible"]})
+            return {"mode":"browse","results":output}
         task("Browsing educational passages…",collect,results)
     def toggle_volume():
         v=scope.get()

@@ -1,0 +1,22 @@
+[
+  {
+    "path": "understudy2/interpreter/tonal.py",
+    "before": null,
+    "after": "01d4a91363b8be925c665533fa5686e32e587cd831c8c77386fe01913cab69c8"
+  },
+  {
+    "path": "understudy2/interpreter/__init__.py",
+    "before": "207a922f7141555abc7d0e995ee7ff0a209972865a22752c96f3b58cf637ab0e",
+    "after": "d8801dd62de1808e1349e19f72ec8d0d3357220a3f03fba7e937924cef9951c2"
+  },
+  {
+    "path": "understudy2/interpreter/__main__.py",
+    "before": "87cdabfcdb74e94d097e867d7a672c15d42419058ac7e0f73224357a8d15ae34",
+    "after": "20c991cd47623d0874af09d589764a7c0541bd07dfe70a7b166590f399090106"
+  },
+  {
+    "path": "understudy2/stagehand/__init__.py",
+    "before": "486994f92730d3029b678d9c177770caf0c6d0bbcb534ac7cd2eb102aa4ab36d",
+    "after": "186514053ccc25977c3765c168a3620902ce574099aa329a68a2dad97348886b"
+  }
+]

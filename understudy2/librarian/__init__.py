@@ -3,6 +3,8 @@ from __future__ import annotations
 import contextlib, hashlib, json, logging, re, sqlite3
 from pathlib import Path
 from .. import knowing as k
+from . import catalog
+from dataclasses import replace
 
 LOG=logging.getLogger(__name__)
 EXT={".pdf",".txt",".md",".markdown"}
@@ -114,7 +116,15 @@ def import_book(backstage,path,*,index=True):
 
 def books(backstage):
     with db(backstage) as c:
-        return [dict(r) for r in c.execute("SELECT b.*,count(ch.id) AS passages,CASE WHEN b.enabled=1 THEN count(ch.id) ELSE 0 END AS available FROM books b LEFT JOIN chunks ch ON b.id=ch.book_id GROUP BY b.id ORDER BY b.created DESC,b.title")]
+        result=[dict(r) for r in c.execute("SELECT b.*,count(ch.id) AS passages FROM books b LEFT JOIN chunks ch ON b.id=ch.book_id GROUP BY b.id ORDER BY b.created DESC,b.title")]
+    counts={}
+    for r in classified_chunks(backstage):
+        count=counts.setdefault(r["book_id"],[0,0])
+        count[0]+=int(r["live_eligible"]);count[1]+=int(r["passage_type"]=="diagnostic")
+    for r in result:
+        study,diagnostic=counts.get(r["id"],[0,0])
+        r.update(topic=catalog.book_topic(r["title"]),study_passages=study,diagnostic_passages=diagnostic,excluded=r["passages"]-study,available=study if r["enabled"] else 0)
+    return result
 
 def chunks(backstage,book_id=None):
     with db(backstage) as c:
@@ -153,20 +163,51 @@ def set_enabled(backstage,book_id,enabled):
     with db(backstage) as c:
         if not c.execute("UPDATE books SET enabled=? WHERE id=?",(int(enabled),book_id)).rowcount:raise ValueError("Unknown book.")
 
-def approved_lessons(backstage):
-    """Compatibility hook for Knowing. All enabled passages are references.
-    Preserve earlier artist-written advice when available; never turn raw
-    passage text into a claim of manual review.
-    """
-    if not (base(backstage)/"library.sqlite3").exists():return []
-    with db(backstage) as c:
-        return [lesson(dict(row),True) for row in c.execute("SELECT ch.*,b.title,b.enabled FROM chunks ch JOIN books b ON ch.book_id=b.id WHERE b.enabled=1")]
+def classified_chunks(backstage,book_id=None):
+    return catalog.classify(chunks(backstage,book_id))
 
-def search(backstage,query,scope="all",semantic=True):
-    rows=chunks(backstage) if scope in ("all","imported") else []
-    docs=[lesson(r) for r in rows]+[d for v in k.search_volumes(backstage) if scope in ("all",v) for d in k.corpus(v)]
+def runtime_catalog(backstage,query="",style=None,topic=None):
+    resolved=topic or catalog.infer_topic(query)
+    if not (base(backstage)/"library.sqlite3").exists():return [],resolved
+    return list(catalog.select(classified_chunks(backstage),"study",resolved,style)),resolved
+
+def approved_lessons(backstage,query="",style=None):
+    """Compatibility hook: original indexed content, eligible references only."""
+    rows,_=runtime_catalog(backstage,query,style)
+    return [lesson(r,True) for r in rows]
+
+def instructional_lessons(backstage,style="icon"):
+    """Lexical interpreter uses only sanitized instructional excerpts."""
+    rows,_=runtime_catalog(backstage,style=style)
+    return [replace(lesson(r,True),advice=r["study_excerpt"]) for r in rows]
+
+def resolve_book(backstage,book):
+    rows=books(backstage)
+    exact=[r for r in rows if r["id"]==book or r["title"].casefold()==book.casefold()]
+    matches=exact or [r for r in rows if r["id"].startswith(book.casefold()) or book.casefold() in r["title"].casefold()]
+    if len(matches)!=1:raise ValueError("Book not found or ambiguous; use the book ID from status.")
+    return matches[0]["id"]
+
+def search(backstage,query,scope="all",semantic=True,*,purpose="study",topic="auto",book=None,include_disabled=False):
+    resolved=catalog.infer_topic(query) if topic=="auto" else topic
+    if book and scope not in ("all","imported"):raise ValueError("Book selection requires all or imported scope.")
+    rows=classified_chunks(backstage,resolve_book(backstage,book) if book else None) if scope in ("all","imported") else []
+    eligible=list(catalog.select(rows,purpose,resolved,include_disabled=include_disabled))
+    byid={r["id"]:r for r in eligible}
+    docs=[lesson(r) for r in eligible]
+    if not book and purpose!="diagnostic":
+        docs += [d for v in k.search_volumes(backstage) if scope in ("all",v) for d in k.corpus(v)]
     ranked,meta=k.rank(backstage,query,docs,semantic=semantic)
-    return {**meta,"results":[{"volume":r.volume,"title":r.title,**r.entry(),**s} for r,s in ranked[:30]]}
+    results=[]
+    for doc,signals in catalog.rerank(ranked,byid,resolved)[:30]:
+        item={"volume":doc.volume,"title":doc.title,**doc.entry(),**signals}
+        r=byid.get(doc.id)
+        if r:
+            item.update({key:r[key] for key in ("book_id","topic","passage_type","live_eligible","lesson_title","enabled")})
+            if purpose=="study":item["advice"]=r["study_excerpt"]
+        else:item.update(passage_type="built-in",live_eligible=True)
+        results.append(item)
+    return {**meta,"routing_topic":resolved,"purpose":purpose,"imported_candidates":len(eligible),"imported_filtered":len(rows)-len(eligible),"results":results}
 
 def record(backstage,stage,lesson_id):
     with db(backstage) as c:
@@ -180,7 +221,7 @@ def record_trace(backstage,volume,stage,metadata,selected):
     """Bounded history, IDs/ranking metadata only; no query or source image."""
     with db(backstage) as c:
         # Fallback messages may contain filenames; store only the status.
-        report={key:metadata[key] for key in ("mode","semantic_matches","keyword_matches") if key in metadata}
+        report={key:metadata[key] for key in ("mode","semantic_matches","keyword_matches","routing_topic") if key in metadata}
         report["fallback"]=bool(metadata.get("fallback_reason"))
         report["selected"]=selected
         c.execute("INSERT INTO retrievals(volume,stage,report) VALUES(?,?,?)",(volume,stage,json.dumps(report,ensure_ascii=False)))

@@ -4,7 +4,7 @@ from copy import deepcopy
 from pathlib import Path
 import json,re
 
-VERSION="1.0"
+VERSION="3.0"
 GUIDANCE=(
  "SECOND PASS: independently re-examine the attached ORIGINAL photograph. First-pass proposals "
  "are fallible hypotheses, not evidence; confirm, correct or omit them. The retrieved lessons "

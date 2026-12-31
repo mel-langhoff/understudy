@@ -1,0 +1,15 @@
+import argparse,json
+from pathlib import Path
+from .memory import status,recent,recent_audits,recommend,location
+from . import VERSION
+def main():
+    p=argparse.ArgumentParser(description="Alphonse — Auditor & Performance Memory")
+    p.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[2])
+    sub=p.add_subparsers(dest="cmd",required=True)
+    sub.add_parser("status");r=sub.add_parser("recent");r.add_argument("--limit",type=int,default=10)
+    r=sub.add_parser("audits");r.add_argument("--limit",type=int,default=10)
+    r=sub.add_parser("recommend");r.add_argument("--material",default="glass",choices=("glass","ceramic","wood","bone","general"))
+    a=p.parse_args();b=a.root/"backstage"
+    result=dict(version=VERSION,database=str(location(b)),**status(b)) if a.cmd=="status" else recent(b,a.limit) if a.cmd=="recent" else recent_audits(b,a.limit) if a.cmd=="audits" else recommend(b,a.material)
+    print(json.dumps(result,indent=2,ensure_ascii=False))
+if __name__=="__main__":main()

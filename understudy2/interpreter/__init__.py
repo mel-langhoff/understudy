@@ -1,9 +1,9 @@
 """Evidence-bound Icon compiler with local educational concept selection."""
 import re, json, hashlib
-from . import school
+from . import school, tonal, inspector
 from dataclasses import dataclass, asdict
 
-VERSION="2.0"
+VERSION="3.2"
 REGIONS=("face","eyes","nose","mouth","facial hair","hair","hat","clothing","hands","object","background","pose")
 BASELINE="Understudy Icon black and white portrait engraving of the supplied photograph. Faithful likeness and pose. Bold flowing solid black shapes, smooth tapered white highlights, clean contours and white background. No hatching, stippling or gray."
 GLOSSARY={
@@ -26,6 +26,11 @@ INVENTORY_GUIDANCE=(
  "if ice is actually visible; preserve only legible lettering without completing it. "
  "For a white mustache retain its white silhouette; do not fill it indiscriminately. "
  "Do not prefix every instruction with Icon or repeat 'White mass, black shadow'. "
+ "In each visible fact distinguish object design from material, apparent color/value and geometry. "
+ "For example, cowboy hat is a design, straw is a material; never assume either from the other. "
+ "State only visible descriptors. If material is uncertain, describe visible appearance without guessing. "
+ "Use the hat region for standalone headwear. Never estimate pixel measurements. If a visible inner garment contrasts with an outer garment, describe both relative tones. "
+ "For dark surfaces retain their dark mass; for light surfaces retain their open light mass. "
  "Output specific treatment, not photographic color requests. The final background is white; "
  "do not direct a blurred or invented scene. If unsure whether a feature exists, mark low "
  "confidence instead of guessing. Educational examples and jargon are techniques, not source facts."
@@ -77,7 +82,7 @@ def mark_artist_edits(items,inventory):
     return items
 
 def technique(region,fact):
-    return school.PROFILES[school.choose_profile(region,fact)].fallback
+    return tonal.profile_for(region,fact,tonal.classify(region,fact)).fallback
 
 def text_is_partial(fact):
     return bool(re.search(r"(?i)\b(?:label|text|lettering|inscription|reads)\b",fact) and re.search(r"""['"]([^'"]*[?…][^'"]*)['"]""",fact))
@@ -104,13 +109,16 @@ def summary(report):
             lines.append(f"Row {row['row']} ({row['region']}): {ref['id']} · {ref['title']}{page} → {ref['concept']}")
         elif row.get("compiled"):
             lines.append(f"Row {row['row']} ({row['region']}): {row.get('status','')} (no textbook citation)")
+    for row in report.get("rows",[]):
+        if row.get("tonal") and row.get("compiled"):
+            t=row["tonal"];lines.append(f"Row {row['row']} tonal: {t['design']} / {t['material']} / {t['tone']} (approved fact only)")
     return "\n".join(lines)
 
 def compile_prompt(items,baseline=BASELINE,*,backstage=None):
     key=input_key(items,baseline)
     if not items:return Result(baseline,[],[],input_key=key)
     if len(items)>8:raise ValueError("Approve at most 8 source facts.")
-    clauses=[];rows=[];warnings=[];seen=set();used_treatments=set()
+    clauses=[];rows=[];warnings=inspector.preflight(items);seen=set();used_treatments=set()
     try:
         docs,mode=school.load_references(backstage)
     except Exception as exc:
@@ -155,7 +163,9 @@ def compile_prompt(items,baseline=BASELINE,*,backstage=None):
                 clause=instructions+"."
                 clauses.append(clause);used_treatments.add(normalized(instructions));row.update(compiled=clause,status="distinct_artist_instruction")
             continue
-        profile=school.PROFILES[school.choose_profile(region,fact_for_prompt)]
+        attrs=tonal.classify(region,fact_for_prompt)
+        row["tonal"]=attrs
+        profile=tonal.profile_for(region,fact_for_prompt,attrs)
         reference=None
         if custom:
             treatment=instructions
@@ -181,7 +191,9 @@ def compile_prompt(items,baseline=BASELINE,*,backstage=None):
             used_treatments.add(treatment_key)
         clauses.append(clause);seen.add(fact_key)
         row.update(compiled=clause,status=status,reference=reference)
-    prompt=baseline+(" Source fidelity: "+" ".join(clauses) if clauses else "")
+    # Never modify undirected or explicitly customized baselines.
+    active_base=tonal.DIRECTION if clauses and baseline==BASELINE else baseline
+    prompt=active_base+(" Source fidelity: "+" ".join(clauses) if clauses else "")
     if len(prompt)>1800:warnings.append("Prompt exceeds 1800 characters; review/condense the inventory before drawing if needed.")
     if len(prompt)>12000:raise ValueError("Prompt exceeds existing engine limit.")
     return Result(prompt,rows,warnings,retrieval_mode=mode,input_key=key)

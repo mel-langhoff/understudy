@@ -99,7 +99,8 @@ class Unchained(QDialog):
         for widget in (self.like_btn,self.reject_btn,self.pref_btn):widget.setVisible(version=="34.3")
         
         self.makeup_btn=button(options3,"Try Makeup (optional)",self.makeup)
-        self.review_btn=button(options3,"Ask Alphonse to critique",self.critique)
+        self.review_btn=button(options3,"Audit with Alphonse",self.critique)
+        self.veto_btn=button(options3,"Artist correction",self.artist_correction)
         self.folder_btn=button(options3,"Open saved files",self.open_folder)
         from ...stagehand import PROFILES,DEFAULT
         stagebar=QHBoxLayout();v.addLayout(stagebar);stagebar.addWidget(QLabel("FLUX control"))
@@ -109,6 +110,7 @@ class Unchained(QDialog):
         self.stage_profile.setToolTip("Obedience changes the prompt only; Likeness tests lower denoise only. Unchecked direction retains the exact baseline.")
         stagebar.addWidget(self.stage_profile,1)
         self.stage_audit_btn=button(stagebar,"Audit rendered take",self.audit_stagehand)
+        self.performance_btn=button(stagebar,"Performance memory",self.performance_memory)
         self._stagehand_plan=None
         self.notes=QPlainTextEdit();self.notes.setReadOnly(True);self.notes.setMaximumHeight(130)
         self.notes.setPlainText("Baseline prompt: "+BASE_PROMPT+"\nRead source, verify and edit inventory, then approve it. Unchecked direction = unchanged baseline.");v.addWidget(self.notes)
@@ -121,7 +123,7 @@ class Unchained(QDialog):
         self.timer=QTimer(self);self.timer.timeout.connect(self.poll);self.stage_profile.currentIndexChanged.connect(self.refresh_stagehand);self.directed.toggled.connect(self.refresh_stagehand);self.sync()
     def sync(self):
         idle=self.work is None;s=self.session;ready=s.raw is not None
-        self.stage_profile.setEnabled(idle and not s.started);self.stage_audit_btn.setEnabled(idle and ready and s.folder is not None)
+        self.stage_profile.setEnabled(idle and not s.started);self.stage_audit_btn.setEnabled(idle and ready and s.folder is not None);self.performance_btn.setEnabled(idle)
         self.directed.setEnabled(idle and not s.started);self.generate_btn.setEnabled(idle and not s.started);self.examiner.setEnabled(idle and not s.started)
         self.reuse_btn.setEnabled(idle and not s.started);self.inspect_btn.setEnabled(idle and not s.started);self.approve_btn.setEnabled(idle and not s.started)
         self.scholar.setEnabled(idle and not s.started);self.study_btn.setEnabled(idle and not s.started);self.inventory.setReadOnly(not idle or s.started);self.material.setEnabled(idle and not s.started)
@@ -131,6 +133,7 @@ class Unchained(QDialog):
         
         self.makeup_btn.setEnabled(idle and ready and not s.makeup_tried)
         self.review_btn.setEnabled(idle and ready and bool(s.approved_items));self.keep_btn.setEnabled(idle and ready)
+        self.veto_btn.setEnabled(idle and ready and bool(s.review))
         self.variant.setEnabled(idle and ready);self.threshold.setEnabled(idle and ready);self.folder_btn.setEnabled(idle and s.folder is not None)
         self.cancel_btn.setEnabled(not idle and not self.cancelled);self.close_btn.setEnabled(idle)
     def begin(self,phase,fn):
@@ -209,6 +212,35 @@ class Unchained(QDialog):
             if self.session.makeup_tried:QMessageBox.information(self,"Makeup","Already attempted; compare the original and Makeup candidate.")
             elif QMessageBox.question(self,"Try Makeup?","Run one existing CPU facial correction on the original raw?") == QMessageBox.StandardButton.Yes:self.makeup()
         else:QMessageBox.information(self,"Manual review",item["evidence"]+"\nNo automatic redraw or new objects. Inspect source and decide.")
+    def artist_correction(self):
+        try:
+            from ...auditor.artist import CAUSES,session_override
+            from ...auditor import summary as audit_summary
+            from ...professor import summary as professor_summary
+            rows=[r for r in (self.session.review or {}).get("auditor",{}).get("rows",[]) if r.get("scope")=="directed"]
+            if not rows:raise ValueError("Run an audit on an approved directed take first.")
+            labels=[f"{r['item']}. {r['region']} — {r['fact']}" for r in rows]
+            label,ok=QInputDialog.getItem(self,"Artist correction","Which feature needs correction?",labels,0,False)
+            if not ok:return
+            item=rows[labels.index(label)]["item"]
+            causes=list(CAUSES.values())
+            choice,ok=QInputDialog.getItem(self,"Correction cause","Where is the failure?",causes,0,False)
+            if not ok:return
+            cause=list(CAUSES)[causes.index(choice)]
+            severity,ok=QInputDialog.getItem(self,"Severity","Is the feature compromised or failed?",["partial","fail"],1,False)
+            if not ok:return
+            evidence,ok=QInputDialog.getText(self,"Artist observation","Describe what you actually see (5–500 characters)")
+            if not ok:return
+            r=session_override(self.session,self.variant.currentData(),self.threshold.value(),item,cause,evidence,severity)
+            self.notes.appendPlainText("\n"+audit_summary(r.get("auditor"))+"\n"+professor_summary(r.get("professor")))
+            self.status.setText("Artist correction recorded. No automatic redraw.");self.sync()
+        except Exception as exc:QMessageBox.warning(self,"Artist correction",str(exc))
+    def performance_memory(self):
+        from ...auditor.memory import format_memory
+        try:
+            model=self.session.report.get("model") if isinstance(getattr(self.session,"report",None),dict) else director341.d.expected()
+            self.notes.appendPlainText("\n"+format_memory(self.session.backstage,self.session.material,model))
+        except Exception as exc:QMessageBox.warning(self,"Performance memory",str(exc))
     def preferences(self):
         r=director343.recommendations(self.session.backstage,self.session.material)
         self.notes.appendPlainText("\nLocal preferences (recommendations only):\n"+("\n".join(f"{x['mode']}: {x['liked']} liked / {x['rejected']} rejected across {x['photos']} photos" for x in r) or "No whole-image ratings yet."))
@@ -217,7 +249,8 @@ class Unchained(QDialog):
         if not ok:return
         try:
             self.session.rate(self.variant.currentData(),self.threshold.value(),rating,comment)
-            self.status.setText("Rating saved locally. No model weights changed.");self.preferences()
+            self.status.setText("Rating saved locally. No model weights changed.");self.preferences();self.performance_memory()
+            if self.session.data.get("auditor_warning"):self.notes.appendPlainText(self.session.data["auditor_warning"])
         except Exception as exc:QMessageBox.warning(self,"Rating",str(exc))
     def refresh_stagehand(self,*_):
         self._stagehand_plan=None
@@ -317,11 +350,17 @@ class Unchained(QDialog):
                         self.variant.setCurrentIndex(self.variant.findData("makeup"))
                     self.status.setText("Makeup attempt finished. Original AI preserved.")
                 elif self.phase=="critique" and not error:
+                    from ...auditor import summary as _auditor_summary
+                    self.notes.appendPlainText("\n"+_auditor_summary(result.get("auditor")))
                     self.notes.appendPlainText("\nAlphonse · source-bound critique\n"+"\n".join(f"{x['region']} · {x['stage']} ({x['confidence']}): {x['evidence']} → {x['action']}" for x in result["issues"])+"\nUncertainty: "+result["uncertainty"])
                     from ...stagehand import correction_advice
                     advice=correction_advice(result,self.session.data.get("stagehand",{}).get("profile","original"))
                     self.notes.appendPlainText("\nStagehand next experiment (advisory):\n"+"\n".join(advice))
+                    if result.get("professor"):
+                        from ...professor import summary as _professor_summary
+                        self.notes.appendPlainText("\n"+_professor_summary(result["professor"]))
                     self.status.setText("Critique is advisory. No automatic redraw or approval.")
+                if self.session.data.get("auditor_warning"):self.notes.appendPlainText(self.session.data["auditor_warning"])
                 if error:self.notes.appendPlainText("\n"+str(error).splitlines()[0]);self.status.setText("Stopped. "+str(error).splitlines()[0])
                 if self.cancelled:self.status.setText("Cancelled. Existing images preserved; check ComfyUI if rendering was interrupted.")
                 self.refresh();self.sync();return
@@ -383,3 +422,25 @@ def attach(host,prep,menu):
             QMessageBox.warning(host,"Reading Room",str(exc))
     action=menu.addAction("Alphonse · Reading Room…")
     action.triggered.connect(lambda checked=False:launch_reading_room())
+
+# Green Room Lounge: dedicated top menu, separate process and no artwork context.
+_greenroom_lounge_original_attach = attach
+def attach(host,prep,menu):
+    _greenroom_lounge_original_attach(host,prep,menu)
+    def launch_greenroom():
+        import subprocess,sys
+        from pathlib import Path
+        try:
+            proc=getattr(host,"_greenroom_lounge_process",None)
+            if proc is not None and proc.poll() is None:
+                QMessageBox.information(host,"Green Room","Alphonse is already in the Green Room.")
+                return
+            repo=Path(__file__).resolve().parents[3]
+            flags=getattr(subprocess,"CREATE_NO_WINDOW",0) if sys.platform=="win32" else 0
+            host._greenroom_lounge_process=subprocess.Popen(
+                [sys.executable,"-m","understudy2.greenroom.lounge","--root",str(ROOT)],
+                cwd=str(repo),creationflags=flags)
+        except Exception as exc:QMessageBox.warning(host,"Green Room",str(exc))
+    lounge=menu.addMenu("Green Room")
+    action=lounge.addAction("Chat with Alphonse…")
+    action.triggered.connect(lambda checked=False:launch_greenroom())

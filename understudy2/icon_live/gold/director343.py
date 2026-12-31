@@ -39,4 +39,7 @@ class Session(Prior):
         proof=self.proof(variant,threshold)
         remember(self.backstage,self.data["source_sha256"],self.hashes[variant],old.hashes(proof),self.material,self.proof_mode,threshold,self.region,rating,comment)
         self.data.setdefault("ratings",[]).append(dict(variant=variant,mode=self.proof_mode,threshold=threshold,region=self.region,rating=rating,comment=comment,proof=old.hashes(proof)))
-        self.save();return recommendations(self.backstage,self.material)
+        self.save()
+        from ...auditor import memory as _performance
+        _performance.safe(self,_performance.after_rating,variant,threshold,rating,comment,old.hashes(proof))
+        return recommendations(self.backstage,self.material)

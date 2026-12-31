@@ -1,0 +1,22 @@
+[
+  {
+    "path": "understudy2/icon_live/gold/director343_ui.py",
+    "before": "b527ee3b30e03fd05af992f992fa293ad8bdf2730060725bee489fa78548c405",
+    "after": "f6bce665d8765e4d9a7c0a22c662408c9673d1108b934e685bf7672fe035040b"
+  },
+  {
+    "path": "Green-Room.bat",
+    "before": null,
+    "after": "1c6ba24b8810588bb11f4d6efc629adcc886f9a3ec9f96db1286aeb13b61ead5"
+  },
+  {
+    "path": "understudy2/greenroom/lounge.py",
+    "before": null,
+    "after": "10bab1f3f501ec6d38bb57fd8700acf624a0e50c0fc7246b83047cc6e85bfc32"
+  },
+  {
+    "path": "understudy2/greenroom/assets/alphonse-off-duty.png",
+    "before": null,
+    "after": "e90e661bde64bc6396eb9ad85b1935fc54ea8461ca3841881714e1d55aa989d7"
+  }
+]
