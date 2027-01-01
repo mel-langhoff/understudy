@@ -1000,6 +1000,11 @@ def launch(backstage):
         return _orch_ui.open_panel(root,backstage,con.brain,lambda:busy or cloud_busy,sync_busy)
     menubar.add_command(label="Orchestration",command=open_orchestration)
     ttk.Button(nav,text="Orchestration",command=open_orchestration).pack(fill="x",pady=2)
+    # ALPHONSE_PERCEPTION_1
+    def open_perception():
+        from . import perception_ui
+        return perception_ui.open_panel(root,backstage,con.brain,lambda:busy or cloud_busy,sync_busy)
+    menubar.add_command(label="Perception",command=open_perception)
     root.protocol("WM_DELETE_WINDOW",close);refresh_count();root.after(80,poll);root.after(100,cloud_poll);entry.focus_set();root.mainloop()
 
 def main():

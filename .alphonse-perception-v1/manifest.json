@@ -1,0 +1,44 @@
+[
+  {
+    "path": "understudy2\\greenroom\\control_center.py",
+    "bak": "0.bak",
+    "before": "c13bbc3ae0e6260312ff1bb61c5a2d51236923aa428541bc8532a362e24a435b",
+    "after": "429f025018802f51e19878b9c4c26c9c5339bb8cba1713630fbed761d11724e8"
+  },
+  {
+    "path": "understudy2\\greenroom\\perception.py",
+    "bak": null,
+    "before": null,
+    "after": "2da957e43ded8edc09f63fee1ab8bca0af03bf535691bb19d6abbb35b385b3d4"
+  },
+  {
+    "path": "understudy2\\greenroom\\perception_worker.py",
+    "bak": null,
+    "before": null,
+    "after": "1c8073e2347974e7a1db8f9344f2c38baf52429bd07dc9b28f955b9900a0648d"
+  },
+  {
+    "path": "understudy2\\greenroom\\perception_ui.py",
+    "bak": null,
+    "before": null,
+    "after": "faddc626e892503dca2af1f5eba97ce0b3e0a3e117b2c0bcca815e9aaac5ebba"
+  },
+  {
+    "path": "understudy2\\greenroom\\orchestration.py",
+    "bak": "4.bak",
+    "before": "14963fe0dbda7d2e31e3520a25de4259d5a03617cf2dfad4865a26a00bffb6dd",
+    "after": "7a2378278167101f8c58d1e07fdd6995e427befa47103a9bce7dba14d734a26c"
+  },
+  {
+    "path": "understudy2\\greenroom\\orchestration_registry.py",
+    "bak": "5.bak",
+    "before": "a7a5204724f28283fb68fdfe26e1f9c93a34e9ce6fabc6d40d0a9b73fa4d9e3c",
+    "after": "8dc6b9484fd88c7283a4ddce61bb8acd71f4aea289c13182efc8d1b11e0073ed"
+  },
+  {
+    "path": "understudy2\\greenroom\\orchestration_ui.py",
+    "bak": "6.bak",
+    "before": "1c61d6c81b8b7b24070aa92f07759bd421e96c78ff5ce70ef4f43459533bf7e0",
+    "after": "293fe41ae0cc5c337a37007226882e58c5261d4f70c3f8d147a752615a19f959"
+  }
+]

@@ -4,7 +4,7 @@ from contextlib import contextmanager
 import base64,hashlib,http.client,io,json,os,tempfile
 from PIL import Image,ImageOps
 
-MODELS=("gemma3:4b","qwen3:8b")
+MODELS = ('gemma3:4b', 'qwen3:8b', 'gemma3:12b')
 PERSONAS={"Art Director":"Warm and concise artistic director; be specific and constructive.",
           "Teacher":"Patient instructor; explain unfamiliar controls and their tradeoffs.",
           "Trap Barbie":"Playful, glamorous, cheeky and lightly sassy; never obscure useful advice.",

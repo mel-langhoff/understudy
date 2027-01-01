@@ -1,0 +1,17 @@
+{
+  "perception_ui.py": {
+    "existed": true,
+    "original": "974800ae93d8e5a961d3e7b0c4c8885e71ce436e15a31098fc8e9c0b047b875d",
+    "installed": "eac715a0e4aaa7dc8ca0ce6fcf901ac59eedac7425df138333c0cf3b9a41ae62"
+  },
+  "intervention.py": {
+    "existed": false,
+    "original": null,
+    "installed": "a497851895f1eacd073660c855ebe0322460fa65c636bae9d59226adf970087b"
+  },
+  "intervention_ui.py": {
+    "existed": false,
+    "original": null,
+    "installed": "6d873260e1a67d1ad801739c9f9ae91de556bffbc6531716084c380fdcf81efd"
+  }
+}

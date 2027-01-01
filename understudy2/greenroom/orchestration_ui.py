@@ -19,6 +19,8 @@ class Panel:
         ttk.Label(top,text="Inference endpoint").pack(side="left")
         loc=ttk.Combobox(top,textvariable=self.location,values=tuple(core.PORTS),state="readonly",width=12);loc.pack(side="left",padx=6);loc.bind("<<ComboboxSelected>>",self.invalidate)
         self.refresh_btn=ttk.Button(top,text="Refresh availability",command=self.refresh);self.refresh_btn.pack(side="left")
+        from . import perception_ui
+        ttk.Button(top,text="Perception",command=lambda:perception_ui.open_panel(root,backstage,brain,is_busy,set_busy)).pack(side="left",padx=5)
         self.status=tk.StringVar(value="Not checked · no inference started")
         ttk.Label(outer,textvariable=self.status,wraplength=900).pack(fill="x",pady=(0,5))
         self.tabs=ttk.Notebook(outer);self.tabs.pack(fill="both",expand=True)

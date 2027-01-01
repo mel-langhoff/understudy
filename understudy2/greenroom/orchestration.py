@@ -68,6 +68,8 @@ def tag_for(model,snap):
     return next((t for t in model.tags if t in snap["models"]),None)
 
 def state(model,snap,files):
+    if model.id=="florence":return "Perception CPU adapter; "+registry.stage_status(model,files)
+    if model.id=="qwen_vl" and not tag_for(model,snap):return "Perception GGUF route available; verify server"
     if model.adapter=="ollama":
         if snap["error"]:return "API unreachable / unverified"
         tag=tag_for(model,snap)

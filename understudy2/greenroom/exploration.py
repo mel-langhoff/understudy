@@ -5,7 +5,6 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from io import BytesIO
 from datetime import datetime, timezone
-from . import exploration_transport as _exploration_net
 from . import web_research as web, connected, vision_tools as vision
 from .exploration_motion import Control, Motion
 
@@ -52,12 +51,13 @@ def allowed_target(url,root,mode,domains):
     return u
 
 class Fetch:
-    """Browser traffic is intercepted and fetched via existing DNS-pinned HTTPS.
-    No cookies, browser credentials, POSTs, websockets, or direct browser network."""
+    """Lightweight request guard; native Chromium loads the website.
+    Fresh browser profile, no user credentials, no POSTs or websockets."""
     def __init__(self,root,mode,domains,cancel,emit):
         self.root=root;self.mode=mode;self.domains=domains;self.cancel=cancel;self.emit=emit
-        self.requests=0;self.total=0;self.blocked=0;self.errors=[]
-        self.robots=web.Session(mode,domains,cancel,emit,seconds=600)
+        self.requests=0;self.blocked=0;self.errors=[]
+        self._public_hosts=set()
+        emit("Exploration: native Playwright networking (fresh browser profile).")
     def __call__(self,route):
         try:self.fetch(route)
         except Exception as exc:
@@ -67,15 +67,58 @@ class Fetch:
             try:route.abort()
             except Exception:pass
     def fetch(self,route):
-        from . import exploration_transport as _net  # ALPHONSE_EXPLORATION_NETWORK_FIX_1
-        return _net.fetch(self, route)
+        # ALPHONSE_EXPLORATION_DIRECT_1
+        check(self.cancel)
+        req=route.request
+        if req.method not in ("GET","HEAD"):
+            raise PermissionError("Read-only GET/HEAD.")
+        # Approved-site permission controls the destinations Al can visit.
+        # Normal public static resources may be served from a site's CDN.
+        if req.is_navigation_request():
+            u=allowed_target(req.url,self.root,self.mode,self.domains)
+            if "safe_link" in globals():
+                safe_link(u,self.root,self.mode,self.domains)
+            elif "site_link" in globals() and not site_link(u,self.root,self.mode,self.domains):
+                raise PermissionError("Not a public study link.")
+        elif req.resource_type in ("image","stylesheet","script","font","media") and self.mode in (web.OPEN,web.APPROVED):
+            u=web.normalize(req.url)
+        else:
+            u=web.policy(req.url,self.mode,self.domains)
+        self.requests+=1
+        if self.requests>MAX_REQUESTS:
+            raise RuntimeError("Site request budget reached.")
+        # DNS is checked once per host per study, not for every image or script.
+        # This is a best-effort URL/DNS guard, not DNS pinning or a firewall.
+        host=urlsplit(u).hostname
+        if host not in self._public_hosts:
+            web.public_addresses(host,self.cancel)
+            self._public_hosts.add(host)
+        check(self.cancel)
+        # Native Chromium does all HTTP, TLS, redirects and compression.
+        # No Python HTTPS proxy, response rewriting, or robots prefetch.
+        route.continue_()
 
 def browser_options(executable=None):
-    options=dict(headless=False,chromium_sandbox=True,args=["--proxy-server=http://127.0.0.1:9","--proxy-bypass-list=<-loopback>",
-        "--disable-quic","--disable-background-networking","--disable-sync","--disable-features=WebRtcHideLocalIpsWithMdns",
-        "--force-webrtc-ip-handling-policy=disable_non_proxied_udp","--no-first-run"])
+    options=dict(headless=False,chromium_sandbox=True,args=[
+        "--disable-background-networking","--disable-sync",
+        "--disable-features=WebRtcHideLocalIpsWithMdns",
+        "--force-webrtc-ip-handling-policy=disable_non_proxied_udp",
+        "--no-first-run"])
     if executable:options["executable_path"]=executable
     return options
+
+def _navigate_direct(page,url,emit,cancel):
+    check(cancel)
+    response=page.goto(url,wait_until="commit",timeout=60000)
+    if response is None or response.status>=400:
+        raise RuntimeError("Page did not return a readable response." if response is None else f"Website returned HTTP {response.status}.")
+    emit(f"Browser received page (HTTP {response.status}); waiting for visible content.")
+    # A modern site may populate its body using JavaScript after commit.
+    page.wait_for_function(
+        "() => document.body && (document.body.innerText.trim().length > 0 || Array.from(document.images).some(i => i.naturalWidth > 0) || document.querySelector('canvas, svg'))",
+        timeout=30000)
+    check(cancel)
+    return response
 
 def open_pages(start,mode,domains,cancel,emit,page_limit=3,image_limit=4,fetch_factory=Fetch,executable=None,*,control=None):
     """Yield rendered image bytes and page metadata. Browser remains visible during analysis."""
@@ -132,7 +175,7 @@ def open_pages(start,mode,domains,cancel,emit,page_limit=3,image_limit=4,fetch_f
                     if not clicked or page.url==before_click:
                         emit(("Opening direct URL: " if len(seen)==1 else "Opening previously discovered link directly (no current clickable target): ")+url)
                         control.checkpoint(page)
-                        response=_exploration_net.navigate(page,url,emit,cancel)
+                        response=_navigate_direct(page,url,emit,cancel)
                         if response is None or response.status>=400:raise RuntimeError("Page did not return a readable response.")
                     else:
                         try:page.wait_for_load_state("domcontentloaded",timeout=10000)
@@ -238,7 +281,7 @@ def local_call(backstage,brain,body,cancel,emit):
         if vision.MODEL not in brain.available_models():raise RuntimeError("Local gemma3:4b is not installed. Start Ollama and run ollama pull gemma3:4b.")
         return web.model_stream(11434,body,cancel,False,**kwargs)
 
-def study(backstage,brain,url,task,mode,domains,cancel,emit,page_limit=3,image_limit=4,*,browse=open_pages,analyze=local_analysis,summarize=local_call,control=None):
+def _legacy_study(backstage,brain,url,task,mode,domains,cancel,emit,page_limit=3,image_limit=4,*,browse=open_pages,analyze=local_analysis,summarize=local_call,control=None):
     if not 1<=page_limit<=6 or not 1<=image_limit<=8:raise ValueError("Choose 1–6 pages and 1–8 captures.")
     url=safe_link(url,url,mode,domains)
     if not task.strip():task=DEFAULT_TASK
@@ -309,3 +352,11 @@ def add_to_reading_room(backstage,result):
     path.write_text(content,encoding="utf-8")
     # Register/extract through existing API; avoid running embeddings or downloading in the UI.
     return librarian.import_book(backstage,path,index=False)
+
+
+# ALPHONSE_EXPLORATION_AGENT_3
+def study(backstage,brain,url,task,mode,domains,cancel,emit,page_limit=6,image_limit=8,*,browse=None,analyze=None,summarize=None,control=None,model="",action_limit=24,minutes=15):
+    if any(x is not None for x in (browse,analyze,summarize)):
+        return _legacy_study(backstage,brain,url,task,mode,domains,cancel,emit,page_limit,image_limit,browse=browse or open_pages,analyze=analyze or local_analysis,summarize=summarize or local_call,control=control)
+    from . import exploration_agent
+    return exploration_agent.study(backstage,brain,url,task,mode,domains,cancel,emit,page_limit,image_limit,control=control,model=model,action_limit=action_limit,minutes=minutes)

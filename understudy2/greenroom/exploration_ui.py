@@ -12,12 +12,12 @@ class Panel:
         self.get_mode=get_mode;self.get_domains=get_domains;self.settings=settings
         self.is_busy=is_busy;self.set_busy=set_busy;self.active=False;self.cancel=threading.Event()
         self.motion=ex.Control(self.cancel);self.events=queue.Queue();self.result=None;self.approved=False;self.started=0;self.photo=None
-        w=self.win=tk.Toplevel(parent);w.title("Alphonse · The Art of Exploration 2.0");w.geometry("1050x730");w.minsize(780,570)
+        w=self.win=tk.Toplevel(parent);w.title("Alphonse · The Art of Exploration 3.0");w.geometry("1050x730");w.minsize(780,570)
         bg=parent.cget("bg");self.bg=bg
         w.configure(bg=bg)
         outer=ttk.Frame(w,padding=14);outer.pack(fill="both",expand=True)
-        ttk.Label(outer,text="The Art of Exploration 2.0",font=("Segoe UI",22,"bold")).pack(anchor="w")
-        ttk.Label(outer,text="Watch Alphonse browse a public website and study artwork with Home · Gemma 3 4B.").pack(anchor="w",pady=(0,8))
+        ttk.Label(outer,text="The Art of Exploration 3.0",font=("Segoe UI",22,"bold")).pack(anchor="w")
+        ttk.Label(outer,text="Gemma chooses real browser actions and studies artwork using your installed local model.").pack(anchor="w",pady=(0,8))
         urls=ex.mission_urls(initial)
         self.url=tk.StringVar(value=urls[0] if urls else "")
         line=ttk.Frame(outer);line.pack(fill="x")
@@ -28,13 +28,22 @@ class Panel:
         self.task=tk.Text(outer,height=4,wrap="word",font=("Segoe UI",10),bg="#fff8f9",fg="#322332",undo=True)
         self.task.pack(fill="x");self.task.insert("1.0",initial if initial and initial.strip() not in urls else ex.DEFAULT_TASK)
         controls=ttk.Frame(outer);controls.pack(fill="x",pady=7)
-        self.pages=tk.IntVar(value=3);self.images=tk.IntVar(value=4)
-        for name,var,maximum in (("Pages",self.pages,6),("Captures",self.images,8)):
+        self.pages=tk.IntVar(value=6);self.images=tk.IntVar(value=8)
+        for name,var,maximum in (("Pages",self.pages,12),("Captures",self.images,16)):
             ttk.Label(controls,text=name).pack(side="left",padx=(0,5))
             ttk.Spinbox(controls,from_=1,to=maximum,textvariable=var,width=4,state="readonly").pack(side="left",padx=(0,12))
         self.go=ttk.Button(controls,text="Start website study",style="Accent.TButton",command=self.start);self.go.pack(side="left",padx=4)
         self.stop=ttk.Button(controls,text="Stop",command=self.stop_study,state="disabled");self.stop.pack(side="left")
         self.pause_btn=ttk.Button(controls,text="Pause",command=self.toggle_pause,state="disabled");self.pause_btn.pack(side="left",padx=5)
+        # ALPHONSE_EXPLORATION_AGENT_3
+        budget=ttk.Frame(outer);budget.pack(fill="x",pady=(0,5))
+        self.research_model=tk.StringVar(value="Configured (local)")
+        ttk.Label(budget,text="Local model").pack(side="left")
+        ttk.Combobox(budget,textvariable=self.research_model,values=("Configured (local)","gemma3:4b","gemma3:12b","gemma3:27b"),state="readonly",width=20).pack(side="left",padx=5)
+        self.actions=tk.IntVar(value=24);self.minutes=tk.IntVar(value=15)
+        for name,var,low,high in (("Actions",self.actions,4,60),("Minutes",self.minutes,2,60)):
+            ttk.Label(budget,text=name).pack(side="left",padx=(8,3))
+            ttk.Spinbox(budget,from_=low,to=high,textvariable=var,width=5,state="readonly").pack(side="left")
         pace=ttk.Frame(outer);pace.pack(fill="x",pady=(0,6))
         ttk.Label(pace,text="Browsing speed").pack(side="left")
         self.speed=tk.StringVar(value="1×")
@@ -89,15 +98,15 @@ class Panel:
         if mode==ex.web.APPROVED and not ex.web.matches(host,domains):
             if not messagebox.askyesno("Approve this site for this study?",f"Temporarily allow {host} only for this study? The saved website list is unchanged.",parent=self.win):return
             domains=domains+(host,);extra="\nThis site is temporarily approved."
-        if not messagebox.askyesno("Start local visual exploration?",f"Browse {host} in a fresh visible browser, save captured images locally and analyze with Gemma 3 4B? No RunPod or search API. Same-site page navigation. Open web may fetch third-party public assets; Approved mode restricts them to allowed domains. {mode}.{extra}",parent=self.win):return
-        try:pages=self.pages.get();images=self.images.get()
+        if not messagebox.askyesno("Start local visual exploration?",f"Browse {host} in a fresh visible browser, save captured images locally and analyze with your selected installed local Gemma? No RunPod or search API. Same-site page navigation. Public static CDN assets may load in either online mode. {mode}.{extra}",parent=self.win):return
+        try:pages=self.pages.get();images=self.images.get();actions=self.actions.get();minutes=self.minutes.get();model=self.research_model.get()
         except tk.TclError:return messagebox.showerror("Study settings","Choose valid page and capture counts.",parent=self.win)
         self.cancel.clear();self.motion.paused.clear();self.change_speed();self.result=None;self.approved=False;self.active=True;self.set_busy(True);self.started=time.monotonic()
         self.go.configure(state="disabled");self.stop.configure(state="normal");self.pause_btn.configure(state="normal",text="Pause");self.approve_btn.configure(state="disabled");self.reading_btn.configure(state="disabled");self.folder_btn.configure(state="disabled");self.load_btn.configure(state="disabled")
         self.progress.start(15);self.status.set("Opening browser…");self.list.delete(0,"end");self.report.delete("1.0","end")
         self.preview.configure(image="",text="Awaiting captures");self.photo=None;self.log("New study: "+url);self.tabs.select(0)
         def worker():
-            try:self.events.put(("done",ex.study(self.backstage,self.brain,url,task,mode,domains,self.cancel,lambda x:self.events.put(("progress",x)),pages,images,control=self.motion)))
+            try:self.events.put(("done",ex.study(self.backstage,self.brain,url,task,mode,domains,self.cancel,lambda x:self.events.put(("progress",x)),pages,images,control=self.motion,model=model,action_limit=actions,minutes=minutes)))
             except Exception as err:self.events.put(("error","Study stopped." if self.cancel.is_set() else str(err)))
         threading.Thread(target=worker,daemon=False).start()
 
