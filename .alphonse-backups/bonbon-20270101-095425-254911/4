@@ -1,0 +1,652 @@
+"""Sugarplum — Alphonse’s control center."""
+from __future__ import annotations
+import json, os
+import webbrowser
+from empire_ui import EmpirePanel
+from sugarplum_theme import restyle,configure_ttk,CREAM,WHITE,BLUSH,LAVENDER,CHERRY,PLUM,CHERRY_HOVER,SOFT
+from mascot import Mascot
+from empire_install import install_empire
+import shutil
+import traceback
+import uuid
+from dataclasses import asdict
+from pathlib import Path
+import tkinter as tk
+from tkinter import filedialog, messagebox, ttk
+
+from launch_core import (APP_DIR, BASE, CONFIG, CORE, CORE_IDS, LOGS, Target,
+    defaults, load_config, save_config, repo_from_config, python_for, valid_repo,
+    target_for, discover, validate_target, target_description, launch, open_path)
+
+BG = CREAM
+PANEL = LAVENDER
+CARD = WHITE
+EDGE = "#E3D8E5"
+PINK = CHERRY
+ROSE = CHERRY
+LAV = "#77539B"
+TEXT = PLUM
+MUTED = "#715B72"
+GOLD = "#885339"
+GREEN = "#32664E"
+FONT = "Segoe UI"
+
+def label(parent, text="", size=11, fg=TEXT, bg=BG, weight="normal", **kw):
+    return tk.Label(parent, text=text, font=(FONT, size, weight), fg=fg, bg=bg, **kw)
+
+def button(parent, text, command, accent=PANEL, fg=TEXT, size=10, **kw):
+    primary = accent==PINK
+    flat=kw.pop("flat",False)
+    b=tk.Button(parent,text=text,command=command,font=(FONT,size,"bold" if primary else "normal"),
+                fg=fg,bg=accent,activebackground=CHERRY_HOVER if primary else "#E5D9EF",
+                activeforeground=WHITE if primary else TEXT,
+                disabledforeground="#968A99",relief="flat" if flat else "raised",
+                bd=0 if flat else 2,overrelief="flat" if flat else "raised",
+                highlightthickness=1,highlightbackground=accent if flat else EDGE,
+                highlightcolor=PINK,takefocus=True,padx=kw.pop("padx",13),pady=kw.pop("pady",8),
+                cursor="hand2",**kw)
+    return b
+
+def entry(parent, var):
+    return tk.Entry(parent, textvariable=var, bg=WHITE, fg=TEXT, insertbackground=PINK,
+                    relief="flat",highlightthickness=1,highlightbackground=EDGE,
+                    highlightcolor=PINK,font=(FONT,11))
+
+class Launcher:
+    def __init__(self, root):
+        self.root = root
+        self.processes = {}
+        self.notes = {}
+        self.logs = {}
+        self.card_status = {}
+        self.config_error = None
+        self.photo = None
+        try:
+            self.cfg = load_config()
+        except Exception as exc:
+            self.cfg = defaults()
+            self.config_error = str(exc)
+        root.title("Sugarplum · Studio Edition")
+        root.configure(bg=BG)
+        self.ttk_style=configure_ttk(root)
+        root.geometry(f"{min(1260,root.winfo_screenwidth()-40)}x{min(830,root.winfo_screenheight()-80)}")
+        root.minsize(920,650)
+        try:
+            root.iconbitmap(str(APP_DIR / "assets" / "after-hours.ico"))
+        except tk.TclError:
+            pass
+        root.report_callback_exception = self.callback_exception
+        self.layout()
+        self.refresh()
+        self.root.after(900, self.poll)
+        if self.config_error:
+            root.after(150,lambda: messagebox.showwarning("Settings could not be read",
+                self.config_error + "\nThe original settings will be backed up before saving.",
+                parent=self.root))
+
+    def layout(self):
+        shell=tk.Frame(self.root,bg=BG);shell.pack(fill="both",expand=True)
+        rail=tk.Frame(shell,bg=PANEL,width=208,padx=15,pady=15)
+        rail.pack(side="left",fill="y");rail.pack_propagate(False)
+        tk.Frame(shell,bg=EDGE,width=1).pack(side="left",fill="y")
+        main=tk.Frame(shell,bg=BG);main.pack(side="left",fill="both",expand=True)
+        self.page_buttons={};self.pages={}
+
+        identity=tk.Frame(rail,bg=PANEL);identity.pack(fill="x",pady=(0,12))
+        label(identity,"Sugarplum",22,PINK,PANEL,"bold").pack(anchor="w")
+        label(identity,"Studio Edition",10,MUTED,PANEL).pack(anchor="w",pady=(0,6))
+        self.mascot_label=tk.Label(identity,bg=PANEL,bd=0)
+        self.mascot=Mascot(self.root,self.mascot_label,
+            APP_DIR/"assets"/"alphonse-sprite.gif",APP_DIR/"assets"/"alphonse-reader.png",(112,112))
+        self.mascot_label.pack(pady=(2,0))
+        self.mascot_switch=button(identity,"Pause Alphonse",self.toggle_mascot,accent=PANEL,size=9,
+                                  padx=7,pady=2,flat=True)
+        if len(self.mascot.frames)>1:self.mascot_switch.pack(anchor="center")
+        def nav(key,title):
+            b=button(rail,title,lambda k=key:self.show_page(k),accent=PANEL,fg=TEXT,
+                     anchor="w",justify="left",padx=11,pady=8,flat=True)
+            b.pack(fill="x",pady=2);self.page_buttons[key]=b
+        label(rail,"WORKSPACE",9,MUTED,PANEL,"bold").pack(anchor="w",padx=8,pady=(0,4))
+        for key,title in (("home","Overview"),("studio","Cloud engraving"),("empire","GPU & storage"),("tools","Find a tool"),("apps","Applications")):
+            nav(key,title)
+        tk.Frame(rail,bg=EDGE,height=1).pack(fill="x",pady=9)
+        label(rail,"ALPHONSE",9,MUTED,PANEL,"bold").pack(anchor="w",padx=8,pady=(0,4))
+        for name,fn in (("Green Room",lambda:self.start("empire")),("Reading Room",lambda:self.start("library"))):
+            button(rail,name,fn,anchor="w",accent=PANEL,padx=11,pady=8,flat=True).pack(fill="x",pady=2)
+        foot=tk.Frame(rail,bg=PANEL);foot.pack(side="bottom",fill="x")
+        button(foot,"Settings",self.settings,anchor="w",accent=PANEL,flat=True,pady=5).pack(fill="x",pady=2)
+        button(foot,"Launch logs",self.open_logs,anchor="w",accent=PANEL,flat=True,pady=5).pack(fill="x",pady=2)
+
+        top=tk.Frame(main,bg=CARD,padx=21,pady=14);top.pack(fill="x")
+        self.page_heading=label(top,"Overview",19,TEXT,CARD,"bold")
+        self.page_heading.pack(side="left")
+        button(top,"Drive",lambda:webbrowser.open("https://drive.google.com/drive/my-drive"),accent=CARD,size=10,padx=10).pack(side="right",padx=(8,0))
+        button(top,"RunPod",lambda:webbrowser.open("https://console.runpod.io/pods"),accent=CARD,size=10,padx=10).pack(side="right",padx=(8,0))
+        button(top,"Find tools · Ctrl+K",self.open_search,accent=PANEL,size=10,padx=10).pack(side="right")
+        tk.Frame(main,bg=EDGE,height=1).pack(fill="x")
+        footer=tk.Frame(main,bg=CARD,padx=18,pady=8);footer.pack(side="bottom",fill="x")
+        self.repo_label=label(footer,"",9,MUTED,CARD,anchor="w")
+        self.repo_label.pack(side="left",fill="x",expand=True)
+        self.notice=label(footer,"",9,MUTED,CARD,anchor="e",justify="right",wraplength=260)
+        self.notice.pack(side="right")
+        body=tk.Frame(main,bg=BG);body.pack(fill="both",expand=True)
+        for key in ("home","studio","empire","tools","apps"):
+            self.pages[key]=tk.Frame(body,bg=BG)
+        self.empire_page=self.section_shell("empire", [
+            ("Account","CONNECT ACCOUNT"),("GPU & timer","GPU SESSION"),
+            ("SSH / recovery","RESTORE ALPHONSE"),("Drive","STORAGE & MEMORY"),
+            ("Diagnostics","ALPHONSE'S TOOLS")])
+        self.studio_page=self.section_shell("studio", [
+            ("Photo","Create a new engraving"),("Proof & export","Proof threshold"),
+            ("GPU","GPU session"),("Source backup","Saved ComfyUI source"),("Worker","Drive worker setup")])
+        self.empire_panel=EmpirePanel(self.empire_page,self)
+        self.empire_panel.status.set("GPU status not checked")
+        from cloud_studio_ui import Studio
+        self.empire_panel.cloud_studio=Studio(self.empire_panel,self.studio_page)
+        self.build_overview(self.pages["home"])
+        self.build_apps(self.pages["apps"])
+        self.build_tools(self.pages["tools"])
+        self.root.bind("<Control-k>",lambda e:self.open_search())
+        self.root.bind("<Control-K>",lambda e:self.open_search())
+        self.show_page("home")
+        self.root.protocol("WM_DELETE_WINDOW",self.close)
+        self.refresh_embedded_theme()
+
+    def toggle_mascot(self):
+        paused=self.mascot.toggle()
+        self.mascot_switch.configure(text="Play Alphonse" if paused else "Pause Alphonse")
+
+    def refresh_embedded_theme(self):
+        # Existing and future Docker/cloud interfaces are left in place.
+        for page in (self.empire_page,self.studio_page):restyle(page)
+        self.root.after(1200,self.refresh_embedded_theme)
+
+    def show_page(self,key):
+        if key not in self.pages:return
+        for frame in self.pages.values():frame.pack_forget()
+        self.pages[key].pack(fill="both",expand=True)
+        titles={"home":"Overview","studio":"Cloud engraving","empire":"GPU & storage","tools":"Find a tool","apps":"Applications"}
+        self.page_heading.configure(text=titles[key])
+        if key in ("studio","empire"):restyle(self.pages[key])
+        self.current_page=key
+        for k,b in self.page_buttons.items():
+            b.configure(bg=PINK if k==key else PANEL,fg=WHITE if k==key else TEXT,activebackground=CHERRY_HOVER if k==key else "#E5D9EF",activeforeground=WHITE if k==key else TEXT)
+
+    def scroll_area(self,parent):
+        wrap=tk.Frame(parent,bg=BG);wrap.pack(fill="both",expand=True)
+        canvas=tk.Canvas(wrap,bg=BG,highlightthickness=0,bd=0)
+        bar=ttk.Scrollbar(wrap,orient="vertical",command=canvas.yview)
+        canvas.configure(yscrollcommand=bar.set)
+        bar.pack(side="right",fill="y");canvas.pack(side="left",fill="both",expand=True)
+        frame=tk.Frame(canvas,bg=BG,padx=20,pady=16)
+        item=canvas.create_window(0,0,anchor="nw",window=frame)
+        frame.bind("<Configure>",lambda e:canvas.configure(scrollregion=canvas.bbox("all")))
+        canvas.bind("<Configure>",lambda e:canvas.itemconfigure(item,width=e.width))
+        def wheel(e):
+            if e.delta:canvas.yview_scroll(-1 if e.delta>0 else 1,"units")
+            return "break"
+        canvas.bind("<MouseWheel>",wheel)
+        return canvas,frame,wheel
+
+    def section_shell(self,key,sections):
+        page=self.pages[key]
+        bar=tk.Frame(page,bg=CARD,padx=13,pady=7);bar.pack(fill="x")
+        for title,target in sections:
+            button(bar,title,lambda k=key,t=target:self.jump(k,t),accent=PANEL,size=9,padx=8,pady=5).pack(side="left",padx=2)
+        inner=tk.Frame(page,bg=BG);inner.pack(fill="both",expand=True)
+        return inner
+
+    def jump(self,key,target):
+        self.show_page(key)
+        def find(w):
+            for child in w.winfo_children():
+                if isinstance(child,tk.Label):
+                    t=" ".join(str(child.cget("text")).split()).casefold()
+                    if t==target.casefold() or t.endswith(" "+target.casefold()):return child
+                hit=find(child)
+                if hit is not None:return hit
+            return None
+        def scroll():
+            if self.current_page!=key:return
+            self.root.update_idletasks()
+            widget=find(self.pages[key])
+            if widget is None:
+                self.notice.configure(text="Look for "+target+" on this page.");return
+            parent=widget.master
+            while parent is not None and not isinstance(parent,tk.Canvas):
+                parent=parent.master
+            if isinstance(parent,tk.Canvas):
+                bb=parent.bbox("all")
+                if bb and bb[3]>bb[1]:
+                    y=parent.canvasy(0)+widget.winfo_rooty()-parent.winfo_rooty()-12
+                    parent.yview_moveto(max(0,min(1,(y-bb[1])/(bb[3]-bb[1]))))
+        self.root.after_idle(scroll)
+
+    def new_photo(self):
+        self.jump("studio","Create a new engraving")
+        photos=getattr(self.empire_panel.cloud_studio,"photos",None)
+        if photos is None or not hasattr(photos,"upload"):
+            self.notice.configure(text="Use Upload photo in Cloud Studio.");return
+        if photos.busy:
+            self.notice.configure(text="A photo operation is underway. Wait before replacing the photo.");return
+        self.root.after_idle(photos.upload.invoke)
+
+    def open_search(self):
+        self.show_page("tools")
+        self.search_entry.focus_set()
+        self.search_entry.selection_range(0,"end")
+        return "break"
+
+    def tool_items(self):
+        # Search routes through existing controls; no remote action is executed by a jump.
+        return [
+          ("Create & review","Upload photo","Create a cloud Icon engraving; choose a source image.","picture image render generate stencil",self.new_photo),
+          ("Create & review","Cloud engraving controls","Original, AI illustration, instructions, resolution and fine-tuning.","flux lora cfg denoise seed steps",lambda:self.jump("studio","Create a new engraving")),
+          ("Create & review","Proof & export","Adjust threshold; save raw artwork, binary proof or open results.","black white finish download file threshold",lambda:self.jump("studio","Proof threshold")),
+          ("Create & review","Local Understudy","Open the desktop artwork editor using your own computer.","home offline local stencil engraving",lambda:self.start("studio")),
+          ("Alphonse","Chat, research & internet","Open Alphonse's control center; use its own chat and internet settings.","conversation browser brave web image vision search engine",lambda:self.start("empire")),
+          ("Alphonse","Reading Room","Open lessons, textbooks and reference library.","study education knowledge learn books",lambda:self.start("library")),
+          ("Cloud & storage","Connect RunPod account","Manage the API key and connect to list Pods.","api key credentials login",lambda:self.jump("empire","CONNECT ACCOUNT")),
+          ("Cloud & storage","Start / stop GPU","Select a Pod, start or stop it, check GPU catalog or deploy.","runpod timer billing price shutdown compute",lambda:self.jump("empire","GPU SESSION")),
+          ("Cloud & storage","Gemma setup & recovery","Legacy SSH restore, or verify an existing model tunnel.","remote 27b brain tunnel ai model",lambda:self.jump("empire","RESTORE ALPHONSE")),
+          ("Cloud & storage","Drive & backups","Verify or mount G:, back up memory and check credits.","google rclone storage mount balance",lambda:self.jump("empire","STORAGE & MEMORY")),
+          ("Cloud & storage","Google Drive website","Open your Drive in your browser.","files storage remote",lambda:webbrowser.open("https://drive.google.com/drive/my-drive")),
+          ("Cloud & storage","RunPod console","Open the RunPod website directly.","pod gpu dashboard",lambda:webbrowser.open("https://console.runpod.io/pods")),
+          ("Cloud & storage","ComfyUI source backup","Capture and verify the installed ComfyUI source.","snapshot save model",lambda:self.jump("studio","Saved ComfyUI source")),
+          ("Cloud & storage","Cloud workstation","Restore + connect, open ComfyUI, or disconnect.","comfy render ssh",lambda:self.jump("studio","Cloud workstation")),
+          ("Cloud & storage","Drive worker setup","Publish worker or copy the Pod startup command.","docker startup queue jupyter",lambda:self.jump("studio","Drive worker setup")),
+          ("Maintenance","Diagnostics & Rainmeter","Find diagnostic and desktop-monitor controls.","logs rainmeter repair health",lambda:self.jump("empire","ALPHONSE'S TOOLS")),
+          ("Maintenance","Application shortcuts","Browse, launch or edit installed application shortcuts.","apps custom managed stage manager",lambda:self.show_page("apps")),
+          ("Maintenance","Project folder","Open the Understudy repository.","source code git python",self.open_project),
+          ("Maintenance","Launcher settings","Connect your Understudy project and Python.","preferences repository interpreter",self.settings),
+          ("Maintenance","Launch logs","Open local launch and error logs.","debug errors troubleshooting",self.open_logs),
+        ]
+
+    def build_tools(self,parent):
+        label(parent,"Search by task, feature or keyword",11,MUTED,BG,padx=20,anchor="w").pack(fill="x",pady=(12,0))
+        head=tk.Frame(parent,bg=BG,padx=20,pady=12);head.pack(fill="x")
+        self.search_var=tk.StringVar()
+        self.search_entry=entry(head,self.search_var)
+        self.search_entry.pack(side="left",fill="x",expand=True,ipady=7)
+        button(head,"Clear",lambda:self.search_var.set(""),accent=CARD).pack(side="right",padx=(7,0))
+        self.search_count=label(parent,"",10,MUTED,BG,anchor="w",padx=20)
+        self.search_count.pack(fill="x")
+        self.tools_canvas,self.tools_list,self.tools_wheel=self.scroll_area(parent)
+        self.search_var.trace_add("write",lambda *_:self.refresh_tools())
+        self.refresh_tools()
+
+    def refresh_tools(self):
+        for ch in self.tools_list.winfo_children():ch.destroy()
+        terms=self.search_var.get().casefold().split()
+        items=[i for i in self.tool_items() if all(term in " ".join(i[:4]).casefold() for term in terms)]
+        self.search_count.configure(text=f"{len(items)} tools · Search by task, feature, or keyword")
+        last=None
+        for group,title,desc,_,fn in items:
+            if last!=group:
+                label(self.tools_list,group,13,LAV,BG,"bold").pack(anchor="w",pady=(8,5));last=group
+            row=tk.Frame(self.tools_list,bg=CARD,highlightbackground=EDGE,highlightthickness=1,padx=10,pady=8)
+            row.pack(fill="x",pady=(0,5))
+            button(row,"Open",fn,accent=PANEL).pack(side="right",padx=(8,0))
+            info=tk.Frame(row,bg=CARD);info.pack(side="left",fill="x",expand=True)
+            label(info,title,11,TEXT,CARD,"bold").pack(anchor="w")
+            desc_label=label(info,desc,10,MUTED,CARD,anchor="w",justify="left",wraplength=390)
+            desc_label.pack(fill="x")
+            info.bind("<Configure>",lambda e,w=desc_label:w.configure(wraplength=max(80,e.width-4)))
+            self.bind_wheel(row,self.tools_wheel)
+        if not items:label(self.tools_list,"No matching tools. Try GPU, photo, research or Drive.",11,MUTED,BG).pack(anchor="w")
+        self.tools_canvas.yview_moveto(0)
+
+    def bind_wheel(self,w,fn):
+        w.bind("<MouseWheel>",fn)
+        for ch in w.winfo_children():self.bind_wheel(ch,fn)
+
+    def connect_cloud(self):
+        # Connected Edition 1.0
+        self.jump("empire","CONNECT ACCOUNT")
+        if self.empire_panel.key.get().strip():
+            self.empire_panel.connect_alphonse()
+        else:
+            self.jump("empire","CONNECT ACCOUNT")
+            self.notice.configure(text="Enter your RunPod API key, then choose Connect Alphonse.")
+            self.root.after(150,self.empire_panel.key_entry.focus_set)
+
+    def build_overview(self,parent):
+        canvas,frame,wheel=self.scroll_area(parent)
+        label(frame,"Welcome back, Mel.",27,TEXT,BG,"bold").pack(anchor="w")
+        label(frame,"Choose where you want to work.",11,MUTED,BG).pack(anchor="w",pady=(0,17))
+
+        paths=tk.Frame(frame,bg=BG);paths.pack(fill="x",pady=(0,16))
+        for idx in range(2):paths.columnconfigure(idx,weight=1,uniform="work")
+        def work_card(col,bg,tag,title,description,action,fn,secondary=None):
+            f=tk.Frame(paths,bg=bg,padx=18,pady=16,highlightthickness=1,highlightbackground=EDGE)
+            f.grid(row=0,column=col,sticky="nsew",padx=(0,6) if col==0 else (6,0))
+            label(f,tag,9,LAV,bg,"bold").pack(anchor="w")
+            title_label=label(f,title,18,TEXT,bg,"bold",anchor="w",justify="left",wraplength=260)
+            title_label.pack(fill="x",pady=(5,3))
+            desc=label(f,description,10,MUTED,bg,anchor="w",justify="left",wraplength=260,height=3)
+            desc.pack(fill="x",pady=(0,12))
+            f.bind("<Configure>",lambda e:[w.configure(wraplength=max(120,e.width-36)) for w in (title_label,desc)])
+            button(f,action,fn,accent=PINK,fg=WHITE,size=11).pack(fill="x")
+            if secondary:
+                button(f,secondary[0],secondary[1],accent=CARD,size=10).pack(fill="x",pady=(7,0))
+            return f
+        work_card(0,CARD,"LOCAL · NO CLOUD GPU","Engrave on this PC",
+                  "Open Understudy to create, adjust and export your own stencils.",
+                  "Open Understudy",lambda:self.start("studio"),
+                  ("Talk to Alphonse",lambda:self.start("empire")))
+        work_card(1,SOFT,"CLOUD · GPU WORKER","Cloud engraving",
+                  "Submit a photo, review the AI artwork and fine-tune its black-and-white proof.",
+                  "Choose photo",self.new_photo,
+                  ("Connect Alphonse to RunPod",self.connect_cloud))
+
+        label(frame,"Session & results",16,TEXT,BG,"bold").pack(anchor="w",pady=(0,7))
+        cards=tk.Frame(frame,bg=BG);cards.pack(fill="x",pady=(0,15))
+        for idx in range(2):cards.columnconfigure(idx,weight=1,uniform="status")
+        gpu=tk.Frame(cards,bg=CARD,padx=15,pady=13,highlightbackground=EDGE,highlightthickness=1)
+        gpu.grid(row=0,column=0,sticky="nsew",padx=(0,6))
+        job=tk.Frame(cards,bg=CARD,padx=15,pady=13,highlightbackground=EDGE,highlightthickness=1)
+        job.grid(row=0,column=1,sticky="nsew",padx=(6,0))
+        label(gpu,"GPU & billing",13,TEXT,CARD,"bold").pack(anchor="w")
+        status=label(gpu,"",11,PINK,CARD,"bold",textvariable=self.empire_panel.status,anchor="w",justify="left",wraplength=240);status.pack(fill="x",pady=(7,3))
+        detail=label(gpu,"",10,MUTED,CARD,textvariable=self.empire_panel.detail,anchor="w",justify="left",wraplength=240);detail.pack(fill="x")
+        bal=label(gpu,"",10,MUTED,CARD,textvariable=self.empire_panel.balance,anchor="w",justify="left",wraplength=240);bal.pack(fill="x",pady=(3,7))
+        button(gpu,"Manage GPU",lambda:self.jump("empire","GPU SESSION"),accent=PANEL).pack(anchor="w",pady=(3,4))
+        button(gpu,"Refresh status",self.check_gpu,accent=CARD,size=9).pack(anchor="w")
+        warning=label(gpu,"Closing Sugarplum does not stop billing.",9,MUTED,CARD,anchor="w",justify="left",wraplength=240);warning.pack(fill="x",pady=(5,0))
+        gpu.bind("<Configure>",lambda e:[w.configure(wraplength=max(100,e.width-32)) for w in (status,detail,bal,warning)])
+        label(job,"Current engraving",13,TEXT,CARD,"bold").pack(anchor="w")
+        photos=getattr(self.empire_panel.cloud_studio,"photos",None)
+        job_var=photos.status if photos is not None else self.empire_panel.cloud_studio.status
+        current=label(job,"",11,LAV,CARD,"bold",textvariable=job_var,anchor="w",justify="left",wraplength=240)
+        current.pack(fill="x",pady=(7,9))
+        job.bind("<Configure>",lambda e:current.configure(wraplength=max(100,e.width-32)))
+        button(job,"View artwork & proof",lambda:self.jump("studio","Create a new engraving"),accent=PANEL).pack(anchor="w",pady=(3,4))
+        button(job,"Export results",lambda:self.jump("studio","Proof threshold"),accent=CARD,size=9).pack(anchor="w")
+        label(frame,"Tools & resources",15,TEXT,BG,"bold").pack(anchor="w",pady=(1,7))
+        tiles=tk.Frame(frame,bg=BG);tiles.pack(fill="x")
+        for i in range(2):tiles.columnconfigure(i,weight=1,uniform="quick")
+        for i,(title,desc,fn) in enumerate([
+            ("Green Room","Chat, images and research",lambda:self.start("empire")),
+            ("Reading Room","Lessons and reference books",lambda:self.start("library")),
+            ("Google Drive & models","Storage, backup and cloud Gemma",lambda:self.jump("empire","STORAGE & MEMORY")),
+            ("Find a tool","Search every launcher command",self.open_search)]):
+            card=tk.Frame(tiles,bg=CARD,padx=12,pady=9,highlightbackground=EDGE,highlightthickness=1)
+            card.grid(row=i//2,column=i%2,sticky="nsew",padx=(0,6) if i%2==0 else (6,0),pady=(0,8))
+            button(card,title,fn,accent=CARD,anchor="w",size=11,padx=6,pady=5).pack(fill="x")
+            line=label(card,desc,9,MUTED,CARD,anchor="w",justify="left",wraplength=210);line.pack(fill="x",pady=(4,0))
+            card.bind("<Configure>",lambda e,w=line:w.configure(wraplength=max(100,e.width-25)))
+        self.bind_wheel(frame,wheel)
+
+    def check_gpu(self):
+        if not self.empire_panel.key.get().strip():self.show_page("empire")
+        else:self.empire_panel.connect()
+
+    def build_apps(self,parent):
+        heading=tk.Frame(parent,bg=BG,padx=20,pady=12);heading.pack(fill="x")
+        label(heading,"Installed & custom shortcuts",15,TEXT,BG,"bold").pack(side="left")
+        button(heading,"Add app",lambda:self.edit_app(),accent=PINK,fg=BG).pack(side="right",padx=(6,0))
+        button(heading,"Open project",self.open_project).pack(side="right")
+        self.cards_canvas,self.cards,self.scroll_cards=self.scroll_area(parent)
+
+    def close(self):
+        photos=getattr(self.empire_panel.cloud_studio,"photos",None)
+        if photos is not None and photos.busy:
+            if not messagebox.askyesno("Close Sugarplum","An upload or download may be interrupted. Running Pods will not stop. Close anyway?",parent=self.root):
+                return
+        if getattr(self.empire_panel.cloud_studio,"busy",False):
+            if not messagebox.askyesno("Cloud setup in progress","Closing can interrupt setup. A running Pod must be stopped separately. Close anyway?",parent=self.root):return
+        self.empire_panel.close()
+
+    def persist(self):
+        if self.config_error and CONFIG.exists():
+            backup=CONFIG.with_name("settings.invalid-"+uuid.uuid4().hex[:8]+".json")
+            shutil.copy2(CONFIG,backup)
+        save_config(self.cfg)
+        self.config_error=None
+        self.refresh()
+
+    def refresh(self):
+        repo=repo_from_config(self.cfg)
+        if repo and valid_repo(repo):
+            self.repo_label.configure(text=f"Project: {repo.name}")
+        else:
+            self.repo_label.configure(text="Project not connected · Settings")
+        for widget in self.cards.winfo_children():widget.destroy()
+        self.card_status={}
+        display={
+            "studio":("Understudy","Local engraving workspace","U"),
+            "empire":("Alphonse — Green Room","All conversations, artwork, research and model controls","A"),
+            "chat":("Green Room","Private chat with Alphonse","G"),
+            "library":("Reading Room","Textbooks and knowledge library","R"),
+            "managed":("Managed Understudy","Optional Stage Manager integration","M"),
+        }
+        for key,name,description,icon,accent in CORE:
+            if key=="chat":continue
+            name,description,icon=display.get(key,(name,description,icon))
+            self.add_card(key,name,description,icon,accent)
+        for row in self.cfg.get("extras",[]):
+            self.add_card(row["id"],row["name"],"Your custom shortcut","✧",LAV)
+        self.cards.update_idletasks()
+        self.cards_canvas.configure(scrollregion=self.cards_canvas.bbox("all"))
+
+    def add_card(self,key,name,description,icon,accent):
+        card=tk.Frame(self.cards,bg=CARD,highlightthickness=1,highlightbackground=EDGE)
+        card.pack(fill="x",pady=(0,9))
+        accent=PINK
+        tk.Frame(card,bg=BLUSH,width=4).pack(side="left",fill="y")
+        symbol=label(card,icon,14,accent,CARD,"bold",width=3)
+        symbol.pack(side="left",padx=(9,4),pady=10)
+        info=tk.Frame(card,bg=CARD)
+        info.pack(side="left",fill="both",expand=True,pady=10)
+        name_label=label(info,name,13,TEXT,CARD,"bold",anchor="w")
+        name_label.pack(anchor="w",fill="x")
+        label(info,description,9,MUTED,CARD,anchor="w",justify="left",wraplength=380).pack(anchor="w",fill="x")
+        status=label(info,"",9,GREEN,CARD,anchor="w")
+        status.pack(anchor="w",pady=(4,0))
+        self.card_status[key]=status
+        controls=tk.Frame(card,bg=CARD)
+        controls.pack(side="right",padx=(5,9),pady=9)
+        button(controls,"Open",lambda k=key:self.start(k),accent=PANEL,fg=TEXT).pack(fill="x",pady=(0,5))
+        button(controls,"Edit",lambda k=key:self.edit_app(k),accent=PANEL,size=9).pack(fill="x")
+        # Mousewheel works across the cards, without capturing other dialogs.
+        for widget in (card,symbol,info,name_label,status,*info.winfo_children(),controls,*controls.winfo_children()):
+            widget.bind("<MouseWheel>",self.scroll_cards)
+        self.update_card(key)
+
+    def update_card(self,key):
+        status=self.card_status.get(key)
+        if not status:return
+        proc=self.processes.get(key)
+        if proc is not None and proc.poll() is None:
+            status.configure(text="STARTED  •  PID "+str(proc.pid),fg=GREEN);return
+        if key in self.notes:
+            text,color=self.notes[key]
+            status.configure(text=text,fg=color);return
+        try:
+            target=target_for(self.cfg,key)
+            if target is None:
+                status.configure(text="Available · Open to install" if key=="empire" else "Not connected · Edit",fg=GOLD);return
+            validate_target(self.cfg,target)
+            status.configure(text="Ready",fg=GREEN)
+        except (OSError,ValueError):
+            status.configure(text="Check setup · Edit",fg=GOLD)
+
+    def open_judgment_room(self):
+        self.start("empire")
+
+    def start(self,key):
+        # Unified Green Room 1.0
+        if key=="chat":key="empire"
+        proc=self.processes.get(key)
+        if proc is not None and proc.poll() is None:
+            self.notice.configure(text="Already started by this launcher.");return
+        target=target_for(self.cfg,key)
+        if target is None and key=="empire":
+            repo=repo_from_config(self.cfg)
+            if repo and valid_repo(repo) and messagebox.askyesno("Install The Empire",
+                    "Install the bundled control center into your existing Understudy repository? Existing source files will not be overwritten, and no GPU is started.",parent=self.root):
+                try:
+                    msg=install_empire(repo);self.notice.configure(text=msg);self.refresh()
+                    target=target_for(self.cfg,key)
+                    if target is None:
+                        messagebox.showinfo("Empire setup",msg,parent=self.root);return
+                except (OSError,ValueError) as exc:
+                    messagebox.showerror("Empire setup",str(exc),parent=self.root);return
+            else:return
+        if target is None:
+            if messagebox.askyesno("Connect application",
+                    "This app wasn't found. Connect it now?",parent=self.root):
+                self.edit_app(key)
+            return
+        try:
+            old=os.environ.get("UNDERSTUDY_EMPIRE_AUTO")
+            try:
+                if key in ("studio","empire") and getattr(self.empire_panel,"_gemma_verified",False):
+                    os.environ["UNDERSTUDY_EMPIRE_AUTO"]="1"
+                proc,log=launch(self.cfg,key)
+            finally:
+                if old is None:os.environ.pop("UNDERSTUDY_EMPIRE_AUTO",None)
+                else:os.environ["UNDERSTUDY_EMPIRE_AUTO"]=old
+        except (OSError,ValueError) as exc:
+            messagebox.showerror("Could not launch",str(exc),parent=self.root)
+            self.notes[key]=("LAUNCH FAILED",ROSE);self.update_card(key);return
+        self.notes.pop(key,None)
+        if proc is None:
+            self.notes[key]=("HANDED TO WINDOWS",LAV)
+            self.notice.configure(text="Opened through Windows. Process status is unavailable.")
+        else:
+            self.processes[key]=proc;self.logs[key]=log
+            self.notice.configure(text="Application started. See logs if it closes unexpectedly.")
+        self.update_card(key)
+
+    def poll(self):
+        for key,proc in list(self.processes.items()):
+            result=proc.poll()
+            if result is None:continue
+            self.processes.pop(key,None)
+            if result==0:self.notes[key]=("CLOSED",MUTED)
+            else:
+                self.notes[key]=(f"EXIT CODE {result}  ·  See launch logs",ROSE)
+                self.notice.configure(text="An app exited with an error. See Launch logs.")
+            self.update_card(key)
+        self.root.after(900,self.poll)
+
+    def open_project(self):
+        repo=repo_from_config(self.cfg)
+        if not repo or not valid_repo(repo):self.settings();return
+        open_path(repo)
+
+    def open_logs(self):
+        LOGS.mkdir(parents=True,exist_ok=True);open_path(LOGS)
+
+    def dialog(self,title,width=620,height=360):
+        win=tk.Toplevel(self.root,bg=PANEL)
+        win.title(title);win.geometry(f"{width}x{height}");win.minsize(width,height)
+        win.transient(self.root);win.grab_set()
+        try:win.iconbitmap(str(APP_DIR/"assets"/"after-hours.ico"))
+        except tk.TclError:pass
+        wrap=tk.Frame(win,bg=PANEL,padx=20,pady=16)
+        wrap.pack(fill="both",expand=True)
+        return win,wrap
+
+    def field(self,body,name,var,browse=None):
+        label(body,name,10,MUTED,PANEL,"bold").pack(anchor="w",pady=(9,3))
+        row=tk.Frame(body,bg=PANEL);row.pack(fill="x")
+        e=entry(row,var);e.pack(side="left",fill="x",expand=True,ipady=6)
+        if browse:button(row,"Browse…",browse).pack(side="right",padx=(7,0))
+        return e
+
+    def settings(self):
+        win,body=self.dialog("Connect Understudy",680,330)
+        label(body,"Connect Understudy",21,TEXT,PANEL,"bold").pack(anchor="w")
+        repo=tk.StringVar(value=self.cfg.get("repo",""))
+        py=tk.StringVar(value=self.cfg.get("python",""))
+        def browse_repo():
+            p=filedialog.askdirectory(parent=win,title="Choose your Understudy repository",initialdir=repo.get() or str(Path.home()))
+            if p:repo.set(p)
+        def browse_py():
+            p=filedialog.askopenfilename(parent=win,title="Select Python executable",
+                filetypes=[("Python executable","python*.exe"),("All files","*")])
+            if p:py.set(p)
+        self.field(body,"UNDERSTUDY REPOSITORY (contains understudy2)",repo,browse_repo)
+        self.field(body,"PYTHON OVERRIDE (optional; defaults to repository .venv)",py,browse_py)
+        label(body,"No Python packages or models are installed by this launcher.",10,MUTED,PANEL,wraplength=590,justify="left").pack(anchor="w",pady=(8,0))
+        def save():
+            p=Path(repo.get().strip()).expanduser()
+            if not repo.get().strip() or not valid_repo(p):
+                messagebox.showerror("Choose the repository","Choose the folder containing your understudy2 directory.",parent=win);return
+            try:python_for(p,py.get().strip())
+            except OSError as exc:messagebox.showerror("Invalid Python",str(exc),parent=win);return
+            self.cfg["repo"]=str(p.resolve());self.cfg["python"]=py.get().strip()
+            self.notes.clear();self.persist();win.destroy()
+        button(body,"Save connection",save,accent=PINK,fg=WHITE).pack(anchor="e",pady=15)
+
+    def edit_app(self,key=None):
+        current=target_for(self.cfg,key) if key else None
+        custom=key is None or key not in CORE_IDS
+        original=next((r for r in self.cfg["extras"] if r["id"]==key),None)
+        title=original["name"] if original else next((r[1] for r in CORE if r[0]==key),"")
+        win,body=self.dialog("Add application" if not key else "Edit application",675,520)
+        label(body,"Application shortcut",20,TEXT,PANEL,"bold").pack(anchor="w")
+        name=tk.StringVar(value=title)
+        kind=tk.StringVar(value=current.kind if current else "file")
+        value=tk.StringVar(value=current.value if current else "")
+        args=tk.StringVar(value=json.dumps(current.args if current else [],ensure_ascii=False))
+        cwd=tk.StringVar(value=current.cwd if current else "")
+        if custom:self.field(body,"APP NAME",name)
+        label(body,"LAUNCH TYPE",10,MUTED,PANEL,"bold").pack(anchor="w",pady=(9,3))
+        modes={"file":"Windows app / .exe / .bat / shortcut","script":"Python script (.py)","module":"Python module (python -m)","studio_entry":"Built-in Understudy entry"}
+        selector=tk.OptionMenu(body,kind,*[k for k in modes if k!="studio_entry" or (current and current.kind=="studio_entry")])
+        selector.configure(bg=CARD,fg=TEXT,activebackground=PINK,activeforeground=TEXT,
+                           highlightthickness=0,font=(FONT,11),relief="flat")
+        selector["menu"].configure(bg=CARD,fg=TEXT)
+        selector.pack(anchor="w")
+        label(body,"file = Windows application   ·   script = .py file   ·   module = dotted Python name",9,MUTED,PANEL,wraplength=610).pack(anchor="w")
+        def browse():
+            p=filedialog.askopenfilename(parent=win,title="Choose existing application or shortcut",
+                filetypes=[("Applications and shortcuts","*.exe *.bat *.cmd *.lnk *.py *.pyw"),("All files","*")])
+            if p:
+                value.set(p);cwd.set(str(Path(p).parent))
+                kind.set("script" if Path(p).suffix.lower() in (".py",".pyw") else "file")
+        self.field(body,"FILE PATH OR PYTHON MODULE",value,browse)
+        self.field(body,'ARGUMENTS · JSON list, e.g. ["gui"]',args)
+        def browse_cwd():
+            p=filedialog.askdirectory(parent=win,title="Working directory")
+            if p:cwd.set(p)
+        self.field(body,"WORKING FOLDER (optional)",cwd,browse_cwd)
+        row=tk.Frame(body,bg=PANEL);row.pack(fill="x",pady=15)
+        def save():
+            try:
+                new=Target.from_dict({"kind":kind.get(),"value":value.get().strip(),"args":json.loads(args.get()),"cwd":cwd.get().strip()})
+                validate_target(self.cfg,new)
+                if custom:
+                    if not name.get().strip():raise ValueError("Give this app a name.")
+                    if original:
+                        original.update(name=name.get().strip(),target=asdict(new))
+                    else:
+                        self.cfg["extras"].append({"id":"extra-"+uuid.uuid4().hex[:12],"name":name.get().strip(),"target":asdict(new)})
+                else:self.cfg["overrides"][key]=asdict(new)
+                self.notes.pop(key,None);self.persist();win.destroy()
+            except (OSError,ValueError) as exc:messagebox.showerror("Check the shortcut",str(exc),parent=win)
+        def reset():
+            self.cfg["overrides"].pop(key,None);self.notes.pop(key,None);self.persist();win.destroy()
+        def remove():
+            if messagebox.askyesno("Remove shortcut","Remove only the launcher shortcut? The application itself is untouched.",parent=win):
+                self.cfg["extras"]=[x for x in self.cfg["extras"] if x["id"]!=key]
+                self.persist();win.destroy()
+        if custom and original:button(row,"Remove shortcut",remove,accent="#f1cad9").pack(side="left")
+        elif key in CORE_IDS:button(row,"Reset auto-detection",reset).pack(side="left")
+        button(row,"Save shortcut",save,accent=PINK,fg=WHITE).pack(side="right")
+
+    def callback_exception(self,kind,value,tb):
+        LOGS.mkdir(parents=True,exist_ok=True)
+        with (LOGS/"launcher-errors.log").open("a",encoding="utf-8") as f:traceback.print_exception(kind,value,tb,file=f)
+        messagebox.showerror("Launcher error",str(value),parent=self.root)
+
+def main():
+    root=tk.Tk()
+    Launcher(root)
+    root.mainloop()
+
+if __name__=="__main__":
+    main()

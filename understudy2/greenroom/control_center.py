@@ -5,7 +5,9 @@ from . import control_services as services
 import tkinter as tk
 from tkinter import ttk,messagebox,simpledialog,filedialog
 from . import config,memories,remember,edit,forget,set_config,THEMES,KINDS
-from .lounge_animation import Animator,command as animation_command
+from .bonbon_animation import Animator,command as animation_command
+from . import bonbon_ui as bb
+# BONBON_1_0
 from . import connected,supervisor,control_empire as empire,web_research as web
 from .research_viewer import Viewer
 from . import credential_store,vision_tools as vision,workload_ui
@@ -14,8 +16,8 @@ from . import unified_art,render_panel
 # Unified Green Room 1.0,academy_ui
 from PIL import Image,ImageTk,ImageGrab
 from io import BytesIO
-BG="#4b1037"; PANEL="#641c48"; CHAT="#fff0f5"; TEXT="#fff4f8"; GOLD="#efc674"
-PINK="#ffb5d2"; MUTED="#f0c1d9"; ACCENT="#d91472"; DARK="#360b29"
+BG=bb.BG; PANEL=bb.PANEL; CHAT=bb.CHAT; TEXT=bb.TEXT; GOLD=bb.GOLD
+PINK=bb.PINK; MUTED=bb.MUTED; ACCENT=bb.ACCENT; DARK=bb.DARK
 ASSET=Path(__file__).parent/"assets"/"alphonse-off-duty.png"
 
 class LargeInputDialog(simpledialog.Dialog):
@@ -67,7 +69,7 @@ class Conversation:
         self.backstage=Path(backstage);self.brain=brain or local_brain()
         self.prefs=self.brain.settings();self.history=[]
     def fast(self,text,model,persona,mode,emit):
-        reply=connected.fast_reply(self.backstage,self.brain,text,model,persona,self.history,mode,emit)
+        reply=connected.fast_reply(self.backstage,self.brain,text,model,persona,__import__(__package__+".bloom",fromlist=["recall"]).recall(self.backstage,text,self.history),mode,emit)
         self.history=(self.history+[{"role":"user","content":text},{"role":"assistant","content":reply}])[-6:]
         return reply
     def reply(self,text,model,persona):
@@ -97,29 +99,18 @@ def launch(backstage):
         root=TkinterDnD.Tk();drag_type=DND_FILES
     except (ImportError,RuntimeError,tk.TclError):
         root=tk.Tk();drag_type=None
-    root.title("Alphonse · Green Room");root.geometry(f"{min(1420,root.winfo_screenwidth()-40)}x{min(860,root.winfo_screenheight()-85)}");root.minsize(900,600);root.configure(bg=BG)
-    root.grid_columnconfigure(0,minsize=195);root.grid_columnconfigure(1,weight=1);root.grid_columnconfigure(2,minsize=290);root.grid_rowconfigure(0,weight=1)
+    root.title("Bonbon · Alphonse");root.geometry(f"{min(1420,root.winfo_screenwidth()-30)}x{min(900,root.winfo_screenheight()-85)}");root.minsize(760,480);root.configure(bg=BG)
+    root.grid_columnconfigure(0,minsize=190);root.grid_columnconfigure(1,weight=1,minsize=320);root.grid_columnconfigure(2,minsize=275);root.grid_rowconfigure(0,weight=1)
     archive=services.Archive(backstage);chat_id=None;replaying=False
     cloud_busy=False;cloud_key=os.environ.get("RUNPOD_API_KEY","");pod_id=""
     pod_status=tk.StringVar(value="RunPod · not checked");drive_state=tk.StringVar(value="Drive · not checked")
-    sidebar=tk.Frame(root,bg=DARK,width=195);sidebar.grid(row=0,column=0,sticky="nsew");sidebar.grid_propagate(False)
-    tk.Label(sidebar,text="GREEN ROOM",font=("Georgia",14,"bold"),bg=DARK,fg=GOLD).pack(pady=(18,10))
+    sidebar=bb.panel(root,0,DARK,fit_height=True)
+    tk.Label(sidebar,text="Bonbon",font=("Georgia",24,"bold"),bg=DARK,fg=ACCENT).pack(anchor="w",padx=14,pady=(13,3))
     nav=tk.Frame(sidebar,bg=DARK);nav.pack(fill="x",padx=10)
     recent=tk.Frame(sidebar,bg=DARK);recent.pack(fill="both",expand=True,padx=10,pady=10)
     try:root.tk.call("tk","scaling",max(1.0,float(root.tk.call("tk","scaling"))))
     except tk.TclError:pass
-    style=ttk.Style(root);style.theme_use("clam")
-    style.configure(".",font=("Segoe UI",10),background=BG,foreground=TEXT)
-    style.configure("TButton",padding=(8,4),background=PANEL,foreground=TEXT,bordercolor=PANEL)
-    style.map("TButton",background=[("disabled",DARK),("active","#5b334e")],foreground=[("disabled",MUTED)])
-    style.configure("Accent.TButton",background=ACCENT,foreground="#ffffff",font=("Segoe UI",10,"bold"))
-    style.map("Accent.TButton",background=[("disabled","#4a303c"),("active","#cf5f99")])
-    style.configure("TCombobox",fieldbackground=PANEL,foreground=TEXT,background=PANEL,arrowcolor=GOLD,padding=4)
-    style.map("TCombobox",fieldbackground=[("readonly",PANEL)],foreground=[("readonly",TEXT)])
-    style.configure("Treeview",background=CHAT,fieldbackground=CHAT,foreground=TEXT,rowheight=28)
-    style.configure("Treeview.Heading",background=PANEL,foreground=GOLD,font=("Segoe UI",10,"bold"))
-    style.map("Treeview",background=[("selected",ACCENT)],foreground=[("selected","white")])
-    root.option_add("*TCombobox*Listbox.background",PANEL);root.option_add("*TCombobox*Listbox.foreground",TEXT)
+    bb.theme(root)
     status=tk.StringVar(value="Ready · local text chat")
     profile=tk.StringVar(value=config(backstage)["theme"])
     current_model=con.prefs.get("model",con.brain.MODELS[0])
@@ -142,11 +133,11 @@ def launch(backstage):
     render=render_panel.RenderPanel(root,backstage,art,lambda:busy or cloud_busy,sync_busy=lambda on:sync_busy(on),status=status,append=lambda w,t:append(w,t))
     try:approved=web.load_domains(backstage)
     except Exception:approved=[]
-    portrait=tk.Frame(root,bg=PANEL,width=290);portrait.grid(row=0,column=2,sticky="nsew");portrait.grid_propagate(False)
-    portrait.grid_columnconfigure(0,weight=1);portrait.grid_rowconfigure(2,weight=1)
-    tk.Label(portrait,text="LITTLE G",font=("Georgia",15,"bold"),fg=GOLD,bg=PANEL).grid(row=0,column=0,pady=(12,0))
-    tk.Label(portrait,text="Alphonse",font=("Georgia",22),fg=TEXT,bg=PANEL).grid(row=1,column=0)
-    av=tk.Canvas(portrait,bg=PANEL,highlightthickness=0,width=240,height=100)
+    portrait=bb.panel(root,2,PANEL,fit_height=True)
+    portrait.grid_columnconfigure(0,weight=1)
+    tk.Label(portrait,text="Your little raven",font=("Georgia",12,"italic"),fg=MUTED,bg=PANEL).grid(row=0,column=0,pady=(12,0))
+    tk.Label(portrait,text="Al",font=("Georgia",22),fg=TEXT,bg=PANEL).grid(row=1,column=0)
+    av=tk.Canvas(portrait,bg=PANEL,highlightthickness=0,width=240,height=265)
     av.grid(row=2,column=0,sticky="nsew",padx=5,pady=3)
     badge=tk.Label(portrait,text="OFF DUTY",bg=PANEL,fg=PINK,font=("Segoe UI",9,"bold"),wraplength=270)
     badge.grid(row=3,column=0,pady=2)
@@ -155,7 +146,7 @@ def launch(backstage):
     antics.grid_columnconfigure(0,weight=1);antics.grid_columnconfigure(1,weight=1)
     def play_antics(mode):
         pause.set(False);animator.trigger(mode)
-    anim_buttons=[("Dance","dance"),("Make it rain","rain"),("Smoke","smoke"),("Sip wine","wine"),("Bling","bling"),("Surprise me","surprise")]
+    anim_buttons=[("Dance","dance"),("Cherry shower","rain"),("Smoke break","smoke"),("Cheers","wine"),("Sparkles","bling"),("Surprise","surprise")]
     for i,(label,mode) in enumerate(anim_buttons):
         ttk.Button(antics,text=label,command=lambda m=mode:play_antics(m)).grid(row=i//2,column=i%2,sticky="ew",padx=2,pady=2)
     auto=tk.BooleanVar(value=True);pause=tk.BooleanVar(value=False)
@@ -174,10 +165,10 @@ def launch(backstage):
         current=config(backstage);mcount.set(f"{current['memory_count']} personal memories"+(" · disabled" if not current['enabled'] else ""))
         profile.set(current["theme"])
     ttk.Button(portrait,textvariable=mcount,command=lambda:open_memories()).grid(row=8,column=0,sticky="ew",padx=14,pady=(0,8))
-    main=tk.Frame(root,bg=BG);main.grid(row=0,column=1,sticky="nsew",padx=16,pady=12)
-    main.grid_columnconfigure(0,weight=1);main.grid_rowconfigure(1,weight=1,minsize=40);main.grid_rowconfigure(2,minsize=104)
+    main=bb.panel(root,1,BG,minimum=465,fit_height=True)
+    main.grid_columnconfigure(0,weight=1);main.grid_rowconfigure(1,weight=1,minsize=180);main.grid_rowconfigure(2,minsize=104)
     header=tk.Frame(main,bg=BG);header.grid(row=0,column=0,sticky="ew",pady=(0,8))
-    tk.Label(header,text="Good evening, Mel.",bg=BG,fg=TEXT,font=("Georgia",22)).pack(side="left")
+    tk.Label(header,text="Conversations",bg=BG,fg=TEXT,font=("Georgia",22)).pack(anchor="w")
     tk.Label(header,text="Model",fg=MUTED,bg=BG).pack(side="right",padx=(8,0))
     model_combo=ttk.Combobox(header,textvariable=model,values=list(con.brain.MODELS),state="readonly",width=15)
     model_combo.pack(side="right")
@@ -294,7 +285,7 @@ def launch(backstage):
             widget.drop_target_register(drag_type);widget.dnd_bind("<<Drop>>",drop_images)
     entry.bind("<Control-v>",paste_image);entry.bind("<Control-V>",paste_image)
     tk.Label(imagebar,textvariable=attach_status,bg=BG,fg=MUTED).pack(side="left",padx=(0,5))
-    for label,fn in (("Attach",choose_images),("Paste image",paste_image),("Find similar",lambda:start_image_search()),("Clear",clear_attachments)):
+    for label,fn in (("Add photo",choose_images),("Paste image",paste_image),("Find similar",lambda:start_image_search()),("Clear",clear_attachments)):
         ttk.Button(imagebar,text=label,command=fn).pack(side="left",padx=2)
     def attach_art():
         if busy or cloud_busy:return
@@ -392,6 +383,8 @@ def launch(backstage):
     def sync_busy(active):
         nonlocal busy,stream_started
         busy=active
+        if active:bonbon_progress.start(12)
+        else:bonbon_progress.stop()
         if active:stream_started=False
         modecombo.configure(state="disabled" if busy else "readonly")
         send.configure(state="disabled" if busy else "normal")
@@ -443,6 +436,7 @@ def launch(backstage):
     entry.bind("<Return>",enter)
     root.bind("<Control-l>",lambda _:entry.focus_set())
     bottom=tk.Frame(main,bg=BG);bottom.grid(row=3,column=0,sticky="ew",pady=(5,0))
+    bonbon_progress=ttk.Progressbar(main,mode="indeterminate");bonbon_progress.grid(row=5,column=0,sticky="ew",pady=(2,4))
     tk.Label(bottom,textvariable=status,bg=BG,fg=MUTED,anchor="w",wraplength=520).pack(side="left",fill="x",expand=True)
     tk.Label(bottom,text="Shift+Enter · newline",fg=MUTED,bg=BG,font=("Segoe UI",9)).pack(side="right")
     def chunk(piece):
@@ -629,10 +623,12 @@ def launch(backstage):
         box.bind("<<ListboxSelect>>",display);reload()
         ttk.Button(win,text="Delete selected note",command=delete).pack(pady=6)
     search_var=tk.StringVar()
-    tk.Label(recent,text="SAVED CONVERSATIONS",bg=DARK,fg=GOLD,font=("Segoe UI",9,"bold")).pack(anchor="w")
+    tk.Label(recent,text="YOUR CHAT HISTORY",bg=DARK,fg=GOLD,font=("Segoe UI",9,"bold")).pack(anchor="w")
     ttk.Entry(recent,textvariable=search_var).pack(fill="x",pady=6)
-    chats=tk.Listbox(recent,bg=PANEL,fg=TEXT,selectbackground=ACCENT,relief="flat",exportselection=False)
-    chats.pack(fill="both",expand=True)
+    chatlist=tk.Frame(recent,bg=DARK);chatlist.pack(fill="both",expand=True)
+    chats=tk.Listbox(chatlist,height=7,bg=CHAT,fg=TEXT,selectbackground=ACCENT,selectforeground="white",relief="flat",exportselection=False)
+    chats.pack(side="left",fill="both",expand=True)
+    chat_scroll=ttk.Scrollbar(chatlist,command=chats.yview);chat_scroll.pack(side="right",fill="y");chats.configure(yscrollcommand=chat_scroll.set)
     rows=[]
     def refresh_chats(*_):
         rows[:]=archive.list(search_var.get());chats.delete(0,"end")
@@ -799,10 +795,7 @@ def launch(backstage):
         except queue.Empty:pass
         if not closing:root.after(100,cloud_poll)
     def popup(title,description):
-        win=tk.Toplevel(root);win.title(title);win.configure(bg=BG);win.geometry("540x400");win.transient(root)
-        tk.Label(win,text=title,font=("Georgia",19,"bold"),fg=GOLD,bg=BG).pack(anchor="w",padx=16,pady=(14,6))
-        tk.Label(win,text=description,fg=TEXT,bg=BG,justify="left",wraplength=500).pack(fill="x",padx=16,pady=4)
-        return win
+        return bb.popup(root,title,description)
     def btn(parent,label,fn):
         return ttk.Button(parent,text=label,command=fn)
     def research_panel():
@@ -953,11 +946,20 @@ def launch(backstage):
         academy_window=academy_ui.open_panel(root,backstage,con.brain,lambda:tuple(attachments),lambda:busy or cloud_busy,sync_busy,start_research,workloads,open_journal)
     menubar.add_command(label="Academy",command=academy_panel)
     menubar.add_command(label="Empire Workloads",command=workloads)
-    for label,fn in (("Academy",academy_panel),("Workloads",workloads),("Conversations",lambda:entry.focus_set()),("Memory",open_memories),("Library",library_panel),("Research",research_panel),("Laboratory",laboratory_panel),("RunPod",runpod_panel),("Google Drive",drive_panel),("Settings",settings_panel),("+ New conversation",clear_chat)):
+    def bonbon_preferences():
+        bb.open_preferences(root,backstage)
+    ttk.Button(nav,text="+ New conversation",style="Accent.TButton",command=clear_chat).pack(fill="x",pady=(3,7))
+    ttk.Button(nav,text="Preferences & opinions",command=bonbon_preferences).pack(fill="x",pady=2)
+    ttk.Button(nav,text="Journal",command=open_journal).pack(fill="x",pady=2)
+    ttk.Button(nav,text="Research a topic",command=start_research).pack(fill="x",pady=2)
+    ttk.Button(nav,text="Stop research",command=stop_research).pack(fill="x",pady=2)
+    if "open_exploration" in locals():
+        ttk.Button(nav,text="Study a website",command=open_exploration).pack(fill="x",pady=2)
+    for label,fn in (("Academy",academy_panel),("Atelier / rendering",workloads),("Conversations",lambda:entry.focus_set()),("Memory",open_memories),("Library",library_panel),("Internet settings",research_panel),("Experiments",laboratory_panel),("RunPod",runpod_panel),("Google Drive",drive_panel),("Settings",settings_panel)):
         btn(nav,label,fn).pack(fill="x",pady=2)
     # Quick controls below the existing animated raven.
     quick=tk.Frame(portrait,bg=PANEL);quick.grid(row=9,column=0,sticky="ew",padx=12,pady=(0,8))
-    tk.Label(quick,text="BRAIN",bg=PANEL,fg=GOLD,font=("Segoe UI",9,"bold")).pack(anchor="w")
+    tk.Label(quick,text="PROCESSING MODE",bg=PANEL,fg=GOLD,font=("Segoe UI",9,"bold")).pack(anchor="w")
     modes=tk.Frame(quick,bg=PANEL);modes.pack(fill="x")
     def choose_brain(mode):
         if not busy and not cloud_busy:chat_mode.set(mode)
@@ -974,6 +976,14 @@ def launch(backstage):
         if n:status.set(f"Imported {n} stencil conversations into Green Room.")
         if skipped:status.set(f"Imported {n}; {skipped} old transcript files skipped. Originals retained.")
     except Exception as exc:status.set("Old transcript import unavailable: "+str(exc))
+    # BONBON_BLOOM_1
+    from . import bloom
+    growth=bloom.Shelf(backstage)
+    def open_growth():
+        bloom.open_book(root,growth,entry,log,lambda:busy or cloud_busy)
+    ttk.Button(nav,text="Growth journal",style="Accent.TButton",command=open_growth).pack(before=nav.winfo_children()[0],fill="x",pady=4)
+    menubar.add_command(label="Bloom",command=open_growth)
+    root.bind("<Control-j>",lambda event:open_growth())
     initial=archive.list()
     if initial:load_chat(initial[0][0])
     else:clear_chat()
@@ -984,6 +994,12 @@ def launch(backstage):
             model_combo.configure(values=tuple(model_combo["values"])+(empire.MODEL,))
         model.set(empire.MODEL)
         status.set("Gemma 27B · existing RunPod tunnel connected. Send a message to test inference.")
+    # ALPHONSE_ORCHESTRATION_V3
+    def open_orchestration():
+        from . import orchestration_ui as _orch_ui
+        return _orch_ui.open_panel(root,backstage,con.brain,lambda:busy or cloud_busy,sync_busy)
+    menubar.add_command(label="Orchestration",command=open_orchestration)
+    ttk.Button(nav,text="Orchestration",command=open_orchestration).pack(fill="x",pady=2)
     root.protocol("WM_DELETE_WINDOW",close);refresh_count();root.after(80,poll);root.after(100,cloud_poll);entry.focus_set();root.mainloop()
 
 def main():

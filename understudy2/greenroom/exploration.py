@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from io import BytesIO
 from datetime import datetime, timezone
+from . import exploration_transport as _exploration_net
 from . import web_research as web, connected, vision_tools as vision
 from .exploration_motion import Control, Motion
 
@@ -66,38 +67,8 @@ class Fetch:
             try:route.abort()
             except Exception:pass
     def fetch(self,route):
-        check(self.cancel);req=route.request
-        if req.method not in ("GET","HEAD"):raise PermissionError("Read-only GET/HEAD.")
-        u=web.policy(req.url,self.mode,self.domains)
-        if req.is_navigation_request():
-            safe_link(u,self.root,self.mode,self.domains)
-            self.robots.allowed(u,False)
-        self.requests+=1
-        if self.requests>MAX_REQUESTS or self.total>=MAX_TOTAL:raise RuntimeError("Site transfer budget reached.")
-        parts=urlsplit(u)
-        host=parts.hostname
-        ip=web.public_addresses(host,self.cancel)[0]
-        conn=web.PinnedHTTPS(host,ip,8)
-        with web.interruptible(conn,self.cancel,12):
-            req_headers={"User-Agent":web.AGENT,"Accept":req.headers.get("accept","*/*"),"Accept-Encoding":"identity","Connection":"close"}
-            # Needed for cross-origin assets; never pass the browser's cookies/auth, Referer or other headers.
-            if "origin" in req.headers:
-                origin=req.headers["origin"]
-                if origin in ("null","https://"+urlsplit(self.root).hostname):req_headers["Origin"]=origin
-            conn.request(req.method,parts.path+("?" + parts.query if parts.query else ""),headers=req_headers)
-            r=conn.getresponse()
-            if r.status in (401,403,429):raise RuntimeError(f"HTTP {r.status}; no bypass attempted.")
-            if r.status<200 or r.status>=400:raise RuntimeError(f"HTTP {r.status}")
-            if "attachment" in r.getheader("Content-Disposition","").lower():raise RuntimeError("Downloads disabled.")
-            if r.getheader("Content-Encoding","identity").lower() not in ("identity",""):raise RuntimeError("Unsupported encoding.")
-            limit=min(MAX_RESOURCE,MAX_TOTAL-self.total)
-            data=r.read(limit+1)
-            if len(data)>limit:raise RuntimeError("Resource exceeds transfer limit.")
-            self.total+=len(data)
-            strip={"set-cookie","content-length","transfer-encoding","connection","content-encoding","alt-svc","proxy-authenticate","www-authenticate"}
-            headers={k.lower():v for k,v in r.getheaders() if k.lower() not in strip}
-            # Browser follows redirects through the same policy interceptor.
-            route.fulfill(status=r.status,headers=headers,body=data)
+        from . import exploration_transport as _net  # ALPHONSE_EXPLORATION_NETWORK_FIX_1
+        return _net.fetch(self, route)
 
 def browser_options(executable=None):
     options=dict(headless=False,chromium_sandbox=True,args=["--proxy-server=http://127.0.0.1:9","--proxy-bypass-list=<-loopback>",
@@ -161,7 +132,7 @@ def open_pages(start,mode,domains,cancel,emit,page_limit=3,image_limit=4,fetch_f
                     if not clicked or page.url==before_click:
                         emit(("Opening direct URL: " if len(seen)==1 else "Opening previously discovered link directly (no current clickable target): ")+url)
                         control.checkpoint(page)
-                        response=page.goto(url,wait_until="domcontentloaded",timeout=25000)
+                        response=_exploration_net.navigate(page,url,emit,cancel)
                         if response is None or response.status>=400:raise RuntimeError("Page did not return a readable response.")
                     else:
                         try:page.wait_for_load_state("domcontentloaded",timeout=10000)
