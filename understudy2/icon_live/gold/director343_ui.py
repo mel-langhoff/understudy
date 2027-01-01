@@ -56,6 +56,19 @@ class Unchained(QDialog):
         sam.setWordWrap(True);v.addWidget(sam);self.sampler_label=sam
         options=QHBoxLayout();v.addLayout(options)
         self.directed=QCheckBox("Use approved source direction");options.addWidget(self.directed)
+        # Icon Gemma 27B pipeline v1
+        brainrow=QHBoxLayout();v.addLayout(brainrow)
+        brainrow.addWidget(QLabel("Alphonse vision"))
+        self.vision_brain=QComboBox()
+        self.vision_brain.addItems(["Local Gemma 4B (CPU)","Gemma 27B (RunPod)"])
+        self.vision_brain.setToolTip("Remote vision sends reduced source/artwork previews and lesson context over the existing SSH tunnel. RunPod bills while running. No Pod starts automatically.")
+        brainrow.addWidget(self.vision_brain,1)
+        self.vision_brain.currentIndexChanged.connect(lambda i:setattr(self.session,"remote_vision",i==1))
+        self.session.remote_vision=False
+        # Connected Edition 1.0
+        import os
+        if os.environ.get("UNDERSTUDY_EMPIRE_AUTO")=="1":
+            self.vision_brain.setCurrentIndex(1)
         self.examiner=QCheckBox("Examiner · two-pass")
         from ...examiner import enabled as _examiner_enabled
         self.examiner.setChecked(_examiner_enabled(self.session.backstage))
@@ -123,6 +136,7 @@ class Unchained(QDialog):
         self.timer=QTimer(self);self.timer.timeout.connect(self.poll);self.stage_profile.currentIndexChanged.connect(self.refresh_stagehand);self.directed.toggled.connect(self.refresh_stagehand);self.sync()
     def sync(self):
         idle=self.work is None;s=self.session;ready=s.raw is not None
+        self.vision_brain.setEnabled(idle)
         self.stage_profile.setEnabled(idle and not s.started);self.stage_audit_btn.setEnabled(idle and ready and s.folder is not None);self.performance_btn.setEnabled(idle)
         self.directed.setEnabled(idle and not s.started);self.generate_btn.setEnabled(idle and not s.started);self.examiner.setEnabled(idle and not s.started)
         self.reuse_btn.setEnabled(idle and not s.started);self.inspect_btn.setEnabled(idle and not s.started);self.approve_btn.setEnabled(idle and not s.started)
@@ -147,6 +161,7 @@ class Unchained(QDialog):
         self._stagehand_plan=None
         if hasattr(self,"timer"):self.sync()
     def inspect(self):
+        if self.session.remote_vision and QMessageBox.question(self,"Gemma 27B source analysis","Send reduced source image and relevant lesson context to your running RunPod Gemma 27B through SSH? GPU billing continues until stopped.")!=QMessageBox.StandardButton.Yes:return
         self.session.scholar_enabled=self.scholar.isChecked()
         self.session.examiner_enabled=self.examiner.isChecked()
         self.begin("inventory",self.session.inspect)
@@ -293,6 +308,7 @@ class Unchained(QDialog):
     def makeup(self):
         self.begin("makeup",self.session.makeup)
     def critique(self):
+        if self.session.remote_vision and QMessageBox.question(self,"Gemma 27B critique","Send reduced source, raw and proof previews plus approved inventory and lesson context to your running RunPod through SSH?")!=QMessageBox.StandardButton.Yes:return
         variant=self.variant.currentData();threshold=self.threshold.value()
         self.begin("critique",lambda emit,cancel:self.session.critique(variant,threshold,emit,cancel))
     def refresh(self,*_):

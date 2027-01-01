@@ -1,0 +1,13 @@
+{
+  "repo": "C:\\Users\\mlang\\Documents\\coding_projects\\understudy",
+  "before": {
+    "control_center.py": "d6da9964f8fd5d334502e8500ac205f4beb1189c78deb95b5f80fcaa4f751ed1",
+    "exploration.py": null,
+    "exploration_ui.py": null
+  },
+  "after": {
+    "control_center.py": "b709d1e9baaccb00b7913d6ac8e73c2c97fdbe4aea8fbf706d11e895c990c012",
+    "exploration.py": "0d3582575c45f3dd4034612858fdfcaa6acd20ee5527b5f471dee53f754a88da",
+    "exploration_ui.py": "824f906421484416fa67358c0a9a5a229393aaa8c76630ea6406a56c62d6a910"
+  }
+}

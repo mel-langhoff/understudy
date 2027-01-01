@@ -124,7 +124,8 @@ def context(backstage,text,persona="Art Director"):
     if not c["enabled"]:return {"system":"","memories":[],"theme":"disabled"}
     theme=c["theme"]
     if theme=="auto":theme=PERSONA_THEME.get(persona,"auto")
-    return {"system":CORE+" Character mode: "+THEMES[theme],"memories":select(backstage,text),"theme":theme}
+    from .reply_style import INSTRUCTION
+    return {"system":CORE+" Character mode: "+THEMES[theme]+" "+INSTRUCTION,"memories":select(backstage,text),"theme":theme}
 
 def handle(backstage,text):
     """Recognize whole-message, explicit owner requests only. No model decides to persist."""
@@ -152,3 +153,10 @@ def handle(backstage,text):
         set_config(backstage,"theme",theme)
         return "Character mode: "+theme+". Artistic rules and tools remain unchanged."
     return None
+
+# Alphonse natural chat v1
+
+# ALPHONSE_CLOCK_1
+from .local_clock import wrap_context as _clock_context, wrap_handle as _clock_handle
+context = _clock_context(context)
+handle = _clock_handle(handle)

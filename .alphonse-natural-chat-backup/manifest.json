@@ -1,0 +1,37 @@
+{
+  "understudy2\\greenroom\\connected.py": {
+    "before": "10d9a6fddffd6951489fa131353aa2d66586deaecd1de7f9d5ccb3cfafa4e8b2",
+    "after": "17999c8c15cd3fe5d80a1f0dbad64728c4e2c34f4b4c6f389bab9792de413a6a",
+    "backup": "0.bak"
+  },
+  "understudy2\\greenroom\\control_empire.py": {
+    "before": "6f0f0530f6ee39165322a3150cf55c53e2df47d174bfb6ffe2e580b89e7a00e5",
+    "after": "906b0170ae4d5a115dcfe93c85ed7d3415fb4fa8563c2f375d9b23965e6b9498",
+    "backup": "1.bak"
+  },
+  "understudy2\\greenroom\\__init__.py": {
+    "before": "bfd8deb6355f540933bd2e41ff3355784c4a75f4570d33a1d44c36279f6752e3",
+    "after": "8f7bcbeacf6bd4f088a068c22d38cb61cd730c365834f83b0ed3898f55eceb8f",
+    "backup": "2.bak"
+  },
+  "understudy2\\greenroom\\control_center.py": {
+    "before": "b709d1e9baaccb00b7913d6ac8e73c2c97fdbe4aea8fbf706d11e895c990c012",
+    "after": "91ecf8e5ec5f2a2e8e8114a363fe3ce5aeb9e35b34962b1d07a948e69e09d8bf",
+    "backup": "3.bak"
+  },
+  "understudy2\\greenroom\\lounge.py": {
+    "before": "968f8856f167fb4af2ff531f18a12af948dcc31da01e0c4c54c80c60843fb7f5",
+    "after": "67697821aba111c313127a8bf3fe1d58e65be1edaf69036d527f3d96c64579cc",
+    "backup": "4.bak"
+  },
+  "understudy2\\themes\\alphonse_live_chat.py": {
+    "before": "375500120392d5c7a44276109a05999f8ce406ba6e198edb50c97e0698eea325",
+    "after": "f2c70a59959c74c24e95a7caee6aa7cdd055aebae92d67a9f5fd3062c95ebb3d",
+    "backup": "5.bak"
+  },
+  "understudy2\\greenroom\\reply_style.py": {
+    "before": null,
+    "after": "5b7096bc5b88ac8403aafd6211ffd48d6073605dccd0dff143736997dd1b1500",
+    "backup": "6.bak"
+  }
+}

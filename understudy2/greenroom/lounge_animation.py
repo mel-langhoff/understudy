@@ -40,7 +40,10 @@ class Animator:
         self.canvas=canvas;self.badge=badge;self.scene=Scene();self.rng=random.Random(28)
         self.originals={};self.frames={};self.size=(0,0);self.last_key=None;self.closed=False;self.resize_job=None
         self.base_bg=canvas.cget("background")
-        for name,file in (("idle","alphonse-cash.png"),("dance","alphonse-dance.gif"),("wine","alphonse-wine.gif")):
+        # Illustrated Green Room portrait; original performance GIFs stay intact.
+        self.illustrated=(ASSETS/"alphonse-illustrated.png").is_file()
+        idle_file="alphonse-illustrated.png" if self.illustrated else "alphonse-cash.png"
+        for name,file in (("idle",idle_file),("dance","alphonse-dance.gif"),("wine","alphonse-wine.gif")):
             path=ASSETS/file
             if not path.is_file() and name=="idle":path=ASSETS/"alphonse-off-duty.png"
             if path.is_file():
@@ -94,6 +97,7 @@ class Animator:
         if not self.scene.paused and name=="idle":
             dy=math.sin(t*2.3)*1.8
             if mode=="rain":dx=math.sin(t*7)*3
+            if mode=="smoke" and self.illustrated:dy-=math.sin(t*2)*2.5
             if mode=="bling":dy-=abs(math.sin(t*5))*7
             if mode=="dance":dx=math.sin(t*9)*9;dy-=abs(math.sin(t*10))*9
         c.coords(self.sprite,w/2+dx,h/2+dy)
@@ -107,7 +111,7 @@ class Animator:
                 tilt=math.sin(t*4+angle)*5
                 c.create_polygon(x-10,y-5,x+10,y-5+tilt,x+9,y+5+tilt,x-11,y+5,fill="#77b98b",outline="#e0e9a7",width=1,tags="effect")
                 c.create_text(x,y+tilt/2,text="$",fill="#1d573b",font=("Segoe UI",8,"bold"),tags="effect")
-        if mode in ("idle","smoke"):
+        if mode in ("idle","smoke") and not self.illustrated:
             # Wavy translucent-looking curls above the cigarette; no source file changes.
             left=w/2-size[0]/2+dx;top=h/2-size[1]/2+dy
             for j in range(4 if mode=="idle" else 8):
@@ -116,6 +120,11 @@ class Animator:
                 y=top+size[1]*(.34-.25*phase)
                 shade=("#ae9ca9","#93818d","#776572","#61515f")[min(3,int(phase*4))]
                 c.create_line(x,y,x+6,y-7,x-2,y-14,x+5,y-22,fill=shade,width=max(1,2-int(phase)),smooth=True,tags="effect")
+        if mode=="smoke" and self.illustrated:
+            cx=w/2-size[0]/2+dx+size[0]*.758
+            cy=h/2-size[1]/2+dy+size[1]*.372
+            r=1.0+1.2*abs(math.sin(t*4.5))
+            c.create_oval(cx-r,cy-r,cx+r,cy+r,fill="#ffbd8a",outline="",tags="effect")
         if mode=="bling":
             for a,b,phase in self.sparkles:
                 x=a*w;y=b*h;r=2+5*abs(math.sin(t*4+phase))

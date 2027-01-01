@@ -28,8 +28,14 @@ class Conversation:
         return reply
     def reply(self,text,model,persona):
         direct=supervisor.respond(self.backstage,text)
+        if direct is None:
+            from . import handle
+            direct=handle(self.backstage,text)
         r={"reply":direct} if direct is not None else self.brain.ask(text,model,persona,{},list(self.history),[],self.backstage,prefs=self.prefs)
         if not isinstance(r,dict) or not isinstance(r.get("reply"),str) or not r["reply"].strip():raise RuntimeError("Local model returned no reply.")
+        if direct is None:
+            from .reply_style import clean
+            r = dict(r, reply=clean(r["reply"]))
         self.history=(self.history+[{"role":"user","content":text},{"role":"assistant","content":r["reply"]}])[-6:]
         return r["reply"]
     def clear(self):self.history=[]
@@ -349,3 +355,5 @@ def main():
     p.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[3]);a=p.parse_args()
     launch(a.root.resolve()/"backstage")
 if __name__=="__main__":main()
+
+# Alphonse natural chat v1

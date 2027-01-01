@@ -1,0 +1,18 @@
+{
+  "old": {
+    "control_center.py": "a5447fce34d9165db6c09b4a63364c6a2b2c9f7961a262fb6c280f26aff18f06",
+    "render_panel.py": null,
+    "render_bridge/core.py": null,
+    "render_bridge/drive_worker.py": null,
+    "render_bridge/photo_core.py": null,
+    "render_bridge/__init__.py": null
+  },
+  "new": {
+    "control_center.py": "ed6055a6dbfa6caacf584d3c9a72592ccd889e3a5cf2a3c95963974ae1299e60",
+    "render_panel.py": "77dd341528a849921e649c81753d1338f196e28bfdc35cdd7079df52017bfde9",
+    "render_bridge/core.py": "2c0698df5a280a6143e4730afc66e286381d4cbd16f8f58364792b7ed63976e0",
+    "render_bridge/drive_worker.py": "dfe65974133b6ac1bdc7bc5cf30113dca220822beb0a159428a6046d8c806c55",
+    "render_bridge/photo_core.py": "e7806cbfa577f2c5c86f00eb3d17085c8b359032dc13491eec1e1ca62bce7c77",
+    "render_bridge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

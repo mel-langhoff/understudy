@@ -8,12 +8,51 @@ from . import config,memories,remember,edit,forget,set_config,THEMES,KINDS
 from .lounge_animation import Animator,command as animation_command
 from . import connected,supervisor,control_empire as empire,web_research as web
 from .research_viewer import Viewer
-from . import credential_store,vision_tools as vision,workload_ui,academy_ui
+from . import credential_store,vision_tools as vision,workload_ui
+from . import unified_art,render_panel
+# Green Room Render 1.1
+# Unified Green Room 1.0,academy_ui
 from PIL import Image,ImageTk,ImageGrab
 from io import BytesIO
 BG="#4b1037"; PANEL="#641c48"; CHAT="#fff0f5"; TEXT="#fff4f8"; GOLD="#efc674"
 PINK="#ffb5d2"; MUTED="#f0c1d9"; ACCENT="#d91472"; DARK="#360b29"
 ASSET=Path(__file__).parent/"assets"/"alphonse-off-duty.png"
+
+class LargeInputDialog(simpledialog.Dialog):
+    def __init__(self, parent, title, prompt, initialvalue=""):
+        self.prompt = prompt
+        self.initialvalue = initialvalue or ""
+        super().__init__(parent, title)
+
+    def body(self, master):
+        self.minsize(650, 170)
+
+        tk.Label(
+            master,
+            text=self.prompt,
+            font=("Segoe UI", 12),
+            wraplength=600,
+            justify="left"
+        ).pack(anchor="w", pady=10)
+
+        self.entry = tk.Text(
+            master,
+            width=70,
+            height=6,
+            font=("Segoe UI", 12),
+            wrap="word"
+        )
+        self.entry.pack(fill="both", expand=True, padx=10, pady=10)
+        self.entry.insert("1.0", self.initialvalue)
+
+    def apply(self):
+        self.result = self.entry.get("1.0", "end-1c").strip()
+
+
+def large_askstring(title, prompt, parent=None, initialvalue=""):
+    return LargeInputDialog(
+        parent, title, prompt, initialvalue
+    ).result
 
 def local_brain():
     try:from ..director28 import brain
@@ -33,8 +72,14 @@ class Conversation:
         return reply
     def reply(self,text,model,persona):
         direct=supervisor.respond(self.backstage,text)
+        if direct is None:
+            from . import handle
+            direct=handle(self.backstage,text)
         r={"reply":direct} if direct is not None else self.brain.ask(text,model,persona,{},list(self.history),[],self.backstage,prefs=self.prefs)
         if not isinstance(r,dict) or not isinstance(r.get("reply"),str) or not r["reply"].strip():raise RuntimeError("Local model returned no reply.")
+        if direct is None:
+            from .reply_style import clean
+            r = dict(r, reply=clean(r["reply"]))
         self.history=(self.history+[{"role":"user","content":text},{"role":"assistant","content":r["reply"]}])[-6:]
         return r["reply"]
     def empire_reply(self,text,persona,emit):
@@ -52,13 +97,13 @@ def launch(backstage):
         root=TkinterDnD.Tk();drag_type=DND_FILES
     except (ImportError,RuntimeError,tk.TclError):
         root=tk.Tk();drag_type=None
-    root.title("Alphonse · The Empire");root.geometry(f"{min(1420,root.winfo_screenwidth()-40)}x{min(860,root.winfo_screenheight()-85)}");root.minsize(900,600);root.configure(bg=BG)
+    root.title("Alphonse · Green Room");root.geometry(f"{min(1420,root.winfo_screenwidth()-40)}x{min(860,root.winfo_screenheight()-85)}");root.minsize(900,600);root.configure(bg=BG)
     root.grid_columnconfigure(0,minsize=195);root.grid_columnconfigure(1,weight=1);root.grid_columnconfigure(2,minsize=290);root.grid_rowconfigure(0,weight=1)
     archive=services.Archive(backstage);chat_id=None;replaying=False
     cloud_busy=False;cloud_key=os.environ.get("RUNPOD_API_KEY","");pod_id=""
     pod_status=tk.StringVar(value="RunPod · not checked");drive_state=tk.StringVar(value="Drive · not checked")
     sidebar=tk.Frame(root,bg=DARK,width=195);sidebar.grid(row=0,column=0,sticky="nsew");sidebar.grid_propagate(False)
-    tk.Label(sidebar,text="♛  THE EMPIRE",font=("Georgia",14,"bold"),bg=DARK,fg=GOLD).pack(pady=(18,10))
+    tk.Label(sidebar,text="GREEN ROOM",font=("Georgia",14,"bold"),bg=DARK,fg=GOLD).pack(pady=(18,10))
     nav=tk.Frame(sidebar,bg=DARK);nav.pack(fill="x",padx=10)
     recent=tk.Frame(sidebar,bg=DARK);recent.pack(fill="both",expand=True,padx=10,pady=10)
     try:root.tk.call("tk","scaling",max(1.0,float(root.tk.call("tk","scaling"))))
@@ -93,6 +138,8 @@ def launch(backstage):
     brave_status=tk.StringVar(value="Saved in Windows Credential Manager" if saved_brave else "Loaded from environment · not saved here" if initial_brave else "No saved Brave key")
     brave_testing=False
     attachments=[];attachment_photos=[];chat_photos=[];image_cancel=threading.Event();image_job=False
+    art=unified_art.ArtContext(root,status,lambda:busy or cloud_busy)
+    render=render_panel.RenderPanel(root,backstage,art,lambda:busy or cloud_busy,sync_busy=lambda on:sync_busy(on),status=status,append=lambda w,t:append(w,t))
     try:approved=web.load_domains(backstage)
     except Exception:approved=[]
     portrait=tk.Frame(root,bg=PANEL,width=290);portrait.grid(row=0,column=2,sticky="nsew");portrait.grid_propagate(False)
@@ -138,6 +185,36 @@ def launch(backstage):
     modebar=tk.Frame(main,bg=BG);modebar.grid(row=4,column=0,sticky="ew",pady=(3,0))
     tk.Label(modebar,text="Chat engine",bg=BG,fg=MUTED).pack(side="left")
     modecombo=ttk.Combobox(modebar,textvariable=chat_mode,values=connected.MODES+(empire.MODE,),state="readonly",width=22);modecombo.pack(side="left",padx=6)
+
+    # Gemma 27B model selector
+    local_models = tuple(con.brain.MODELS)
+    model_combo.configure(values=local_models + ("gemma3:27b",))
+    last_local = [model.get()]
+
+    def select_model(event=None):
+        if model.get() == "gemma3:27b":
+            chat_mode.set(empire.MODE)
+            status.set("Gemma 27B selected · RunPod GPU")
+        else:
+            last_local[0] = model.get()
+            if chat_mode.get() == empire.MODE:
+                chat_mode.set("Fast CPU")
+
+    def sync_model(*args):
+        if chat_mode.get() == empire.MODE:
+            model.set("gemma3:27b")
+        elif model.get() == "gemma3:27b":
+            model.set(last_local[0])
+
+    model_combo.bind("<<ComboboxSelected>>", select_model, add="+")
+    chat_mode.trace_add("write", sync_model)
+    # Gemma GUI connection update v1
+    def use_gemma27():
+        def connected27(message):
+            chat_mode.set(empire.MODE)
+            status.set(message)
+        cloud_task("Checking existing Gemma 27B tunnel…", empire.probe, connected27)
+    ttk.Button(modebar,text="Use Gemma 27B",command=use_gemma27).pack(side="left",padx=4)
     tk.Label(modebar,text="Home / Empire",bg=BG,fg=MUTED).pack(side="right")
     log_frame=tk.Frame(main,bg=CHAT,highlightthickness=1,highlightbackground="#4e3447")
     log_frame.grid(row=1,column=0,sticky="nsew")
@@ -219,6 +296,41 @@ def launch(backstage):
     tk.Label(imagebar,textvariable=attach_status,bg=BG,fg=MUTED).pack(side="left",padx=(0,5))
     for label,fn in (("Attach",choose_images),("Paste image",paste_image),("Find similar",lambda:start_image_search()),("Clear",clear_attachments)):
         ttk.Button(imagebar,text=label,command=fn).pack(side="left",padx=2)
+    def attach_art():
+        if busy or cloud_busy:return
+        if attachments and not messagebox.askyesno("Attach artwork","Replace ordinary image attachments with the artwork review context?",parent=root):return
+        clear_attachments();art.attach()
+    artbar=ttk.Frame(compose);artbar.grid(row=4,column=0,columnspan=2,sticky="ew",pady=3)
+    ttk.Button(artbar,text="Attach artwork / region",command=attach_art).pack(side="left",padx=2)
+    ttk.Button(artbar,text="Remember correction",command=art.teach).pack(side="left",padx=2)
+    ttk.Button(artbar,text="Clear artwork",command=lambda:art.clear() if not busy and not cloud_busy else None).pack(side="left",padx=2)
+    ttk.Label(compose,textvariable=art.label).grid(row=5,column=0,columnspan=2,sticky="w")
+    def review_chat(text,draft=False):
+        nonlocal image_job
+        if not text:text="Critique the artwork and propose one controlled correction."
+        if len(text)>2500:status.set("Keep artwork questions within 2500 characters.");return
+        port=11435 if chat_mode.get()==empire.MODE else 11434
+        chosen=empire.MODEL if port==11435 else "gemma3:4b"
+        if not messagebox.askyesno("Review artwork",f"Send reduced artwork previews, recent completed conversation turns and relevant artist lessons to {chosen} via "+("the existing RunPod tunnel (billed while running)" if port==11435 else "local Ollama")+"? No GPU starts automatically.",parent=root):return
+        history=archive.history(chat_id)
+        art.latest=text;entry.delete("1.0","end");append("Mel",text)
+        append("Status","Artwork review · "+("original, raw FLUX, proof" if "raw" in art.paths else "original and proof; raw unavailable"))
+        refresh_chats();sync_busy(True);image_job=True;status.set("Alphonse is reviewing artwork…")
+        def worker():
+            try:pending.put(("art_done",(text,art.answer(port,chosen,history,text),draft)))
+            except Exception as exc:pending.put(("vision_error",str(exc)))
+        threading.Thread(target=worker,daemon=False).start()
+    def generate_stencil():
+        if busy or cloud_busy:return
+        render.open()
+    def draft_and_generate():
+        if busy or cloud_busy:return
+        if not art.paths:
+            messagebox.showinfo("Draft a revision","Attach the original photo and matching stencil first. For a fresh engraving use Generate stencil.",parent=root);return
+        review_chat("Use the source, prior feedback and any raw artwork to write ONLY a compact artist instruction for one new Icon candidate, no more than 600 characters. Keep original identity, composition and source-relative material tones. Light straw and denim should remain predominantly white with selective structural contours. If there is no clear defect requiring FLUX, say so, rather than invent a control. Do not include settings, commands, threshold values, invented features, or analysis. I will approve the draft before generation.",draft=True)
+    genbar=ttk.Frame(compose);genbar.grid(row=6,column=0,columnspan=2,sticky="ew",pady=3)
+    ttk.Button(genbar,text="Generate stencil",command=generate_stencil).pack(side="left",padx=2)
+    ttk.Button(genbar,text="Al proposes revision",command=draft_and_generate).pack(side="left",padx=2)
     def show_sent_images(images):
         log.configure(state="normal")
         for item in images:
@@ -289,12 +401,19 @@ def launch(backstage):
     def submit():
         if busy or cloud_busy:return
         text=entry.get("1.0","end-1c").strip()
+        if art.paths and not text.lower().startswith(("/research ","research:")):
+            if attachments:
+                status.set("Clear ordinary image attachments or clear artwork before sending.");return
+            review_chat(text);return
         if attachments:
             if len(text)>1800:status.set("Please keep each message to 1,800 characters.");return
             if vision.is_image_search(text):start_image_search(text)
             else:vision_chat(text or "Describe and analyze these images.")
             return
         if not text:return
+        if text.lower().startswith("/study "):
+            if open_exploration(text[7:].strip()):entry.delete("1.0","end")
+            return
         if text.lower().startswith(("/research ","research:")):
             mission=text.split(" ",1)[1] if text.lower().startswith("/research ") else text.split(":",1)[1]
             if start_research(mission.strip()):entry.delete("1.0","end")
@@ -347,6 +466,12 @@ def launch(backstage):
                     else:archive.add(chat_id,"Alphonse",value)
                     refresh_chats()
                     sync_busy(False);status.set("Empire reply finished · Pod still billed until stopped" if chat_mode.get()==empire.MODE else "Ready · local text chat");refresh_count()
+                elif event=="art_done":
+                    image_job=False;question,result,was_draft=value
+                    answer=result["answer"];append("Alphonse",answer)
+                    con.history=(con.history+[{"role":"user","content":question},{"role":"assistant","content":answer}])[-6:]
+                    sync_busy(False);status.set("Review complete · "+str(len(result["lesson_ids"]))+" remembered lessons considered");refresh_chats()
+                    if was_draft:render.open(answer)
                 elif event=="vision_done":
                     image_job=False;append("Alphonse",value);sync_busy(False);status.set("Local image interpretation complete");refresh_chats()
                 elif event=="vision_error":
@@ -354,7 +479,7 @@ def launch(backstage):
                 elif event=="image_query":
                     proposed,mode,sites,key=value
                     if image_cancel.is_set():image_job=False;sync_busy(False);continue
-                    q=simpledialog.askstring("Approve public image search","Only these search words will be sent to Brave. Edit to remove private details. Brave may charge for one request; result thumbnails come from its image proxy.",initialvalue=proposed[:300],parent=root)
+                    q=large_askstring("Approve public image search","Only these search words will be sent to Brave. Edit to remove private details. Brave may charge for one request; result thumbnails come from its image proxy.",initialvalue=proposed[:300],parent=root)
                     if not q:image_job=False;sync_busy(False);status.set("Image search cancelled");continue
                     try:q=vision.validate_query(q)
                     except ValueError as exc:image_job=False;sync_busy(False);status.set(str(exc));continue
@@ -399,6 +524,7 @@ def launch(backstage):
         previous=web_mode.get()
         if not set_web_mode(web.APPROVED if internet.get() else web.OFF):internet.set(previous!=web.OFF)
     def stop_research():
+        if exploration_window is not None and exploration_window.active:exploration_window.stop_study();return
         research_cancel.set();image_cancel.set();viewer.submit("stop");status.set("Stopping research · cancelling active request…")
     def start_research(topic=None):
         nonlocal draft
@@ -406,9 +532,16 @@ def launch(backstage):
         if web_mode.get()==web.OFF:
             messagebox.showinfo("Internet off","Research → choose Approved websites or Open web.",parent=root);return False
         if draft and not messagebox.askyesno("Replace unsaved draft?","Starting a new research task discards the previous unsaved draft.",parent=root):return False
-        if topic is None:topic=simpledialog.askstring("Give Al a research mission","Enter a public topic or HTTPS URL:",parent=root)
+        if topic is None:topic=large_askstring("Give Al a research mission","Enter a public topic or HTTPS URL:",parent=root)
         if not topic:return False
-        try:topic=connected.clean(topic,200)
+        from . import exploration as visual_exploration
+        # ALPHONSE_EXPLORATION_2
+        if visual_exploration.mission_urls(topic):
+            return open_exploration(topic)
+        if __import__("re").search(r"https?://",topic,__import__("re").I):
+            messagebox.showerror("Study Website","Enter a valid public HTTPS URL; private or credential-bearing links are not supported.",parent=root)
+            return False
+        try:topic=connected.clean(topic, max(200, len(topic)))
         except ValueError as exc:messagebox.showerror("Research",str(exc),parent=root);return False
         mode=web_mode.get();engine=chat_mode.get();chosen=model.get();sites=tuple(approved);search_provider=provider.get();key=brave_key.get();gkey=google_key.get()
         if search_provider=="Brave API" and not key.strip():
@@ -466,9 +599,9 @@ def launch(backstage):
         ttk.Button(win,text="Approve and save",command=save).pack(pady=8)
     def teach():
         if busy or cloud_busy:status.set("Wait for the current task.");return
-        topic=simpledialog.askstring("Teach Alphonse","Lesson topic:",parent=root)
+        topic=large_askstring("Teach Alphonse","Lesson topic:",parent=root)
         if not topic:return
-        lesson=simpledialog.askstring("Teach Alphonse","What should Al remember about this topic?",parent=root)
+        lesson=large_askstring("Teach Alphonse","What should Al remember about this topic?",parent=root)
         if not lesson:return
         try:
             id=connected.save_note(backstage,topic,lesson)
@@ -509,7 +642,7 @@ def launch(backstage):
     def load_chat(i):
         nonlocal chat_id,replaying
         if busy or cloud_busy:return
-        chat_id=i;con.history=archive.history(i);attachments.clear();refresh_attachments();chat_photos.clear()
+        art.clear();chat_id=i;con.history=archive.history(i);attachments.clear();refresh_attachments();chat_photos.clear()
         log.configure(state="normal");log.delete("1.0","end");log.configure(state="disabled")
         replaying=True
         try:
@@ -523,7 +656,7 @@ def launch(backstage):
         if chats.curselection():load_chat(rows[chats.curselection()[0]][0])
     def rename_chat():
         if busy or cloud_busy:return
-        title=simpledialog.askstring("Rename conversation","New title:",parent=root)
+        title=large_askstring("Rename conversation","New title:",parent=root)
         if title and title.strip():archive.rename(chat_id,title);refresh_chats()
     def delete_chat():
         if busy or cloud_busy:return
@@ -555,14 +688,14 @@ def launch(backstage):
         def selected():
             choice=tree.selection();return rows.get(choice[0]) if choice else None
         def add():
-            note=simpledialog.askstring("New memory","What should Alphonse remember?",parent=win)
+            note=large_askstring("New memory","What should Alphonse remember?",parent=win)
             if note:
                 try:remember(backstage,note);populate()
                 except Exception as exc:messagebox.showerror("Memory",str(exc),parent=win)
         def revise():
             r=selected()
             if not r:return
-            note=simpledialog.askstring("Edit memory","Memory text:",initialvalue=r["text"],parent=win)
+            note=large_askstring("Edit memory","Memory text:",initialvalue=r["text"],parent=win)
             if note:
                 try:edit(backstage,r["id"],note,label=note[:70]);populate()
                 except Exception as exc:messagebox.showerror("Memory",str(exc),parent=win)
@@ -590,6 +723,25 @@ def launch(backstage):
     researchmenu.add_command(label="Internet settings / approved websites…",command=lambda:research_panel())
     researchmenu.add_command(label="Go offline",command=lambda:set_web_mode(web.OFF))
     researchmenu.add_command(label="Stop research",command=stop_research)
+    # ALPHONSE_EXPLORATION_1
+    exploration_window=None
+    def open_exploration(initial=""):
+        nonlocal exploration_window
+        from . import exploration_ui
+        if exploration_window is not None and exploration_window.win.winfo_exists():
+            exploration_window.win.lift()
+            if initial and not exploration_window.active:
+                urls=exploration_ui.ex.mission_urls(initial)
+                if urls:exploration_window.url.set(urls[0])
+                exploration_window.task.delete("1.0","end")
+                exploration_window.task.insert("1.0",initial)
+            return True
+        if busy or cloud_busy:
+            status.set("Wait for the current task first.");return False
+        exploration_window=exploration_ui.Panel(root,backstage,con.brain,web_mode.get,lambda:tuple(approved),research_panel,lambda:busy or cloud_busy,sync_busy,initial)
+        return True
+    researchmenu.add_command(label="Study Website · watch Alphonse browse…",command=open_exploration)
+    menubar.add_command(label="Study Website",command=open_exploration)
     researchmenu.add_command(label="Research a topic…",command=start_research)
     researchmenu.add_command(label="Watch Al browse…",command=watch)
     researchmenu.add_command(label="Find similar images…",command=start_image_search)
@@ -598,6 +750,21 @@ def launch(backstage):
     researchmenu.add_separator();researchmenu.add_command(label="Teach a lesson…",command=teach)
     researchmenu.add_command(label="Open journal…",command=open_journal)
     menubar.add_cascade(label="Conversation",menu=chatmenu);menubar.add_cascade(label="Memories",menu=memmenu)
+    artworkmenu=tk.Menu(menubar,tearoff=False)
+    artworkmenu.add_command(label="Attach original / raw / proof…",command=attach_art)
+    artworkmenu.add_command(label="Generate stencil…",command=generate_stencil)
+    artworkmenu.add_command(label="Al proposes revision…",command=draft_and_generate)
+    artworkmenu.add_command(label="Remember correction…",command=art.teach)
+    artworkmenu.add_command(label="Record feedback…",command=art.feedback)
+    artworkmenu.add_command(label="Artistic memory…",command=art.show_lessons)
+    def import_old_chats():
+        if busy or cloud_busy:return
+        try:
+            n,skipped=unified_art.import_transcripts(archive);refresh_chats()
+            status.set(f"Imported {n} stencil conversations; {skipped} invalid files skipped.")
+        except Exception as exc:messagebox.showerror("Import stencil conversations",str(exc),parent=root)
+    artworkmenu.add_command(label="Import old stencil chats",command=import_old_chats)
+    menubar.add_cascade(label="Artwork",menu=artworkmenu)
     menubar.add_cascade(label="Research",menu=researchmenu)
     technical=tk.Menu(menubar,tearoff=False)
     def technical_review(id):
@@ -605,7 +772,7 @@ def launch(backstage):
         text="/review "+id;append("Mel",text);append("Alphonse",supervisor.respond(backstage,text))
         status.set("Technical review · no model call");refresh_chats()
     def review_id():
-        id=simpledialog.askstring("Saved run","Enter the run ID:",parent=root)
+        id=large_askstring("Saved run","Enter the run ID:",parent=root)
         if id:technical_review(id.strip())
     technical.add_command(label="Cowboy experiment evidence",command=lambda:technical_review("cowboy"))
     technical.add_command(label="Review a saved run…",command=review_id)
@@ -802,9 +969,21 @@ def launch(backstage):
     btn(quick,"RunPod controls",runpod_panel).pack(fill="x")
     tk.Label(quick,textvariable=drive_state,bg=PANEL,fg=GOLD,wraplength=260).pack(anchor="w",pady=(6,0))
     btn(quick,"Google Drive controls",drive_panel).pack(fill="x")
+    try:
+        n,skipped=unified_art.import_transcripts(archive)
+        if n:status.set(f"Imported {n} stencil conversations into Green Room.")
+        if skipped:status.set(f"Imported {n}; {skipped} old transcript files skipped. Originals retained.")
+    except Exception as exc:status.set("Old transcript import unavailable: "+str(exc))
     initial=archive.list()
     if initial:load_chat(initial[0][0])
     else:clear_chat()
+    # Alphonse one-click connect v1
+    if os.environ.get("UNDERSTUDY_EMPIRE_AUTO")=="1":
+        chat_mode.set(empire.MODE)
+        if empire.MODEL not in tuple(model_combo["values"]):
+            model_combo.configure(values=tuple(model_combo["values"])+(empire.MODEL,))
+        model.set(empire.MODEL)
+        status.set("Gemma 27B · existing RunPod tunnel connected. Send a message to test inference.")
     root.protocol("WM_DELETE_WINDOW",close);refresh_count();root.after(80,poll);root.after(100,cloud_poll);entry.focus_set();root.mainloop()
 
 def main():
@@ -812,3 +991,5 @@ def main():
     p.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[3]);a=p.parse_args()
     launch(a.root.resolve()/"backstage")
 if __name__=="__main__":main()
+
+# Alphonse natural chat v1

@@ -375,7 +375,7 @@ def parse_action(text):
     return obj
 
 def explore(topic,mode,domains,model_call,cancel,emit=lambda _:None,max_actions=MAX_ACTIONS,session_factory=Session,provider="Research indexes (free)",brave_key="",google_key="",viewer=None):
-    topic=connected.clean(topic,200)
+    topic=connected.clean(topic, max(200, len(topic)))
     session=session_factory(mode,domains,cancel,emit,provider=provider,brave_key=brave_key,google_key=google_key)
     candidates={};sources=[];steps=[];queries=set();opened=set();blocked=False
     # Direct public URL is supported as well as an independently planned search.
@@ -447,7 +447,7 @@ def explore(topic,mode,domains,model_call,cancel,emit=lambda _:None,max_actions=
     return sources,answer,steps
 
 def save_note(backstage,topic,note,sources):
-    topic=connected.clean(topic,200);note=connected.clean(note,4000)
+    topic=connected.clean(topic, max(200, len(topic)));note=connected.clean(note,4000)
     if not 1<=len(sources)<=MAX_SOURCES:raise ValueError("Research needs sources.")
     packed=[{"title":connected.clean(x["title"],200),"url":normalize(x["url"]),"retrieved":x["retrieved"][:40]} for x in sources]
     with connected.journal(backstage) as db:
