@@ -1,0 +1,27 @@
+[
+  {
+    "path": "understudy2/icon_live/gold/director341.py",
+    "before": "04a3d491ab13e8f001938540f48c2e9783175f13e21711ff923fceff02b5377d",
+    "after": "f2e63ebe1ccb8a86809f7bec2fc6adf7dada64a39f688aa1f1ed091bbfb1b936"
+  },
+  {
+    "path": "understudy2/icon_live/gold/director343_ui.py",
+    "before": "855cac14c4fb0592bfdfd773d0c454ba1e5c20a0885ad36ddf3c107853f75f2d",
+    "after": "c1952b5af6247bca64ce1cb3327824323386a68dc2c4d491c0f316ec1163d58f"
+  },
+  {
+    "path": "understudy2/interpreter/__init__.py",
+    "before": "baaeb95326a7a2961152865cc437d1e1e8685aac48db3ea47bcb691d407622ae",
+    "after": "207a922f7141555abc7d0e995ee7ff0a209972865a22752c96f3b58cf637ab0e"
+  },
+  {
+    "path": "understudy2/interpreter/__main__.py",
+    "before": "9911b4f237dda040e4b80da4fba8ca6c0bbf0e5785bbff048e45914d4cde92d5",
+    "after": "87cdabfcdb74e94d097e867d7a672c15d42419058ac7e0f73224357a8d15ae34"
+  },
+  {
+    "path": "understudy2/interpreter/school.py",
+    "before": null,
+    "after": "7f7bb898152ec5864c4bf4140949379961086309e4fc0f85d41c74de6badc496"
+  }
+]

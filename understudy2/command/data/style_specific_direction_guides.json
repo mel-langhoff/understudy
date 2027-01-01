@@ -1,0 +1,356 @@
+{
+  "version": "4.0",
+  "scope": "Educational style guides. No assertion of local executability; physical feasibility conditional on process and approved scale.",
+  "guides": [
+    {
+      "style_id": "STYLE-01",
+      "style_name": "Icon",
+      "local_execution_status": "unknown; discover and verify actual workflow and any adapter",
+      "source_identity_required": true,
+      "visual_grammar": "Understudy Icon uses organic black masses, tapered white openings, selective contour and deliberate negative space. It is not a generic edge map or posterized photograph.",
+      "generation_direction": "\"Translate the attached source into Icon: group supported shadow planes into flowing black forms, carve white highlights, retain exact identity and composition.\"",
+      "parameter_policy": "If correct source geometry but weak grammar, verify adapter load and compatible prompt. Test one supported influence change; avoid assuming universal strength values.",
+      "detail_priorities": "If a beard joins lip shadow, inspect source and raw; repair the separation at earliest stage responsible. Preserve exterior features.",
+      "physical_finish": "Check final polarity, feature widths, minimum gaps, intended islands and actual material test risk before promotion.",
+      "acceptance_criteria": [
+        "Inspect shadow organization, taper direction, negative space and source fidelity.",
+        "Accept only faithful structure plus Icon grammar; record actual settings and raw/proof lineage.",
+        "Verify source mouth geometry, readable channel and exact protected scope.",
+        "Report conditional feasibility, artist review and final proof dimensions."
+      ],
+      "failure_signatures": [
+        "A thin coloring-book contour outlines all details equally.",
+        "Excessive departure produces a beautiful but different subject.",
+        "Thickening black region eliminates mouth opening and alters expression.",
+        "A taper looks sophisticated zoomed in but is too narrow for intended process."
+      ],
+      "worked_examples": [
+        "Mass and channel exercise: use three shadow groups and one tapered opening to describe a cheek plane; not an image-source result.",
+        "Matched trial: adjust the Icon adapter influence only if the local control is verified; define success as improved mass grammar without drift.",
+        "Preserve the upper lip opening and eye catchlights when a continuous black area is useful elsewhere.",
+        "Inspect the final palette and small white gaps; black coverage alone says nothing about readability."
+      ],
+      "lesson_pages": [
+        186,
+        187,
+        188,
+        189
+      ]
+    },
+    {
+      "style_id": "STYLE-02",
+      "style_name": "Art Nouveau",
+      "local_execution_status": "unknown; discover and verify actual workflow and any adapter",
+      "source_identity_required": true,
+      "visual_grammar": "Art Nouveau emphasizes flowing natural forms, rhythmic curvature, decorative line hierarchy and botanical-inspired design. Decoration is not permission to invent source content.",
+      "generation_direction": "\"Preserve the photographed subject and crop; express existing hair, stems and fabric with flowing organic curves and graceful variation; no new border unless requested.\"",
+      "parameter_policy": "Use a verified style adapter baseline; if geometry softens excessively, adjust one supported conditioning or departure control with matched runs.",
+      "detail_priorities": "Guide hair and leaf shapes into intentional curves; preserve stem attachments, face landmarks and actual overlapping objects.",
+      "physical_finish": "Check joins, repeated curves, minimum open spaces and any separately approved border. Select fewer well-supported curves if scale demands it.",
+      "acceptance_criteria": [
+        "Compare source inventory and approved embellishment scope; inspect continuity and rhythm.",
+        "Keep structural edges faithful while evaluating rhythmic treatment where appropriate.",
+        "Inspect source-specific details, curve continuity and whether motifs arise from observed elements.",
+        "Review scaled proof and preserve coherent ornament as well as source identity."
+      ],
+      "failure_signatures": [
+        "The generator inserts ornamental vines around a plain portrait.",
+        "A straight window frame becomes wavy because the style emphasizes organic curves.",
+        "The model adds graceful but nonexistent petals or alters nose profile.",
+        "Thin botanical swirls vanish on export, leaving floating marks."
+      ],
+      "worked_examples": [
+        "Sketch exercise: vary line flow along existing hair or stem contours; keep source silhouette unchanged.",
+        "If source architecture is angular, maintain its factual straight edges even when organic patterns are requested.",
+        "Optional decorative border is a separate explicitly authorized layer, not an automatic generation addition.",
+        "At final scale choose fewer curves with good separation before shrinking filigree to illegibility."
+      ],
+      "lesson_pages": [
+        190,
+        191,
+        192,
+        193
+      ]
+    },
+    {
+      "style_id": "STYLE-03",
+      "style_name": "Art Deco",
+      "local_execution_status": "unknown; discover and verify actual workflow and any adapter",
+      "source_identity_required": true,
+      "visual_grammar": "Art Deco emphasizes geometric rhythm, stylized symmetry where appropriate, stepped forms, clean lines and visual contrast. It must not impose false symmetry on a source.",
+      "generation_direction": "\"Use decisive geometric segmentation and clean rhythmic forms while retaining the original asymmetric pose and actual facade proportions.\"",
+      "parameter_policy": "Test a compatible local style workflow with a known baseline. If corners are too rigid, revise prompt for observed curves before changing control settings.",
+      "detail_priorities": "Apply rhythmic segmentation to source architecture and cloth where observed; if a decorative frame is requested, separate it as an approved design layer.",
+      "physical_finish": "Check silhouette, repeated structure count, sharp but feasible corners and negative gaps. Compare printed-size proof, not zoomed pixels alone.",
+      "acceptance_criteria": [
+        "Check source asymmetry, visible openings and structural hierarchy.",
+        "Compare geometry and shape character; retain actual round structures.",
+        "Check added motifs against authorization and maintain subject emphasis.",
+        "Simplify repeats only with source-content preservation and artist approval."
+      ],
+      "failure_signatures": [
+        "The renderer transforms an irregular building into an invented symmetrical tower.",
+        "A high style influence replaces a round eyeglass frame with hexagons.",
+        "A radiating border appears on a photograph of a family without request.",
+        "Fine stepped ornament merges into black zigzag sludge at scale."
+      ],
+      "worked_examples": [
+        "Sketch exercise: use stacked geometric planes and stepped accents while keeping an asymmetric source boundary.",
+        "Compare controlled style influence for one existing curved object; reject shape substitution.",
+        "A fan motif belongs only where approved or grounded in the source; repeated geometry can support hierarchy without invented props.",
+        "Check repeated edges, gaps and points at intended output size, especially angular junctions."
+      ],
+      "lesson_pages": [
+        194,
+        195,
+        196,
+        197
+      ]
+    },
+    {
+      "style_id": "STYLE-04",
+      "style_name": "Classic engraving",
+      "local_execution_status": "unknown; discover and verify actual workflow and any adapter",
+      "source_identity_required": true,
+      "visual_grammar": "Classic tonal engraving uses directed marks, contour emphasis and value through line density. Unlike Icon, controlled hatching may be appropriate when requested.",
+      "generation_direction": "\"Preserve the source; follow the curvature of cheek, sleeve and object form with disciplined directional engraving marks; concentrate density in observed shadow planes.\"",
+      "parameter_policy": "If hatching is too dense, inspect raw output and concise instruction before tuning one verified influence. Compare at final material scale.",
+      "detail_priorities": "Specify directional treatment on round cheeks, hair, cloth and metal; leave clear highlights and protect eye and mouth boundaries.",
+      "physical_finish": "Measure retained widths/spacings, review contrast at final dimensions and obtain material-specific test evidence where required.",
+      "acceptance_criteria": [
+        "Inspect directional consistency, value grouping and fidelity.",
+        "Accept tonal organization, line spacing and identity; reject ambiguous texture.",
+        "Compare mark orientation to source planes and check key landmarks.",
+        "Report risk and offer coarser spacing or larger scale; do not guarantee fabrication."
+      ],
+      "failure_signatures": [
+        "The output substitutes random crossing scratches for organized tone.",
+        "Parameter changes increase darkness but erase form and eye visibility.",
+        "Uniform diagonal lines lie across all planes and flatten the object.",
+        "Crosshatch junctions become filled black areas unintended in the final proof."
+      ],
+      "worked_examples": [
+        "Mark exercise: closer directional lines produce a darker group; white gaps preserve highlight planes.",
+        "Compare raw versus binary before altering a mark's density. Keep actual local adapter/settings fixed across prompt trial.",
+        "Use curved marks following actual cheek, folds and surface orientation, not uniform pattern overlay.",
+        "Check measurable line widths and spaces. Request actual material evaluation for a fragile crosshatch region."
+      ],
+      "lesson_pages": [
+        198,
+        199,
+        200,
+        201
+      ]
+    },
+    {
+      "style_id": "STYLE-05",
+      "style_name": "Fine engraving",
+      "local_execution_status": "unknown; discover and verify actual workflow and any adapter",
+      "source_identity_required": true,
+      "visual_grammar": "Fine engraving prioritizes delicate line variation and restrained precision rather than indiscriminate microtexture. Fidelity relies on selecting which details matter.",
+      "generation_direction": "\"Retain observed facial landmarks and subtle plane boundaries; use fine controlled marks and sparse tonal groups, omitting irrelevant background texture.\"",
+      "parameter_policy": "Inspect the raw candidate and actual output mapping first. Test verified resolution or local detail preservation one variable at a time.",
+      "detail_priorities": "For a missing visible lip highlight, compare source and raw; target the precise region or repair the binary proof if loss occurred downstream.",
+      "physical_finish": "Check that critical marks remain visually distinct at actual dimensions. If uncertain, propose larger print or approved simplified mark pattern.",
+      "acceptance_criteria": [
+        "Check detail priority, variable hierarchy and source likeness.",
+        "Only accept supported details, not sharper hallucinations.",
+        "Inspect local line continuity and proof scale; preserve coherent texture around repair.",
+        "Mark feasibility conditional, not guaranteed; preserve a distinct design master."
+      ],
+      "failure_signatures": [
+        "A filter traces every pixel discontinuity at the same thin weight.",
+        "A generated upscale fabricates eyelashes or wrinkles not visible in source.",
+        "Global thinning makes important lines disappear along with noise.",
+        "Microscopic details are beautiful in digital preview but unachievable in test coupon."
+      ],
+      "worked_examples": [
+        "Mark exercise: prioritize outer silhouette and two identity features with restrained fine interior marks.",
+        "If codec or resize loses delicate linework, use the earliest responsible stage; don't invent hidden detail via upscaling.",
+        "A source-defined eyelid deserves preservation over incidental cloth texture; protect neighbors in local repair.",
+        "Check line continuity at actual dimensions and any approved minimum spacing before final export."
+      ],
+      "lesson_pages": [
+        202,
+        203,
+        204,
+        205
+      ]
+    },
+    {
+      "style_id": "STYLE-06",
+      "style_name": "Stippling",
+      "local_execution_status": "unknown; discover and verify actual workflow and any adapter",
+      "source_identity_required": true,
+      "visual_grammar": "Stippling conveys tone through deliberate dot size, density and grouping. Dots should track observed form and lighting rather than randomly blanket every surface.",
+      "generation_direction": "\"Translate observed planes into controlled dot density; preserve clear eye, silhouette and overlap; keep highlight regions open and avoid hatch strokes.\"",
+      "parameter_policy": "Compare raw dot pattern with binary proof. Test a verified threshold or scale mapping if dots disappear downstream; otherwise revise artistic direction.",
+      "detail_priorities": "Set intended dot-role inventory, isolate unintended debris only outside protected pattern, and compare dot density by region.",
+      "physical_finish": "Check region-specific minimum diameters and separation in the proof. Propose adjusted density or larger scale if required.",
+      "acceptance_criteria": [
+        "Evaluate dot distributions by value plane, identity and background clarity.",
+        "Check dot separation and source-based tonal organization at final size.",
+        "Preserve purposeful dot populations and inspect their feasibility; do not treat dots as automatic noise.",
+        "Report conditional feasibility and confirm a representative test before irreversible engraving."
+      ],
+      "failure_signatures": [
+        "The output uses random noise and scattered lines instead of intentional dots.",
+        "A heavier threshold fuses shadow dots into uncontrolled black patches.",
+        "A small-component filter removes almost every midtone dot.",
+        "Fine dots merge in a shadow plane, losing value steps."
+      ],
+      "worked_examples": [
+        "Density exercise: equal-size dots closer together convey darker value; selective blank regions preserve light.",
+        "Compare dot pattern before and after threshold. Merged dots downstream call for a refinement test, not a new subject.",
+        "Intentional isolated dots are the style, so generic speck pruning needs region-specific exceptions.",
+        "Assess dot diameter and gaps at real physical scale; test material/process if uncertain."
+      ],
+      "lesson_pages": [
+        206,
+        207,
+        208,
+        209
+      ]
+    },
+    {
+      "style_id": "STYLE-07",
+      "style_name": "Woodcut and linocut",
+      "local_execution_status": "unknown; discover and verify actual workflow and any adapter",
+      "source_identity_required": true,
+      "visual_grammar": "Relief-inspired visual grammar uses decisive black shapes, carved white channels, bold edges and material-like mark direction. Woodcut and linocut are distinct traditions; neither requires fake damage.",
+      "generation_direction": "\"Retain source layout; organize shadows into block-like ink masses with directional carved openings based on observed form.\"",
+      "parameter_policy": "If raw shapes are strong but highlights vanish in proof, tune refinement rather than model. If style fails, test verified style influence against same source.",
+      "detail_priorities": "Preserve facial and object edges; group redundant short cuts into larger directional planes where artist-approved. Protect eyes and mouth.",
+      "physical_finish": "Review binary proof and clarify whether intended result is engraving a mark, cutting relief or another transfer. Measure channels and confirm process-specific constraints.",
+      "acceptance_criteria": [
+        "Check intended block forms, subject accuracy and authorized stylistic texture.",
+        "Record one-variable trial and inspect source-relevant channels.",
+        "Verify readable silhouettes, connected masses and intentional contrast.",
+        "Require labeled polarity, actual-size proof and material-aware approval."
+      ],
+      "failure_signatures": [
+        "A generator adds artificial distressed borders and random gouges unrelated to subject.",
+        "A threshold experiment changes prompt and seed, confusing growth of black area.",
+        "Too many decorative cuts fragment a single dark coat into isolated stripes.",
+        "A user mistakes black design areas for material to remove without polarity agreement."
+      ],
+      "worked_examples": [
+        "Block exercise: carve white channels out of a deliberate large dark shape, keeping structural edges distinct.",
+        "Check raw-to-proof channels before changing model strength. Too much binary closing may erase important forms.",
+        "One broad carve can communicate flow more clearly than many arbitrary distressed cuts.",
+        "Relief printing's ink-bearing surface and direct engraving mark polarity differ; verify actual process mapping."
+      ],
+      "lesson_pages": [
+        210,
+        211,
+        212,
+        213
+      ]
+    },
+    {
+      "style_id": "STYLE-08",
+      "style_name": "Noir",
+      "local_execution_status": "unknown; discover and verify actual workflow and any adapter",
+      "source_identity_required": true,
+      "visual_grammar": "Noir uses selective dramatic contrast, deep shadow, sharp highlight and visual focal hierarchy. It can emphasize existing light without changing scene facts.",
+      "generation_direction": "\"Use the photograph's observed lighting and silhouette; deepen major shadow masses, retain face-defining highlights and original subject composition.\"",
+      "parameter_policy": "Inspect raw planes and supported lighting effects. If the proof alone loses features, revise threshold or local channels instead of global regeneration.",
+      "detail_priorities": "Protect original eye catchlights, rim edges and facial plane openings while concentrating shadow elsewhere. Do not invent an inconsistent light source.",
+      "physical_finish": "Evaluate hierarchy, scene readability, hard gates and print-scale negative spaces. If a critical region is opaque, revise localized treatment.",
+      "acceptance_criteria": [
+        "Inspect source inventory and light relationships; reject narrative props absent in photo.",
+        "Compare eye and muzzle readability, silhouette and intentional negative contrast.",
+        "Check light direction and material-specific highlights against the photo.",
+        "Reject loss of essential information; preserve mood through controlled grouping."
+      ],
+      "failure_signatures": [
+        "The renderer invents a lamp, alley or cigarette from genre associations.",
+        "Increasing contrast turns a black dog into featureless silhouette.",
+        "A bright highlight is placed on the side opposite observed source illumination.",
+        "A visually dramatic scene obscures both faces and the object they are holding."
+      ],
+      "worked_examples": [
+        "Contrast exercise: reserve one strong source-supported light plane surrounded by large coherent shadows.",
+        "If deep shadow consumes identity, inspect actual raw and threshold stages; adjust only responsible stage.",
+        "Protect specular rim edges and face-defining openings; no new fictional illumination source.",
+        "A dramatic scene that hides the intended person or object fails readability and identity."
+      ],
+      "lesson_pages": [
+        214,
+        215,
+        216,
+        217
+      ]
+    },
+    {
+      "style_id": "STYLE-09",
+      "style_name": "Fine contour",
+      "local_execution_status": "unknown; discover and verify actual workflow and any adapter",
+      "source_identity_required": true,
+      "visual_grammar": "Fine contour uses economical boundaries and sensitive line weight with substantial open white space. It is distinct from both Icon masses and general edge detection.",
+      "generation_direction": "\"Render the source using selective flowing contours with meaningful line hierarchy; preserve silhouette, contact points and key interior boundaries.\"",
+      "parameter_policy": "Test actual supported line model or compatible style workflow against same source. Inspect raw map before tuning line cleanup or smoothing.",
+      "detail_priorities": "Retain necessary eye corners, silhouette and interface between hand and glass. Simplify repetitive background marks while respecting crop and pose.",
+      "physical_finish": "Review actual-scale proof for essential contour continuity and material feasibility. Offer modest selective thickening only with approval.",
+      "acceptance_criteria": [
+        "Inspect contour priority, variation, economy and identity.",
+        "Choose the appropriate stage and compare intended contour paths.",
+        "Compare source features and path continuity; restore supported necessary boundary.",
+        "Report fragile marks and check physical test rather than claiming guaranteed output."
+      ],
+      "failure_signatures": [
+        "All texture edges become uniform outlines, cluttering a delicate drawing.",
+        "Edge threshold produces isolated fragments around hair and glass.",
+        "The model removes the lower rim of glasses and loses their shape.",
+        "A beautiful fine line drawing appears broken on the chosen transfer size."
+      ],
+      "worked_examples": [
+        "Contour exercise: compare a purposeful silhouette with many equally weighted texture strokes; select meaningful boundaries.",
+        "Verify actual line model/preprocess before thinning or closing contours; evaluate continuity on the raw map.",
+        "Omit repeated incidental texture, not critical contact edges or frame geometry.",
+        "At actual output size, compare important continuous strokes and fragile breaks before transfer."
+      ],
+      "lesson_pages": [
+        218,
+        219,
+        220,
+        221
+      ]
+    },
+    {
+      "style_id": "STYLE-10",
+      "style_name": "Multilayer engraving",
+      "local_execution_status": "unknown; discover and verify actual workflow and any adapter",
+      "source_identity_required": true,
+      "visual_grammar": "A multilayer design partitions the composition into coordinated visual roles such as foreground, depth planes and highlight treatment. It does not automatically define real depth.",
+      "generation_direction": "\"Preserve observed overlap and source geometry; create coordinated layer roles with distinct tonal purpose, registered to the approved canvas.\"",
+      "parameter_policy": "Verify layer export and registration support; use sequential generation when approved and measured to fit. Keep same canvas mapping and manifest per layer.",
+      "detail_priorities": "Identify the defect layer, preserve other layer IDs and use a scoped correction. Recompose a preview and inspect alignment.",
+      "physical_finish": "Check layer count, canvas identity, ordering, actual-size export and intended physical operation. Require artist/material verification of irreversible processing.",
+      "acceptance_criteria": [
+        "Label inferred layer/depth relations as design choices, not measured dimensions.",
+        "Reject registration mismatch and preserve prior layer proofs.",
+        "Compare layer boundaries and composite proof; update only authorized dependent layers.",
+        "Reject incomplete set; report unresolved process information honestly."
+      ],
+      "failure_signatures": [
+        "The engine invents a physically measured depth map from one photograph.",
+        "Each layer uses a different crop or incompatible model size.",
+        "A foreground correction changes its silhouette and leaves a ghost in the base layer.",
+        "An attractive composite hides a missing or misregistered layer in export."
+      ],
+      "worked_examples": [
+        "Layer exercise: foreground and background share registration marks and canvas mapping; composite shows original overlap.",
+        "Separate candidate generation by layer only if actual workflow supports it and resource budget fits.",
+        "Repair one layer, recomposite preview and inspect dependent overlap; keep other layer IDs unchanged.",
+        "Validate layer set, order, scale, polarity and material intent rather than trusting a pleasing composite."
+      ],
+      "lesson_pages": [
+        222,
+        223,
+        224,
+        225
+      ]
+    }
+  ]
+}

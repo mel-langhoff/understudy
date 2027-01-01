@@ -1,0 +1,151 @@
+"""Evidence-bound, deterministic Icon vocabulary compiler. No model calls."""
+import re
+from dataclasses import dataclass, asdict
+
+VERSION="1.0"
+REGIONS=("face","eyes","nose","mouth","facial hair","hair","hat","clothing","hands","object","background","pose")
+BASELINE="Understudy Icon black and white portrait engraving of the supplied photograph. Faithful likeness and pose. Bold flowing solid black shapes, smooth tapered white highlights, clean contours and white background. No hatching, stippling or gray."
+# Technical language describes treatment, never an additional object or source fact.
+TECHNIQUES={
+ "pose":"retain gesture and relative body proportions",
+ "face":"preserve landmark spacing and expression",
+ "eyes":"retain eyelid contours, gaze and selective white openings",
+ "nose":"use selective contours and connected shadow shapes",
+ "mouth":"preserve lip contours and expression",
+ "facial hair":"preserve the hair envelope and separation from the lips",
+ "hair":"organize the hair silhouette into coherent masses",
+ "hat":"preserve silhouette and observed planes",
+ "clothing":"simplify visible folds into coherent tonal masses",
+ "hands":"retain visible finger silhouette and joint relationships",
+ "object":"retain silhouette, proportions and observed overlap",
+ "background":"keep the baseline white ground",
+}
+GLOSSARY={
+ "organic black mass":"Connected source-supported shadow shape; not indiscriminate black fill.",
+ "tapered white opening":"A narrowing negative-space cut separating visible forms.",
+ "selective contour":"Only the edges essential for defining observed geometry.",
+ "silhouette":"Projected outer shape, including observed interruptions.",
+ "negative space":"White separation around or between source-supported forms.",
+ "landmark spacing":"Relative positions of visible identity-defining features.",
+ "tonal mass":"A coherent black or white shape representing observed light or shadow.",
+ "reflection band":"A simplified source-visible reflected highlight, not invented texture.",
+ "rim geometry":"Observed curvature and orientation of a vessel's rim.",
+}
+INVENTORY_GUIDANCE=(
+ "Use specific Icon drawing vocabulary, not a generic slogan. Give each fact one concise "
+ "positive instruction using ONLY observed details: gesture and proportion for pose; landmark "
+ "spacing for facial likeness; hair envelope and negative-space separation for hair; "
+ "silhouette and observed planes for headwear; fold masses for clothing; geometry and "
+ "selective observed highlights for transparent objects; visible angular edges for ice ONLY "
+ "if ice is actually visible; preserve only legible lettering without completing it. "
+ "For a white mustache retain its white silhouette; do not fill it indiscriminately. "
+ "Do not prefix every instruction with Icon or repeat 'White mass, black shadow'. "
+ "Output specific treatment, not photographic color requests. The final background is white; "
+ "do not direct a blurred or invented scene. If unsure whether a feature exists, mark low "
+ "confidence instead of guessing. Educational examples and jargon are techniques, not source facts."
+)
+CHAT_GUIDANCE=(
+ "When discussing Understudy Icon, speak precise artistic language where useful: organic black "
+ "masses, tapered white openings, selective contour, silhouette, landmark spacing, negative "
+ "space, tonal mass, occlusion, reflection bands, and distinction between raw illustration "
+ "and binary proof. Explain an unfamiliar term briefly if useful. Ground each recommendation "
+ "in visible or artist-confirmed details; do not use jargon as filler or invent an object. "
+ "Do not repeat the same generic black/white treatment for every feature. These are techniques, "
+ "not new tools or permissions."
+)
+FILLER=re.compile(r"(?i)\bwhite\s+mass(?:es)?\s*(?:[,;/]|\band\b|\bwith\b)\s*black\s+shadow(?:s)?\b[.!;:]?")
+PREFIX=re.compile(r"(?i)^\s*(?:icon(?:\s+style)?\s*:\s*)+")
+DIRECTIVE=re.compile(r"(?i)\b(preserve|retain|render|keep|simplify|use|maintain|leave|define|separate|emphasize|exclude|omit|avoid|do not|represent|respect|show|draw|protect|cut|construct|build|taper|merge|reduce)\b")
+CONFLICT=re.compile(r"(?i)\b(?:add|use|render|draw|include|apply)\s+(?:a\s+|the\s+|some\s+)?(?:grayscale|greyscale|gray shading|grey shading|hatching|crosshatching|stippling|colou?r(?:s|ed)?\b|(?:a )?textured background)\b")
+HEDGE=re.compile(r"(?i)\b(?:likely|possibly|perhaps|maybe|appears to be|uncertain|unreadable|illegible)\b")
+def clean(s):
+    if not isinstance(s,str) or any(ord(c)<32 for c in s):raise ValueError("Invalid inventory text.")
+    return " ".join(s.split()).strip(" .;")
+def normalized(s):
+    return re.sub(r"[^\w]+"," ",s.casefold()).strip()
+def words(s):
+    return set(re.findall(r"\w+",s.casefold()))-set("a an the in on with and of to is are man icon preserve retain keep".split())
+def contains_all(fact, instruction):
+    return bool(words(instruction)) and words(instruction)<=words(fact)
+def technique(region,fact):
+    t=fact.lower()
+    if region=="facial hair" and re.search(r"\bwhite\b",t):
+        return "retain the white hair silhouette and observed separations"
+    if region=="hat":
+        if "cowboy hat" in t:return "preserve crown and brim silhouette"
+    if region=="clothing" and re.search(r"\b(light|white|pale)\b",t):
+        return "use broad white masses with selective observed fold shadows"
+    if region=="object":
+        if re.search(r"\b(?:eyeglasses|spectacles|sunglasses)\b",t):
+            return "retain visible frame geometry and lens openings"
+        if re.search(r"\b(?:glass|tumbler|goblet|glassware)\b",t) and not re.search(r"\b(?:glasses|eyeglass)\b",t):
+            if re.search(r"\b(?:liquid|contents|drink|contains|water|whiskey|whisky)\b",t):
+                return "preserve visible vessel and contents boundaries using selective white openings"+("; retain visible angular ice edges" if re.search(r"\bice\b",t) else "")
+            return "preserve vessel silhouette and visible reflection bands"+("; retain visible angular ice edges" if re.search(r"\bice\b",t) else "")
+        if re.search(r"\bice\b",t):
+            return "preserve visible angular edges and selective highlights"
+        if re.search(r"\b(?:label|lettering|text|inscription)\b",t):
+            return "preserve only source-legible characters"
+    return TECHNIQUES[region]
+@dataclass
+class Result:
+    prompt:str
+    rows:list
+    warnings:list
+    version:str=VERSION
+    def to_dict(self):return asdict(self)
+
+def compile_prompt(items,baseline=BASELINE):
+    if not items:return Result(baseline,[],[])
+    if len(items)>8:raise ValueError("Approve at most 8 source facts.")
+    clauses=[];rows=[];warnings=[];seen=set()
+    for index,item in enumerate(items,1):
+        region=item["region"];fact=clean(item["fact"]);raw=clean(item["instruction"])
+        if region not in REGIONS or not fact or not raw:raise ValueError("Invalid approved inventory item.")
+        legacy_prefix=bool(PREFIX.search(raw))
+        instructions=PREFIX.sub("",raw)
+        generic=bool(FILLER.search(instructions))
+        instructions=clean(FILLER.sub("",instructions))
+        if CONFLICT.search(instructions):raise ValueError(f"Inventory row {index}: instruction conflicts with strict binary Icon.")
+        if region=="background":
+            # Baseline explicitly requests white. The original observation is retained in the audit.
+            warnings.append(f"Row {index}: background observation retained in inventory; white ground governs the drawing.")
+            rows.append({"row":index,"region":region,"fact":fact,"original":raw,"compiled":"","status":"white_background"})
+            continue
+        # No automatic treatment of uncertain guesses; user can remove the hedge after checking source.
+        if HEDGE.search(fact):
+            warnings.append(f"Row {index}: uncertain feature omitted from positive prompt; verify and reapprove if needed.")
+            rows.append({"row":index,"region":region,"fact":fact,"original":raw,"compiled":"","status":"uncertain"})
+            continue
+        if normalized(fact) in seen:
+            rows.append({"row":index,"region":region,"fact":fact,"original":raw,"compiled":"","status":"duplicate_fact"})
+            # A distinct substantive artist instruction on a repeated fact must not vanish.
+            if instructions and (DIRECTIVE.search(instructions) or not legacy_prefix) and not contains_all(fact,instructions):
+                if normalized(instructions) not in seen:
+                    clauses.append(instructions+".");seen.add(normalized(instructions))
+                    rows[-1].update(compiled=instructions+".",status="distinct_instruction")
+            continue
+        # The fact is kept verbatim, including quoted lettering, as the evidence anchor.
+        # Preserve genuine directives in the user's approved instruction; do not treat a
+        # legacy 'Icon: noun phrase' paraphrase as an independently verified observation.
+        chosen=technique(region,fact)
+        custom=bool(instructions and (DIRECTIVE.search(instructions) or not legacy_prefix) and not contains_all(fact,instructions))
+        if custom:
+            clause=f"{fact}. {instructions}."
+            status="approved_instruction"
+        else:
+            clause=f"{fact}; {chosen}."
+            status="compiled_generic"
+            if re.search(r"\b(?:label|lettering|inscription)\b",fact,re.I):
+                clause+=" Preserve only source-legible characters."
+        clauses.append(clause);seen.add(normalized(fact));seen.add(normalized(instructions))
+        rows.append({"row":index,"region":region,"fact":fact,"original":raw,"compiled":clause,"status":status})
+        if generic:warnings.append(f"Row {index}: generic mass/shadow slogan removed.")
+        if instructions and not custom and not contains_all(fact,instructions):
+            warnings.append(f"Row {index}: unverified paraphrase replaced by approved fact and feature-specific technique.")
+    prompt=baseline+(" Source fidelity: "+" ".join(clauses) if clauses else "")
+    if len(prompt)>1800:
+        # Never truncate an approved fact, quote, or instruction.
+        warnings.append("Prompt exceeds 1800 characters; review/condense the inventory before drawing if needed.")
+    if len(prompt)>12000:raise ValueError("Prompt exceeds existing engine limit.")
+    return Result(prompt,rows,warnings)

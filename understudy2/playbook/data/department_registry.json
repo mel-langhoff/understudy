@@ -1,0 +1,828 @@
+{
+  "schema_version": "1.0.0",
+  "implementation_status": "proposed_design_not_runtime_verified",
+  "departments": [
+    {
+      "id": "dept.studio",
+      "name": "The Studio",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "responsibilities": "Artwork canvas, source and versioned candidates",
+      "use_cases": [
+        "Read native media metadata and visual observations for an artifact.",
+        "Execute approved conditioned or global generation via discovered adapter.",
+        "Generate or deterministically repair a specific authorized region.",
+        "Produce bounded sibling proofs varying approved parameters only.",
+        "Set approved candidate as project active version without overwriting history.",
+        "Select existing verified artwork as new active version without deleting newer candidates."
+      ],
+      "capability_ids": [
+        "tool.inspect_source",
+        "tool.generate_candidate",
+        "tool.edit_region",
+        "tool.generate_alternatives",
+        "tool.promote_artwork",
+        "tool.restore_version"
+      ],
+      "required_inputs": "Verified project-scoped artifacts or request data, relevant constraints, current registry and consent where applicable. See individual input schemas.",
+      "expected_outputs": [
+        {
+          "tool_id": "tool.inspect_source",
+          "fields": [
+            "dimensions",
+            "mode",
+            "artifact_hash",
+            "observations"
+          ]
+        },
+        {
+          "tool_id": "tool.generate_candidate",
+          "fields": [
+            "artifact_id",
+            "artifact_hash",
+            "receipt_id"
+          ]
+        },
+        {
+          "tool_id": "tool.edit_region",
+          "fields": [
+            "artifact_id",
+            "artifact_hash",
+            "receipt_id"
+          ]
+        },
+        {
+          "tool_id": "tool.generate_alternatives",
+          "fields": [
+            "candidate_ids",
+            "receipt_ids",
+            "variant_labels"
+          ]
+        },
+        {
+          "tool_id": "tool.promote_artwork",
+          "fields": [
+            "active_id",
+            "new_revision",
+            "receipt_id"
+          ]
+        },
+        {
+          "tool_id": "tool.restore_version",
+          "fields": [
+            "active_id",
+            "new_revision",
+            "receipt_id"
+          ]
+        }
+      ],
+      "validation_requirements": "Verify immutable artifact lineage, decoded output, promotion only with grant",
+      "failure_conditions": [
+        "Budget exceeded",
+        "Engine alters protected area",
+        "Missing",
+        "Missing artifact",
+        "OOM",
+        "Stale revision",
+        "bad input",
+        "corrupt",
+        "corrupt output",
+        "crop mismatch",
+        "denied grant",
+        "engine unavailable",
+        "failed gates",
+        "failed generation.",
+        "hash mismatch",
+        "local regression.",
+        "missing candidate.",
+        "stale revision.",
+        "style drift.",
+        "uncontrolled variation",
+        "unsupported image."
+      ],
+      "escalation": "Report actual failed precondition or receipt; retain accepted proof, route to Director for alternatives or user decision.",
+      "example_instruction": {
+        "tool_id": "tool.inspect_source",
+        "intent": "Read native media metadata and visual observations for an artifact.",
+        "non_executable_example": true
+      },
+      "coordinates_with": [
+        "critic",
+        "director",
+        "makeup",
+        "backstage",
+        "bench"
+      ]
+    },
+    {
+      "id": "dept.backstage",
+      "name": "Backstage",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "responsibilities": "Layer and protected composite planning",
+      "use_cases": [
+        "Compose edited pixels onto parent while enforcing allowed mask.",
+        "Design layered art structure with ordered artifact/mask references.",
+        "Build proof from aligned, ordered, authorized layers."
+      ],
+      "capability_ids": [
+        "tool.composite_protected",
+        "tool.plan_layers",
+        "tool.compose_layers"
+      ],
+      "required_inputs": "Verified project-scoped artifacts or request data, relevant constraints, current registry and consent where applicable. See individual input schemas.",
+      "expected_outputs": [
+        {
+          "tool_id": "tool.composite_protected",
+          "fields": [
+            "artifact_id",
+            "artifact_hash",
+            "protected_equal"
+          ]
+        },
+        {
+          "tool_id": "tool.plan_layers",
+          "fields": [
+            "layer_plan_id",
+            "layers",
+            "alignment"
+          ]
+        },
+        {
+          "tool_id": "tool.compose_layers",
+          "fields": [
+            "artifact_id",
+            "artifact_hash",
+            "layer_manifest"
+          ]
+        }
+      ],
+      "validation_requirements": "Aligned dimensions, compositing order, protected equality",
+      "failure_conditions": [
+        "Array shape/mode mismatch",
+        "Misregistration",
+        "Missing depth evidence",
+        "alpha leakage",
+        "alpha mismatch",
+        "ambiguous order.",
+        "color conversion.",
+        "overlapping masks",
+        "unsupported blend."
+      ],
+      "escalation": "Report actual failed precondition or receipt; retain accepted proof, route to Director for alternatives or user decision.",
+      "example_instruction": {
+        "tool_id": "tool.composite_protected",
+        "intent": "Compose edited pixels onto parent while enforcing allowed mask.",
+        "non_executable_example": true
+      },
+      "coordinates_with": [
+        "studio",
+        "makeup",
+        "critic"
+      ]
+    },
+    {
+      "id": "dept.director",
+      "name": "The Director",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "responsibilities": "Intent, plans, authorization, feedback, memory",
+      "use_cases": [
+        "Read active project, current artifact version and authorization state.",
+        "Prepare dependency-ordered plan with acceptance and stopping criteria.",
+        "Evaluate whether an action is inside the active authorization grant.",
+        "Choose least destructive feasible production strategy.",
+        "Record scoped user decision or feedback with provenance.",
+        "Retrieve relevant local scoped records with provenance."
+      ],
+      "capability_ids": [
+        "tool.inspect_project",
+        "tool.create_plan",
+        "tool.review_authority",
+        "tool.select_strategy",
+        "tool.record_feedback",
+        "tool.retrieve_memory"
+      ],
+      "required_inputs": "Verified project-scoped artifacts or request data, relevant constraints, current registry and consent where applicable. See individual input schemas.",
+      "expected_outputs": [
+        {
+          "tool_id": "tool.inspect_project",
+          "fields": [
+            "revision",
+            "artifact_ids",
+            "active_id",
+            "grants"
+          ]
+        },
+        {
+          "tool_id": "tool.create_plan",
+          "fields": [
+            "plan_id",
+            "steps",
+            "gates",
+            "uncertainties"
+          ]
+        },
+        {
+          "tool_id": "tool.review_authority",
+          "fields": [
+            "allowed",
+            "reason",
+            "grant_revision"
+          ]
+        },
+        {
+          "tool_id": "tool.select_strategy",
+          "fields": [
+            "strategy_id",
+            "tool_ids",
+            "reason",
+            "fallbacks"
+          ]
+        },
+        {
+          "tool_id": "tool.record_feedback",
+          "fields": [
+            "memory_id",
+            "revision"
+          ]
+        },
+        {
+          "tool_id": "tool.retrieve_memory",
+          "fields": [
+            "records",
+            "excluded_reasons"
+          ]
+        }
+      ],
+      "validation_requirements": "Hard gates, scoped consent, uncertainty and versioned records",
+      "failure_conditions": [
+        "Grant expired",
+        "Missing required dimensions",
+        "No compatible capability",
+        "No compatible records",
+        "Scope unknown",
+        "Unknown project",
+        "budget exhausted.",
+        "conflicting preference",
+        "contradictory constraints.",
+        "cross-project denial.",
+        "retention denied.",
+        "scope denied",
+        "stale manifest.",
+        "stale version",
+        "unresolved intent."
+      ],
+      "escalation": "Report actual failed precondition or receipt; retain accepted proof, route to Director for alternatives or user decision.",
+      "example_instruction": {
+        "tool_id": "tool.inspect_project",
+        "intent": "Read active project, current artifact version and authorization state.",
+        "non_executable_example": true
+      },
+      "coordinates_with": [
+        "all departments"
+      ]
+    },
+    {
+      "id": "dept.makeup",
+      "name": "The Makeup Department",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "responsibilities": "Masks, isolation, tonal and deterministic processing",
+      "use_cases": [
+        "Define a native coordinate region for an approved edit.",
+        "Construct explicit editable mask aligned with parent artwork.",
+        "Adjust mask while respecting declared protection bounds.",
+        "Propose subject isolation using an approved mask or verified segmentation.",
+        "Apply scoped deterministic levels or contrast transform.",
+        "Create binary proof with explicit threshold and foreground convention.",
+        "Apply scoped binary shape cleanup."
+      ],
+      "capability_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.refine_mask",
+        "tool.isolate_background",
+        "tool.apply_tone",
+        "tool.apply_threshold",
+        "tool.apply_morphology"
+      ],
+      "required_inputs": "Verified project-scoped artifacts or request data, relevant constraints, current registry and consent where applicable. See individual input schemas.",
+      "expected_outputs": [
+        {
+          "tool_id": "tool.select_region",
+          "fields": [
+            "region_id",
+            "source_hash",
+            "bounds"
+          ]
+        },
+        {
+          "tool_id": "tool.create_mask",
+          "fields": [
+            "mask_id",
+            "mask_hash",
+            "dimensions",
+            "polarity"
+          ]
+        },
+        {
+          "tool_id": "tool.refine_mask",
+          "fields": [
+            "mask_id",
+            "mask_hash",
+            "changed_bounds"
+          ]
+        },
+        {
+          "tool_id": "tool.isolate_background",
+          "fields": [
+            "artifact_id",
+            "artifact_hash",
+            "mask_id"
+          ]
+        },
+        {
+          "tool_id": "tool.apply_tone",
+          "fields": [
+            "artifact_id",
+            "artifact_hash",
+            "transform_hash"
+          ]
+        },
+        {
+          "tool_id": "tool.apply_threshold",
+          "fields": [
+            "artifact_id",
+            "artifact_hash",
+            "values"
+          ]
+        },
+        {
+          "tool_id": "tool.apply_morphology",
+          "fields": [
+            "artifact_id",
+            "artifact_hash",
+            "component_stats"
+          ]
+        }
+      ],
+      "validation_requirements": "Mask polarity and support, exact protected pixels, region fidelity",
+      "failure_conditions": [
+        "Dimension mismatch",
+        "Foreground loss",
+        "Invalid range",
+        "Leakage",
+        "Polarity wrong",
+        "Stale source hash",
+        "Unexpected bridges",
+        "clipping",
+        "dimensions mismatch.",
+        "halo",
+        "invalid kernel.",
+        "invalid parameters.",
+        "invalid settings.",
+        "lost stipples",
+        "mask dimension mismatch",
+        "merge/loss of features",
+        "out-of-bounds coordinates.",
+        "protected overlap.",
+        "unsupported background.",
+        "wrong polarity",
+        "wrong selection"
+      ],
+      "escalation": "Report actual failed precondition or receipt; retain accepted proof, route to Director for alternatives or user decision.",
+      "example_instruction": {
+        "tool_id": "tool.select_region",
+        "intent": "Define a native coordinate region for an approved edit.",
+        "non_executable_example": true
+      },
+      "coordinates_with": [
+        "studio",
+        "critic",
+        "backstage"
+      ]
+    },
+    {
+      "id": "dept.costume",
+      "name": "The Costume Department",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "responsibilities": "Adapter selection and compatibility",
+      "use_cases": [
+        "Verify adapter/base model compatibility and source conditioning options."
+      ],
+      "capability_ids": [
+        "tool.check_adapter"
+      ],
+      "required_inputs": "Verified project-scoped artifacts or request data, relevant constraints, current registry and consent where applicable. See individual input schemas.",
+      "expected_outputs": [
+        {
+          "tool_id": "tool.check_adapter",
+          "fields": [
+            "compatible",
+            "adapter_hash",
+            "features",
+            "reason"
+          ]
+        }
+      ],
+      "validation_requirements": "Actual checkpoint and adapter feature compatibility",
+      "failure_conditions": [
+        "Wrong architecture",
+        "missing file",
+        "unsupported feature."
+      ],
+      "escalation": "Report actual failed precondition or receipt; retain accepted proof, route to Director for alternatives or user decision.",
+      "example_instruction": {
+        "tool_id": "tool.check_adapter",
+        "intent": "Verify adapter/base model compatibility and source conditioning options.",
+        "non_executable_example": true
+      },
+      "coordinates_with": [
+        "babies",
+        "studio",
+        "stage_manager"
+      ]
+    },
+    {
+      "id": "dept.babies",
+      "name": "The 57 Babies",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "responsibilities": "Available style catalog and metadata",
+      "use_cases": [
+        "List actual style IDs and metadata from installed catalog."
+      ],
+      "capability_ids": [
+        "tool.list_styles"
+      ],
+      "required_inputs": "Verified project-scoped artifacts or request data, relevant constraints, current registry and consent where applicable. See individual input schemas.",
+      "expected_outputs": [
+        {
+          "tool_id": "tool.list_styles",
+          "fields": [
+            "styles",
+            "catalog_version"
+          ]
+        }
+      ],
+      "validation_requirements": "Actual catalog IDs, no fabricated list",
+      "failure_conditions": [
+        "Catalog absent",
+        "invalid metadata."
+      ],
+      "escalation": "Report actual failed precondition or receipt; retain accepted proof, route to Director for alternatives or user decision.",
+      "example_instruction": {
+        "tool_id": "tool.list_styles",
+        "intent": "List actual style IDs and metadata from installed catalog.",
+        "non_executable_example": true
+      },
+      "coordinates_with": [
+        "costume",
+        "director"
+      ]
+    },
+    {
+      "id": "dept.rehearsal",
+      "name": "Rehearsal",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "responsibilities": "Dataset pair eligibility and evidence",
+      "use_cases": [
+        "Assess source/target training pair suitability without changing weights."
+      ],
+      "capability_ids": [
+        "tool.evaluate_dataset_pair"
+      ],
+      "required_inputs": "Verified project-scoped artifacts or request data, relevant constraints, current registry and consent where applicable. See individual input schemas.",
+      "expected_outputs": [
+        {
+          "tool_id": "tool.evaluate_dataset_pair",
+          "fields": [
+            "eligible",
+            "findings",
+            "pair_hash"
+          ]
+        }
+      ],
+      "validation_requirements": "Pair fidelity, provenance, leakage risk; no autonomous training",
+      "failure_conditions": [
+        "Mismatch",
+        "duplicate risk",
+        "insufficient provenance",
+        "style error."
+      ],
+      "escalation": "Report actual failed precondition or receipt; retain accepted proof, route to Director for alternatives or user decision.",
+      "example_instruction": {
+        "tool_id": "tool.evaluate_dataset_pair",
+        "intent": "Assess source/target training pair suitability without changing weights.",
+        "non_executable_example": true
+      },
+      "coordinates_with": [
+        "critic",
+        "director"
+      ]
+    },
+    {
+      "id": "dept.critic",
+      "name": "The Critic",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "responsibilities": "Source/candidate comparison and protected pixel tests",
+      "use_cases": [
+        "Decode and examine candidate at native dimensions.",
+        "Compare source and proof or before/after against requested criteria.",
+        "Verify pixel equality of protected regions between parent and result."
+      ],
+      "capability_ids": [
+        "tool.inspect_candidate",
+        "tool.compare_artifacts",
+        "tool.verify_protected"
+      ],
+      "required_inputs": "Verified project-scoped artifacts or request data, relevant constraints, current registry and consent where applicable. See individual input schemas.",
+      "expected_outputs": [
+        {
+          "tool_id": "tool.inspect_candidate",
+          "fields": [
+            "artifact_hash",
+            "dimensions",
+            "mode",
+            "findings"
+          ]
+        },
+        {
+          "tool_id": "tool.compare_artifacts",
+          "fields": [
+            "findings",
+            "hard_gate_failures",
+            "uncertainties"
+          ]
+        },
+        {
+          "tool_id": "tool.verify_protected",
+          "fields": [
+            "equal",
+            "changed_count",
+            "bounds"
+          ]
+        }
+      ],
+      "validation_requirements": "Hard gates, evidence crops, uncertainty, not a single metric",
+      "failure_conditions": [
+        "Corrupt output",
+        "Missing mask",
+        "Wrong artifact",
+        "changed protected pixels.",
+        "missing file.",
+        "missing scale/criteria",
+        "uncertain match.",
+        "wrong dimensions"
+      ],
+      "escalation": "Report actual failed precondition or receipt; retain accepted proof, route to Director for alternatives or user decision.",
+      "example_instruction": {
+        "tool_id": "tool.inspect_candidate",
+        "intent": "Decode and examine candidate at native dimensions.",
+        "non_executable_example": true
+      },
+      "coordinates_with": [
+        "studio",
+        "director",
+        "bench"
+      ]
+    },
+    {
+      "id": "dept.fourth_wall",
+      "name": "The Fourth Wall",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "responsibilities": "Material-context preview and placement",
+      "use_cases": [
+        "Create material-context preview with declared projection and dimensions."
+      ],
+      "capability_ids": [
+        "tool.render_material_preview"
+      ],
+      "required_inputs": "Verified project-scoped artifacts or request data, relevant constraints, current registry and consent where applicable. See individual input schemas.",
+      "expected_outputs": [
+        {
+          "tool_id": "tool.render_material_preview",
+          "fields": [
+            "preview_id",
+            "artifact_hash",
+            "assumptions"
+          ]
+        }
+      ],
+      "validation_requirements": "Projection and scale assumptions; not fabrication guarantee",
+      "failure_conditions": [
+        "Unknown dimensions",
+        "distorted crop",
+        "unsupported renderer."
+      ],
+      "escalation": "Report actual failed precondition or receipt; retain accepted proof, route to Director for alternatives or user decision.",
+      "example_instruction": {
+        "tool_id": "tool.render_material_preview",
+        "intent": "Create material-context preview with declared projection and dimensions.",
+        "non_executable_example": true
+      },
+      "coordinates_with": [
+        "bench",
+        "studio"
+      ]
+    },
+    {
+      "id": "dept.bench",
+      "name": "The Engraver's Bench",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "responsibilities": "Physical proof, feasibility and export",
+      "use_cases": [
+        "Assess feasibility at physical scale using tool/material evidence.",
+        "Write print or transfer proof with declared size and polarity."
+      ],
+      "capability_ids": [
+        "tool.assess_engraving",
+        "tool.export_proof"
+      ],
+      "required_inputs": "Verified project-scoped artifacts or request data, relevant constraints, current registry and consent where applicable. See individual input schemas.",
+      "expected_outputs": [
+        {
+          "tool_id": "tool.assess_engraving",
+          "fields": [
+            "report_id",
+            "findings",
+            "uncertainties"
+          ]
+        },
+        {
+          "tool_id": "tool.export_proof",
+          "fields": [
+            "artifact_id",
+            "artifact_hash",
+            "export_meta"
+          ]
+        }
+      ],
+      "validation_requirements": "Scale, polarity, clipping, material/tool limits",
+      "failure_conditions": [
+        "Clipping",
+        "Missing physical scale",
+        "file lock",
+        "unknown tool limits.",
+        "unsupported format",
+        "wrong scale."
+      ],
+      "escalation": "Report actual failed precondition or receipt; retain accepted proof, route to Director for alternatives or user decision.",
+      "example_instruction": {
+        "tool_id": "tool.assess_engraving",
+        "intent": "Assess feasibility at physical scale using tool/material evidence.",
+        "non_executable_example": true
+      },
+      "coordinates_with": [
+        "critic",
+        "fourth_wall",
+        "studio"
+      ]
+    },
+    {
+      "id": "dept.stage_manager",
+      "name": "The Stage Manager",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "responsibilities": "Runtime probes, dispatch, status, receipts, cancellation",
+      "use_cases": [
+        "Enumerate registered callable adapters and modes, not UI labels.",
+        "Check a specific model and adapter against verified local configuration.",
+        "Sample actual local memory and active job telemetry.",
+        "Validate production inputs and construct immutable job specification.",
+        "Submit a validated job specification once to adapter.",
+        "Read current job lifecycle and progress.",
+        "Fetch typed terminal or nonterminal execution evidence.",
+        "Request cancellation of known active job and enter reconciliation.",
+        "Request verified supported model lifecycle change with resource coordination."
+      ],
+      "capability_ids": [
+        "tool.discover_capabilities",
+        "tool.probe_model",
+        "tool.snapshot_resources",
+        "tool.prepare_job",
+        "tool.dispatch_job",
+        "tool.poll_job",
+        "tool.read_receipt",
+        "tool.cancel_job",
+        "tool.load_unload_model"
+      ],
+      "required_inputs": "Verified project-scoped artifacts or request data, relevant constraints, current registry and consent where applicable. See individual input schemas.",
+      "expected_outputs": [
+        {
+          "tool_id": "tool.discover_capabilities",
+          "fields": [
+            "capabilities",
+            "registry_version"
+          ]
+        },
+        {
+          "tool_id": "tool.probe_model",
+          "fields": [
+            "available",
+            "model_hash",
+            "features",
+            "reason"
+          ]
+        },
+        {
+          "tool_id": "tool.snapshot_resources",
+          "fields": [
+            "gpu",
+            "ram",
+            "cpu",
+            "active_jobs",
+            "observed_at"
+          ]
+        },
+        {
+          "tool_id": "tool.prepare_job",
+          "fields": [
+            "job_spec_id",
+            "spec_hash",
+            "required_resources"
+          ]
+        },
+        {
+          "tool_id": "tool.dispatch_job",
+          "fields": [
+            "job_id",
+            "dispatch_status",
+            "receipt_id"
+          ]
+        },
+        {
+          "tool_id": "tool.poll_job",
+          "fields": [
+            "state",
+            "progress",
+            "receipt_id",
+            "partial_ids"
+          ]
+        },
+        {
+          "tool_id": "tool.read_receipt",
+          "fields": [
+            "status",
+            "artifact_ids",
+            "error",
+            "receipt_hash"
+          ]
+        },
+        {
+          "tool_id": "tool.cancel_job",
+          "fields": [
+            "receipt_id",
+            "state",
+            "cancel_requested"
+          ]
+        },
+        {
+          "tool_id": "tool.load_unload_model",
+          "fields": [
+            "active_models",
+            "resource_snapshot",
+            "receipt_id"
+          ]
+        }
+      ],
+      "validation_requirements": "Actual state reconciliation, resource ownership, idempotency",
+      "failure_conditions": [
+        "Already terminal",
+        "Busy model",
+        "Denied grant",
+        "GPU query unavailable",
+        "Invalid schema",
+        "Lost worker",
+        "Missing model",
+        "OOM",
+        "Receipt missing",
+        "Registry missing",
+        "absent model",
+        "adapter error.",
+        "cancellation pending.",
+        "feature unsupported.",
+        "hash mismatch",
+        "incompatible adapter",
+        "incompatible schema.",
+        "incomplete telemetry.",
+        "mismatched job.",
+        "missing file",
+        "missing grant.",
+        "resource unavailable",
+        "stale input",
+        "timeout",
+        "timeout.",
+        "unknown job",
+        "unknown submission status.",
+        "worker unreachable"
+      ],
+      "escalation": "Report actual failed precondition or receipt; retain accepted proof, route to Director for alternatives or user decision.",
+      "example_instruction": {
+        "tool_id": "tool.discover_capabilities",
+        "intent": "Enumerate registered callable adapters and modes, not UI labels.",
+        "non_executable_example": true
+      },
+      "coordinates_with": [
+        "director",
+        "studio",
+        "all adapters"
+      ]
+    }
+  ]
+}

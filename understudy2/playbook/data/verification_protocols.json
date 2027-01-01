@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "implementation_status": "proposed_design_not_runtime_verified",
+  "protocols": [
+    {
+      "id": "VP-01",
+      "title": "Runtime capability verification",
+      "tool_ids": [
+        "tool.discover_capabilities",
+        "tool.probe_model",
+        "tool.check_adapter"
+      ],
+      "acceptance_criteria": "Actual adapter/version/features available; unsupported action blocked.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-02",
+      "title": "Execution receipt",
+      "tool_ids": [
+        "tool.read_receipt",
+        "tool.poll_job"
+      ],
+      "acceptance_criteria": "Receipt matches run and spec; valid terminal status, error list and output metadata. No claim on receipt text alone.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-03",
+      "title": "File integrity",
+      "tool_ids": [
+        "tool.inspect_candidate",
+        "tool.inspect_source"
+      ],
+      "acceptance_criteria": "Independently open artifact; compare hash, dimensions, mode and expected role.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-04",
+      "title": "Source fidelity",
+      "tool_ids": [
+        "tool.compare_artifacts"
+      ],
+      "acceptance_criteria": "Review visible anchors, pose, composition and required semantic inventory; document uncertainty.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-05",
+      "title": "Protected pixels",
+      "tool_ids": [
+        "tool.verify_protected",
+        "tool.composite_protected"
+      ],
+      "acceptance_criteria": "Same dimensions and decoded mode; zero differing pixels outside allowed mask. Check saved lossless output.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-06",
+      "title": "Binary rendering",
+      "tool_ids": [
+        "tool.apply_threshold",
+        "tool.inspect_candidate"
+      ],
+      "acceptance_criteria": "When required, all raster values exactly 0 or 255 with correct polarity; inspect gaps.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-07",
+      "title": "Engraving physical scale",
+      "tool_ids": [
+        "tool.assess_engraving",
+        "tool.export_proof",
+        "tool.render_material_preview"
+      ],
+      "acceptance_criteria": "Physical units, calibrated print, material, tool limitations; no fabrication guarantee.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-08",
+      "title": "Atomic approval",
+      "tool_ids": [
+        "tool.promote_artwork",
+        "tool.inspect_project"
+      ],
+      "acceptance_criteria": "Read active pointer and hash after commit; previous approved version unchanged.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-09",
+      "title": "Rollback",
+      "tool_ids": [
+        "tool.restore_version",
+        "tool.inspect_project",
+        "tool.inspect_candidate"
+      ],
+      "acceptance_criteria": "Exact restored hash verified; history preserved.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-10",
+      "title": "Cancellation",
+      "tool_ids": [
+        "tool.cancel_job",
+        "tool.poll_job",
+        "tool.read_receipt"
+      ],
+      "acceptance_criteria": "Cancellation requested and terminal status reconciled; no post-cancel promotion.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-11",
+      "title": "Memory provenance",
+      "tool_ids": [
+        "tool.record_feedback",
+        "tool.retrieve_memory"
+      ],
+      "acceptance_criteria": "Project/scope, explicit feedback and provenance read back; no training.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-12",
+      "title": "Layer registration",
+      "tool_ids": [
+        "tool.plan_layers",
+        "tool.compose_layers",
+        "tool.compare_artifacts"
+      ],
+      "acceptance_criteria": "Layer dimensions/order and landmark registration confirmed.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-13",
+      "title": "Dataset pair",
+      "tool_ids": [
+        "tool.evaluate_dataset_pair"
+      ],
+      "acceptance_criteria": "Paired source/target identity, provenance, no leakage inference without data.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-14",
+      "title": "Resource readiness",
+      "tool_ids": [
+        "tool.snapshot_resources",
+        "tool.load_unload_model"
+      ],
+      "acceptance_criteria": "Current telemetry and runtime model identity verified; no conflicting jobs.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    },
+    {
+      "id": "VP-15",
+      "title": "Style consistency",
+      "tool_ids": [
+        "tool.list_styles",
+        "tool.check_adapter",
+        "tool.compare_artifacts"
+      ],
+      "acceptance_criteria": "Actual installed ID and matching adapter; concrete style traits checked while fidelity gates pass.",
+      "failure_policy": "Fail closed for hard gate; do not promote. Record observation and scope correction or escalate."
+    }
+  ]
+}

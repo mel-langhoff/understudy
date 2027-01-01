@@ -1,0 +1,198 @@
+[
+  [
+    "Anatomy",
+    "Head tilt",
+    "A face turns around a centerline. Eye and mouth axes can tilt together.",
+    "Trace brow, nose base and lips on a tilted portrait. Which side is foreshortened?",
+    "Compare the near and far eye widths against the source. Preserve asymmetry."
+  ],
+  [
+    "Anatomy",
+    "Eye sockets",
+    "The lid overlaps the iris. A brow shadow can hide the upper lid.",
+    "Compare a cowboy’s eyes before and after thresholding.",
+    "Check gaze direction and whites. Avoid drawing an invented white ring."
+  ],
+  [
+    "Anatomy",
+    "Nose planes",
+    "Nostril openings and cast shadows describe different forms.",
+    "Draw the nose using three marks.",
+    "Keep the nostril angle, underside and one observed plane change."
+  ],
+  [
+    "Anatomy",
+    "Mouth and mustache",
+    "Facial hair can obscure the mouth seam.",
+    "Map visible corners and mustache direction.",
+    "Do not turn the bottom edge of hair into a second mouth."
+  ],
+  [
+    "Anatomy",
+    "Jaw and neck",
+    "The jaw overlaps the neck. Reflected light can open a shadow.",
+    "Find the overlap under the chin.",
+    "Preserve chin width and direction even when the neck shadow merges."
+  ],
+  [
+    "Anatomy",
+    "Hands and grip",
+    "Fingers wrap around a cylinder at different depths.",
+    "Trace a hand holding a tumbler. Mark occlusions.",
+    "Count visible digits only. Follow thumb placement and rim intersections."
+  ],
+  [
+    "Anatomy",
+    "Wrist and elbow",
+    "Sleeve folds can disguise the underlying arm axis.",
+    "Sketch shoulder, elbow and wrist landmarks on a seated figure.",
+    "Compare segment directions with the source before adjusting folds."
+  ],
+  [
+    "Anatomy",
+    "Weight and balance",
+    "Support points help explain a pose.",
+    "Mark the seated subject’s contacts with chair and table.",
+    "Check the elbow contact and chair tilt without straightening the pose."
+  ],
+  [
+    "Anatomy",
+    "Animal muzzle",
+    "Foreshortening compresses the far side of a muzzle.",
+    "Compare nose, cheek and ear positions in a dog portrait.",
+    "Check the head turn before adding fur texture."
+  ],
+  [
+    "Anatomy",
+    "Bird wings",
+    "Folded flight feathers overlap in groups.",
+    "Study a raven wing. Block in three groups before individual feathers.",
+    "Make the silhouette readable at thumbnail scale."
+  ],
+  [
+    "Materials",
+    "Straw hat",
+    "Pale straw may have a dark underside. The whole crown need not share its value.",
+    "Separate crown, ribbon, brim and cast shadow.",
+    "Retain a light crown when supported by the photo and keep the brim edge legible."
+  ],
+  [
+    "Materials",
+    "Pale denim",
+    "Seams can describe cloth with little solid fill.",
+    "Reduce a jacket to silhouette, seam and two folds.",
+    "Verify pocket placement and elbow volume without extra shine."
+  ],
+  [
+    "Materials",
+    "Glass and ice",
+    "Transparent edges can disappear against a bright background.",
+    "Mark only visible rim, base and ice boundaries.",
+    "Check ellipse direction and avoid inventing lettering."
+  ],
+  [
+    "Materials",
+    "Gray hair",
+    "Highlight groups describe volume more reliably than isolated strands.",
+    "Make three tapered locks from one hair mass.",
+    "Preserve hairline and recognizable direction."
+  ],
+  [
+    "Materials",
+    "Leather",
+    "Sharp highlights depend on finish and lighting.",
+    "Compare two jacket highlights before naming the material.",
+    "Describe what is visible and mark material identification as tentative."
+  ],
+  [
+    "Icon",
+    "White openings",
+    "The shape of white space changes the apparent weight of black areas.",
+    "Compare two proofs with similar total black coverage.",
+    "Identify one opening that keeps the cheek distinct from the hat."
+  ],
+  [
+    "Icon",
+    "Contour hierarchy",
+    "Strong boundaries attract attention. Uniform outlines can flatten a face.",
+    "Assign three line weights to a portrait.",
+    "Reserve the strongest edge for an observed focal boundary."
+  ],
+  [
+    "Icon",
+    "Thumbnail test",
+    "Small previews reveal large merged shapes.",
+    "Reduce a proof and identify the subject’s gaze and gesture.",
+    "List which features disappear and inspect them at output size."
+  ],
+  [
+    "Icon",
+    "Binary proof",
+    "A grayscale render and a two-tone proof can lose detail at different stages.",
+    "Compare source, raw render and proof in that order.",
+    "Name the earliest stage where a feature vanishes. Leave unknown stages unresolved."
+  ],
+  [
+    "Icon",
+    "Lettering",
+    "Generated text can differ from the photograph.",
+    "Compare each visible letter on the cup.",
+    "Preserve verified letters or omit unclear text with permission."
+  ],
+  [
+    "Research",
+    "Evidence",
+    "A title cannot establish a paper’s methods or results.",
+    "Identify one claim supported by a title and one requiring full text.",
+    "Separate subject matter from experimental findings."
+  ],
+  [
+    "Research",
+    "Portfolio study",
+    "A web screenshot alone may not establish the physical production method.",
+    "Describe a portfolio piece without guessing its origin.",
+    "Distinguish visible lines, artist statements and your hypotheses."
+  ],
+  [
+    "Research",
+    "Controlled comparisons",
+    "One changed variable makes attribution easier.",
+    "Design a test of LoRA weight on the hat.",
+    "Fix source, model, seed, prompt and postprocessing. Repeat across seeds."
+  ],
+  [
+    "Research",
+    "Preference revision",
+    "A single success supports a narrow hypothesis.",
+    "Find a counterexample to a favorite rule.",
+    "Record scope, evidence and what would change the recommendation."
+  ],
+  [
+    "Transfer",
+    "Book design",
+    "Whitespace guides reading order in a spread.",
+    "Adapt a portrait’s focal hierarchy to a title page.",
+    "Check reading order, margins and separation of heading and subtitle."
+  ],
+  [
+    "Transfer",
+    "Software debugging",
+    "Reproduce a symptom before attributing its cause.",
+    "Design a regression test for a clipped Save button.",
+    "Specify window dimensions, display scaling and whether scrolling reaches the control."
+  ],
+  [
+    "Transfer",
+    "Teaching",
+    "A useful lesson includes a task and an observable success criterion.",
+    "Teach negative space to a beginner using a mug.",
+    "Ask the learner to identify the handle opening after reduction."
+  ],
+  [
+    "Transfer",
+    "Project planning",
+    "A milestone needs an observable outcome.",
+    "Turn improve likeness into a short test plan.",
+    "Specify comparison set, reviewer, failure examples and acceptance criteria."
+  ]
+]

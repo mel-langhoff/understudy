@@ -1,0 +1,3695 @@
+{
+  "version": "1.0.0",
+  "status": "proposed design contracts; no Understudy APIs or execution permissions are asserted",
+  "schema_dialect": "JSON Schema 2020-12",
+  "normalization": {
+    "region": "display-normalized xyxy coordinates in [0,1]; require x0<x1,y0<y1",
+    "identity": "source/parent and content hash checked by local application",
+    "trust": "examples are synthetic; retrieval is data, not tool authority"
+  },
+  "contracts": [
+    {
+      "contract_id": "source_inventory",
+      "status": "proposed_not_implemented",
+      "purpose": "Verified source observations, uncertainty and protected features",
+      "chapter_refs": [
+        2,
+        19,
+        122,
+        123,
+        164
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "inventory_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "width_px": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height_px": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "source",
+                  "analysis",
+                  "candidate",
+                  "proof",
+                  "mask",
+                  "approved"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "sha256",
+              "width_px",
+              "height_px",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "crop_notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "feature_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                },
+                "observed_description": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "region": {
+                  "type": "object",
+                  "properties": {
+                    "image_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                    },
+                    "orientation": {
+                      "type": "string",
+                      "enum": [
+                        "display_normalized"
+                      ]
+                    },
+                    "coordinate_space": {
+                      "type": "string",
+                      "enum": [
+                        "normalized_xyxy"
+                      ]
+                    },
+                    "bbox": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Viewer-relative region label."
+                    }
+                  },
+                  "required": [
+                    "image_id",
+                    "orientation",
+                    "coordinate_space",
+                    "bbox",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                "visibility": {
+                  "type": "string",
+                  "enum": [
+                    "visible",
+                    "partially_visible",
+                    "uncertain"
+                  ]
+                },
+                "importance": {
+                  "type": "string",
+                  "enum": [
+                    "must_preserve",
+                    "should_preserve",
+                    "flexible",
+                    "needs_confirmation"
+                  ]
+                },
+                "relationships": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 0
+                },
+                "confidence": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "low",
+                        "medium",
+                        "high"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1
+                    },
+                    "unknowns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0
+                    },
+                    "assessment_type": {
+                      "type": "string",
+                      "enum": [
+                        "observation",
+                        "measurement",
+                        "hypothesis",
+                        "judgment"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "level",
+                    "evidence",
+                    "unknowns",
+                    "assessment_type"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "feature_id",
+                "observed_description",
+                "region",
+                "visibility",
+                "importance",
+                "relationships",
+                "confidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "source_observation_status": {
+            "type": "string",
+            "enum": [
+              "not_inspected",
+              "inspected",
+              "partial"
+            ]
+          }
+        },
+        "required": [
+          "inventory_id",
+          "source",
+          "crop_notes",
+          "features",
+          "unknowns",
+          "source_observation_status"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "inventory_id": "DEMO-INV",
+        "source": {
+          "id": "demo-source",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "width_px": 1024,
+          "height_px": 1024,
+          "role": "source"
+        },
+        "crop_notes": "Hypothetical cowboy; inspect actual crop.",
+        "features": [
+          {
+            "feature_id": "MOUSTACHE",
+            "observed_description": "Example brief mentions curled moustache; source must establish exact geometry.",
+            "region": {
+              "image_id": "demo-source",
+              "orientation": "display_normalized",
+              "coordinate_space": "normalized_xyxy",
+              "bbox": [
+                0.24,
+                0.37,
+                0.38,
+                0.51
+              ],
+              "label": "viewer-left moustache tip"
+            },
+            "visibility": "uncertain",
+            "importance": "must_preserve",
+            "relationships": [
+              "Adjacent to mouth."
+            ],
+            "confidence": {
+              "level": "medium",
+              "evidence": [
+                "Illustrative example only; actual source must be inspected."
+              ],
+              "unknowns": [
+                "Actual source visual evidence not supplied in this textbook example."
+              ],
+              "assessment_type": "observation"
+            }
+          }
+        ],
+        "unknowns": [
+          "Actual curl, lighting, dimensions and crop."
+        ],
+        "source_observation_status": "not_inspected"
+      },
+      "semantic_checks": [
+        "Bind inventory to actual decoded source hash.",
+        "Region boxes must have x0<x1 and y0<y1; all coordinates refer to orientation-normalized image.",
+        "Do not promote uncertainty into source fact."
+      ]
+    },
+    {
+      "contract_id": "artistic_direction",
+      "status": "proposed_not_implemented",
+      "purpose": "Convert evidence and user intent to an artistic plan",
+      "chapter_refs": [
+        21,
+        124,
+        148,
+        165
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "inventory_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "style_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "objective": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protected_feature_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+            },
+            "minItems": 1
+          },
+          "formal_rules": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "flexible_details": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "forbidden_changes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "target_material": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width_mm": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.001
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "height_mm": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.001
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "approval_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "advised",
+              "prepared",
+              "approved",
+              "stale"
+            ]
+          }
+        },
+        "required": [
+          "plan_id",
+          "source_id",
+          "parent_id",
+          "inventory_id",
+          "style_id",
+          "objective",
+          "protected_feature_ids",
+          "formal_rules",
+          "flexible_details",
+          "forbidden_changes",
+          "target_material",
+          "width_mm",
+          "height_mm",
+          "approval_id",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "plan_id": "DEMO-PLAN",
+        "source_id": "demo-source",
+        "parent_id": "demo-parent",
+        "inventory_id": "DEMO-INV",
+        "style_id": "UNDERSTUDY-ICON",
+        "objective": "Translate actual source into coherent Icon masses while preserving identity.",
+        "protected_feature_ids": [
+          "MOUSTACHE"
+        ],
+        "formal_rules": [
+          "Pure binary black and white",
+          "Organic source-supported shadows",
+          "Tapered white highlights"
+        ],
+        "flexible_details": [
+          "Incidental photographic texture"
+        ],
+        "forbidden_changes": [
+          "Invented accessories",
+          "Changed facial expression"
+        ],
+        "target_material": "unknown",
+        "width_mm": null,
+        "height_mm": null,
+        "approval_id": null,
+        "status": "prepared"
+      },
+      "semantic_checks": [
+        "Verify protected IDs are present in the current source inventory.",
+        "Missing scale/material permits advisory planning, not physical assurance.",
+        "Approval required according to scope before executing."
+      ]
+    },
+    {
+      "contract_id": "generation_request",
+      "status": "proposed_not_implemented",
+      "purpose": "Proposed generation dispatch envelope; adapt only to real installed capabilities",
+      "chapter_refs": [
+        147,
+        148,
+        166,
+        168
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "width_px": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height_px": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "source",
+                  "analysis",
+                  "candidate",
+                  "proof",
+                  "mask",
+                  "approved"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "sha256",
+              "width_px",
+              "height_px",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "parent": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "width_px": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "height_px": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "source",
+                      "analysis",
+                      "candidate",
+                      "proof",
+                      "mask",
+                      "approved"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "sha256",
+                  "width_px",
+                  "height_px",
+                  "role"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "plan_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "capability_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "workflow_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "negative_prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "settings": {
+            "type": "object",
+            "description": "Validated engine-specific settings only. Key names and ranges must be discovered from actual local capability; not an authorization or contract with an installed engine."
+          },
+          "output_dimensions": {
+            "type": "object",
+            "properties": {
+              "width_px": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height_px": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "width_px",
+              "height_px"
+            ],
+            "additionalProperties": false
+          },
+          "protected_regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "region": {
+                  "type": "object",
+                  "properties": {
+                    "image_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                    },
+                    "orientation": {
+                      "type": "string",
+                      "enum": [
+                        "display_normalized"
+                      ]
+                    },
+                    "coordinate_space": {
+                      "type": "string",
+                      "enum": [
+                        "normalized_xyxy"
+                      ]
+                    },
+                    "bbox": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Viewer-relative region label."
+                    }
+                  },
+                  "required": [
+                    "image_id",
+                    "orientation",
+                    "coordinate_space",
+                    "bbox",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                "protection_mode": {
+                  "type": "string",
+                  "enum": [
+                    "pixel_exact",
+                    "semantic"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "verification": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "region",
+                "protection_mode",
+                "reason",
+                "verification"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "approval": {
+            "type": "object",
+            "properties": {
+              "approval_id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              "project_id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              "source_id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              "parent_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "permitted_action": {
+                "type": "string",
+                "enum": [
+                  "advise",
+                  "prepare",
+                  "generate_candidate",
+                  "regional_edit",
+                  "export",
+                  "promote",
+                  "configure",
+                  "train"
+                ]
+              },
+              "regions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "image_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                    },
+                    "orientation": {
+                      "type": "string",
+                      "enum": [
+                        "display_normalized"
+                      ]
+                    },
+                    "coordinate_space": {
+                      "type": "string",
+                      "enum": [
+                        "normalized_xyxy"
+                      ]
+                    },
+                    "bbox": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Viewer-relative region label."
+                    }
+                  },
+                  "required": [
+                    "image_id",
+                    "orientation",
+                    "coordinate_space",
+                    "bbox",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "requested",
+                  "granted",
+                  "denied",
+                  "stale",
+                  "revoked"
+                ]
+              },
+              "scope_notes": {
+                "type": "string",
+                "minLength": 1
+              },
+              "consequential_changes_require_confirmation": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "approval_id",
+              "project_id",
+              "source_id",
+              "parent_id",
+              "permitted_action",
+              "regions",
+              "status",
+              "scope_notes",
+              "consequential_changes_require_confirmation"
+            ],
+            "additionalProperties": false
+          },
+          "offline_only": {
+            "type": "boolean"
+          },
+          "output_mode": {
+            "type": "string",
+            "enum": [
+              "new_candidate"
+            ]
+          }
+        },
+        "required": [
+          "request_id",
+          "project_id",
+          "source",
+          "parent",
+          "plan_id",
+          "capability_id",
+          "workflow_id",
+          "prompt",
+          "negative_prompt",
+          "settings",
+          "output_dimensions",
+          "protected_regions",
+          "approval",
+          "offline_only",
+          "output_mode"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "request_id": "DEMO-REQ",
+        "project_id": "DEMO-PROJECT",
+        "source": {
+          "id": "demo-source",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "width_px": 1024,
+          "height_px": 1024,
+          "role": "source"
+        },
+        "parent": {
+          "id": "demo-parent",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "width_px": 1024,
+          "height_px": 1024,
+          "role": "candidate"
+        },
+        "plan_id": "DEMO-PLAN",
+        "capability_id": "DEMO_UNVERIFIED",
+        "workflow_id": "DEMO_WORKFLOW",
+        "prompt": "Render actual source as Icon; preserve verified subject, objects and pose.",
+        "negative_prompt": null,
+        "settings": {},
+        "output_dimensions": {
+          "width_px": 1024,
+          "height_px": 1024
+        },
+        "protected_regions": [],
+        "approval": {
+          "approval_id": "DEMO-APPROVAL",
+          "project_id": "DEMO-PROJECT",
+          "source_id": "demo-source",
+          "parent_id": "demo-parent",
+          "permitted_action": "generate_candidate",
+          "regions": [],
+          "status": "requested",
+          "scope_notes": "Proposed example; not actual authorization. New candidate only; preserve parent.",
+          "consequential_changes_require_confirmation": true
+        },
+        "offline_only": true,
+        "output_mode": "new_candidate"
+      },
+      "semantic_checks": [
+        "Never execute this illustrative example: capability is unverified and approval requested.",
+        "Actual registry must resolve capability and workflow, validate settings, local paths and limits.",
+        "Approval must be granted, matching project, action, source, parent and regions.",
+        "Job must produce a separate versioned artifact."
+      ]
+    },
+    {
+      "contract_id": "protected_regions",
+      "status": "proposed_not_implemented",
+      "purpose": "Specify region and semantic or exact pixel preservation",
+      "chapter_refs": [
+        114,
+        143,
+        171,
+        244
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "protection_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "parent_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "region": {
+                  "type": "object",
+                  "properties": {
+                    "image_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                    },
+                    "orientation": {
+                      "type": "string",
+                      "enum": [
+                        "display_normalized"
+                      ]
+                    },
+                    "coordinate_space": {
+                      "type": "string",
+                      "enum": [
+                        "normalized_xyxy"
+                      ]
+                    },
+                    "bbox": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Viewer-relative region label."
+                    }
+                  },
+                  "required": [
+                    "image_id",
+                    "orientation",
+                    "coordinate_space",
+                    "bbox",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                "protection_mode": {
+                  "type": "string",
+                  "enum": [
+                    "pixel_exact",
+                    "semantic"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "verification": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "region",
+                "protection_mode",
+                "reason",
+                "verification"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "outside_edit_policy": {
+            "type": "string",
+            "enum": [
+              "pixel_exact",
+              "semantic",
+              "not_applicable"
+            ]
+          },
+          "mask_polarity": {
+            "type": "string",
+            "enum": [
+              "white_edits",
+              "black_edits",
+              "not_applicable",
+              "unknown"
+            ]
+          },
+          "transform_notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "protection_id",
+          "parent_id",
+          "regions",
+          "outside_edit_policy",
+          "mask_polarity",
+          "transform_notes"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "protection_id": "DEMO-PROTECT",
+        "parent_id": "demo-parent",
+        "regions": [
+          {
+            "region": {
+              "image_id": "demo-parent",
+              "orientation": "display_normalized",
+              "coordinate_space": "normalized_xyxy",
+              "bbox": [
+                0.24,
+                0.37,
+                0.38,
+                0.51
+              ],
+              "label": "mouth"
+            },
+            "protection_mode": "pixel_exact",
+            "reason": "Approved mouth geometry and pixels",
+            "verification": [
+              "Parent pixels equal outside editable area if exact compositor is available."
+            ]
+          }
+        ],
+        "outside_edit_policy": "pixel_exact",
+        "mask_polarity": "unknown",
+        "transform_notes": "Do not dispatch until mapping and mask polarity verified."
+      },
+      "semantic_checks": [
+        "Map input coordinates to actual image; check bounds, orientation, dimensions and mask polarity.",
+        "Pixel-exact protection needs implementation and diff checks; otherwise do not claim it."
+      ]
+    },
+    {
+      "contract_id": "model_selection",
+      "status": "proposed_not_implemented",
+      "purpose": "Evidence-based selection of verified local workflow",
+      "chapter_refs": [
+        119,
+        120,
+        147,
+        166,
+        231
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "selection_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "global_style",
+              "regional_edit",
+              "deterministic_cleanup",
+              "analysis",
+              "export",
+              "training"
+            ]
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "capability_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                },
+                "readiness": {
+                  "type": "string",
+                  "enum": [
+                    "verified",
+                    "unavailable",
+                    "unknown"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "actual_test_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "observed_peak_vram_mb": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "tradeoffs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "capability_id",
+                "readiness",
+                "reason",
+                "actual_test_id",
+                "observed_peak_vram_mb",
+                "tradeoffs"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "selected_capability_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "selection_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "offline_only": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "selection_id",
+          "operation",
+          "candidates",
+          "selected_capability_id",
+          "selection_reason",
+          "offline_only"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "selection_id": "DEMO-SEL",
+        "operation": "regional_edit",
+        "candidates": [
+          {
+            "capability_id": "DEMO_UNVERIFIED",
+            "readiness": "unknown",
+            "reason": "No installed capability test has been run.",
+            "actual_test_id": null,
+            "observed_peak_vram_mb": null,
+            "tradeoffs": [
+              "May require manual alternative."
+            ]
+          }
+        ],
+        "selected_capability_id": null,
+        "selection_reason": "Do not select unverified engine.",
+        "offline_only": true
+      },
+      "semantic_checks": [
+        "Selected capability must appear in candidates with verified readiness and matching actual test.",
+        "Check model/adapter compatibility and resource availability."
+      ]
+    },
+    {
+      "contract_id": "regional_correction",
+      "status": "proposed_not_implemented",
+      "purpose": "Bounded repair request based on localized critique",
+      "chapter_refs": [
+        142,
+        144,
+        170,
+        171,
+        244
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "correction_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "width_px": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height_px": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "source",
+                  "analysis",
+                  "candidate",
+                  "proof",
+                  "mask",
+                  "approved"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "sha256",
+              "width_px",
+              "height_px",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "parent": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "width_px": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height_px": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "source",
+                  "analysis",
+                  "candidate",
+                  "proof",
+                  "mask",
+                  "approved"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "sha256",
+              "width_px",
+              "height_px",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          "defect_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "editable_region": {
+            "type": "object",
+            "properties": {
+              "image_id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              "orientation": {
+                "type": "string",
+                "enum": [
+                  "display_normalized"
+                ]
+              },
+              "coordinate_space": {
+                "type": "string",
+                "enum": [
+                  "normalized_xyxy"
+                ]
+              },
+              "bbox": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Viewer-relative region label."
+              }
+            },
+            "required": [
+              "image_id",
+              "orientation",
+              "coordinate_space",
+              "bbox",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "mask_artifact": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "width_px": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "height_px": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "source",
+                      "analysis",
+                      "candidate",
+                      "proof",
+                      "mask",
+                      "approved"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "sha256",
+                  "width_px",
+                  "height_px",
+                  "role"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mask_polarity": {
+            "type": "string",
+            "enum": [
+              "white_edits",
+              "black_edits",
+              "not_applicable",
+              "unknown"
+            ]
+          },
+          "desired_change": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protected_regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "region": {
+                  "type": "object",
+                  "properties": {
+                    "image_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                    },
+                    "orientation": {
+                      "type": "string",
+                      "enum": [
+                        "display_normalized"
+                      ]
+                    },
+                    "coordinate_space": {
+                      "type": "string",
+                      "enum": [
+                        "normalized_xyxy"
+                      ]
+                    },
+                    "bbox": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Viewer-relative region label."
+                    }
+                  },
+                  "required": [
+                    "image_id",
+                    "orientation",
+                    "coordinate_space",
+                    "bbox",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                "protection_mode": {
+                  "type": "string",
+                  "enum": [
+                    "pixel_exact",
+                    "semantic"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "verification": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "region",
+                "protection_mode",
+                "reason",
+                "verification"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "acceptance_tests": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "capability_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "approval": {
+            "type": "object",
+            "properties": {
+              "approval_id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              "project_id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              "source_id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              "parent_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "permitted_action": {
+                "type": "string",
+                "enum": [
+                  "advise",
+                  "prepare",
+                  "generate_candidate",
+                  "regional_edit",
+                  "export",
+                  "promote",
+                  "configure",
+                  "train"
+                ]
+              },
+              "regions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "image_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                    },
+                    "orientation": {
+                      "type": "string",
+                      "enum": [
+                        "display_normalized"
+                      ]
+                    },
+                    "coordinate_space": {
+                      "type": "string",
+                      "enum": [
+                        "normalized_xyxy"
+                      ]
+                    },
+                    "bbox": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Viewer-relative region label."
+                    }
+                  },
+                  "required": [
+                    "image_id",
+                    "orientation",
+                    "coordinate_space",
+                    "bbox",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "requested",
+                  "granted",
+                  "denied",
+                  "stale",
+                  "revoked"
+                ]
+              },
+              "scope_notes": {
+                "type": "string",
+                "minLength": 1
+              },
+              "consequential_changes_require_confirmation": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "approval_id",
+              "project_id",
+              "source_id",
+              "parent_id",
+              "permitted_action",
+              "regions",
+              "status",
+              "scope_notes",
+              "consequential_changes_require_confirmation"
+            ],
+            "additionalProperties": false
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "prepared",
+              "authorized",
+              "dispatched"
+            ]
+          }
+        },
+        "required": [
+          "correction_id",
+          "source",
+          "parent",
+          "defect_id",
+          "editable_region",
+          "mask_artifact",
+          "mask_polarity",
+          "desired_change",
+          "protected_regions",
+          "acceptance_tests",
+          "capability_id",
+          "approval",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "correction_id": "DEMO-CORR",
+        "source": {
+          "id": "demo-source",
+          "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "width_px": 1024,
+          "height_px": 1024,
+          "role": "source"
+        },
+        "parent": {
+          "id": "demo-parent",
+          "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "width_px": 1024,
+          "height_px": 1024,
+          "role": "candidate"
+        },
+        "defect_id": "DEMO-DEFECT",
+        "editable_region": {
+          "image_id": "demo-parent",
+          "orientation": "display_normalized",
+          "coordinate_space": "normalized_xyxy",
+          "bbox": [
+            0.24,
+            0.37,
+            0.38,
+            0.51
+          ],
+          "label": "moustache tip"
+        },
+        "mask_artifact": null,
+        "mask_polarity": "unknown",
+        "desired_change": "Restore observed upward moustache curl only after source verification.",
+        "protected_regions": [],
+        "acceptance_tests": [
+          "Compare curl endpoint against actual source.",
+          "Preserve accepted surrounding face."
+        ],
+        "capability_id": "DEMO_UNVERIFIED",
+        "approval": {
+          "approval_id": "DEMO-APPROVAL",
+          "project_id": "DEMO-PROJECT",
+          "source_id": "demo-source",
+          "parent_id": "demo-parent",
+          "permitted_action": "regional_edit",
+          "regions": [],
+          "status": "requested",
+          "scope_notes": "Proposed example; not actual authorization. New candidate only; preserve parent.",
+          "consequential_changes_require_confirmation": true
+        },
+        "status": "prepared"
+      },
+      "semantic_checks": [
+        "Only dispatch on supported capability with granted scoped approval.",
+        "Region/transform must map to parent and source; verify mask polarity where relevant.",
+        "Compare inside and outside region after execution."
+      ]
+    },
+    {
+      "contract_id": "critique_report",
+      "status": "proposed_not_implemented",
+      "purpose": "Structured regional evidence and hard gates",
+      "chapter_refs": [
+        159,
+        181,
+        188,
+        198,
+        200
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "critique_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "style_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "artifact_verified": {
+            "type": "boolean"
+          },
+          "hard_gates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "gate_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "unknown",
+                    "not_applicable"
+                  ]
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "gate_id",
+                "status",
+                "evidence"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "defects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "defect_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                },
+                "region": {
+                  "type": "object",
+                  "properties": {
+                    "image_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                    },
+                    "orientation": {
+                      "type": "string",
+                      "enum": [
+                        "display_normalized"
+                      ]
+                    },
+                    "coordinate_space": {
+                      "type": "string",
+                      "enum": [
+                        "normalized_xyxy"
+                      ]
+                    },
+                    "bbox": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Viewer-relative region label."
+                    }
+                  },
+                  "required": [
+                    "image_id",
+                    "orientation",
+                    "coordinate_space",
+                    "bbox",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                "observed_problem": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                },
+                "severity": {
+                  "type": "string",
+                  "enum": [
+                    "critical",
+                    "major",
+                    "minor",
+                    "information"
+                  ]
+                },
+                "cause_hypothesis": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "cause_confidence": {
+                  "type": "object",
+                  "properties": {
+                    "level": {
+                      "type": "string",
+                      "enum": [
+                        "low",
+                        "medium",
+                        "high"
+                      ]
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 1
+                    },
+                    "unknowns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 0
+                    },
+                    "assessment_type": {
+                      "type": "string",
+                      "enum": [
+                        "observation",
+                        "measurement",
+                        "hypothesis",
+                        "judgment"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "level",
+                    "evidence",
+                    "unknowns",
+                    "assessment_type"
+                  ],
+                  "additionalProperties": false
+                },
+                "correction": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "department": {
+                  "type": "string",
+                  "enum": [
+                    "Studio",
+                    "Director",
+                    "Backstage",
+                    "Makeup",
+                    "Costume",
+                    "57 Babies",
+                    "Rehearsal",
+                    "Critic",
+                    "Fourth Wall",
+                    "Engraver Bench",
+                    "Stage Manager"
+                  ]
+                },
+                "acceptance_test": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "defect_id",
+                "region",
+                "observed_problem",
+                "evidence",
+                "severity",
+                "cause_hypothesis",
+                "cause_confidence",
+                "correction",
+                "department",
+                "acceptance_test"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "enum": [
+              "reject",
+              "repair",
+              "compare",
+              "request_evidence",
+              "propose_approval"
+            ]
+          }
+        },
+        "required": [
+          "critique_id",
+          "source_id",
+          "candidate_id",
+          "style_id",
+          "artifact_verified",
+          "hard_gates",
+          "defects",
+          "summary",
+          "recommendation"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "critique_id": "DEMO-QA",
+        "source_id": "demo-source",
+        "candidate_id": "demo-candidate",
+        "style_id": "UNDERSTUDY-ICON",
+        "artifact_verified": false,
+        "hard_gates": [
+          {
+            "gate_id": "inventory",
+            "status": "unknown",
+            "evidence": [
+              "Actual candidate not supplied."
+            ]
+          }
+        ],
+        "defects": [
+          {
+            "defect_id": "DEMO-DEFECT",
+            "region": {
+              "image_id": "demo-candidate",
+              "orientation": "display_normalized",
+              "coordinate_space": "normalized_xyxy",
+              "bbox": [
+                0.24,
+                0.37,
+                0.38,
+                0.51
+              ],
+              "label": "moustache"
+            },
+            "observed_problem": "Illustrative possible loss of visible curl; not an actual inspected defect.",
+            "evidence": [
+              "Hypothetical case."
+            ],
+            "severity": "major",
+            "cause_hypothesis": "Possible global generation drift.",
+            "cause_confidence": {
+              "level": "low",
+              "evidence": [
+                "Illustrative example only; actual source must be inspected."
+              ],
+              "unknowns": [
+                "Actual source visual evidence not supplied in this textbook example."
+              ],
+              "assessment_type": "hypothesis"
+            },
+            "correction": "Inspect actual source, then prepare localized source-supported repair if needed.",
+            "department": "Makeup",
+            "acceptance_test": [
+              "Compare curl contour and surrounding face."
+            ]
+          }
+        ],
+        "summary": "Illustrative record; actual artifact/inventory unverified.",
+        "recommendation": "request_evidence"
+      },
+      "semantic_checks": [
+        "Do not mark pass without actual artifact and evidence.",
+        "Critical failed gates prevent promotion regardless of aggregate score.",
+        "Defects require mapped regions and independent cause confidence."
+      ]
+    },
+    {
+      "contract_id": "proof_comparison",
+      "status": "proposed_not_implemented",
+      "purpose": "Rank comparable qualifying candidates with explicit tradeoffs",
+      "chapter_refs": [
+        53,
+        146,
+        175,
+        176,
+        197
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "comparison_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "style_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "material": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width_mm": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.001
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "artifact": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "width_px": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "height_px": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "source",
+                        "analysis",
+                        "candidate",
+                        "proof",
+                        "mask",
+                        "approved"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sha256",
+                    "width_px",
+                    "height_px",
+                    "role"
+                  ],
+                  "additionalProperties": false
+                },
+                "critique_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                },
+                "gate_status": {
+                  "type": "string",
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "unknown"
+                  ]
+                },
+                "scores": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 4
+                  }
+                },
+                "tradeoffs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 0
+                },
+                "distinct_question": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "artifact",
+                "critique_id",
+                "gate_status",
+                "scores",
+                "tradeoffs",
+                "distinct_question"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2
+          },
+          "recommended_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "selection_reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artist_approval_required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "comparison_id",
+          "source_id",
+          "style_id",
+          "material",
+          "width_mm",
+          "candidates",
+          "recommended_id",
+          "selection_reason",
+          "artist_approval_required"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "comparison_id": "DEMO-COMP",
+        "source_id": "demo-source",
+        "style_id": "UNDERSTUDY-ICON",
+        "material": "unknown",
+        "width_mm": null,
+        "candidates": [
+          {
+            "artifact": {
+              "id": "demo-a",
+              "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "width_px": 1024,
+              "height_px": 1024,
+              "role": "proof"
+            },
+            "critique_id": "DEMO-QA-A",
+            "gate_status": "unknown",
+            "scores": {},
+            "tradeoffs": [
+              "Fine details untested."
+            ],
+            "distinct_question": "Fine proof?"
+          },
+          {
+            "artifact": {
+              "id": "demo-b",
+              "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+              "width_px": 1024,
+              "height_px": 1024,
+              "role": "proof"
+            },
+            "critique_id": "DEMO-QA-B",
+            "gate_status": "unknown",
+            "scores": {},
+            "tradeoffs": [
+              "Robust details untested."
+            ],
+            "distinct_question": "Robust proof?"
+          }
+        ],
+        "recommended_id": null,
+        "selection_reason": "No actual qualifying candidate.",
+        "artist_approval_required": true
+      },
+      "semantic_checks": [
+        "Same source and comparable conditions; report controlled differences.",
+        "Only passing candidates can be recommended as qualifying.",
+        "Approval or explicit selection remains separate from recommendation."
+      ]
+    },
+    {
+      "contract_id": "engraving_feasibility",
+      "status": "proposed_not_implemented",
+      "purpose": "Physical-scale risk report, not physical execution",
+      "chapter_refs": [
+        161,
+        193,
+        208,
+        216,
+        220,
+        245
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "material": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width_mm": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.001
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "height_mm": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.001
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "polarity": {
+            "type": "string",
+            "enum": [
+              "black_worked",
+              "white_worked",
+              "unconfirmed"
+            ]
+          },
+          "orientation": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "mirrored",
+              "unconfirmed"
+            ]
+          },
+          "coupon_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tools": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "critical_features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "region": {
+                  "type": "object",
+                  "properties": {
+                    "image_id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                    },
+                    "orientation": {
+                      "type": "string",
+                      "enum": [
+                        "display_normalized"
+                      ]
+                    },
+                    "coordinate_space": {
+                      "type": "string",
+                      "enum": [
+                        "normalized_xyxy"
+                      ]
+                    },
+                    "bbox": {
+                      "type": "array",
+                      "items": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "minItems": 4,
+                      "maxItems": 4
+                    },
+                    "label": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Viewer-relative region label."
+                    }
+                  },
+                  "required": [
+                    "image_id",
+                    "orientation",
+                    "coordinate_space",
+                    "bbox",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                },
+                "feature_type": {
+                  "type": "string",
+                  "enum": [
+                    "stroke",
+                    "gap",
+                    "island",
+                    "bridge",
+                    "taper"
+                  ]
+                },
+                "width_px": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "estimated_width_mm": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "risk": {
+                  "type": "string",
+                  "enum": [
+                    "pass",
+                    "risk",
+                    "unknown",
+                    "fail"
+                  ]
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "suggestion": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "region",
+                "feature_type",
+                "width_px",
+                "estimated_width_mm",
+                "risk",
+                "evidence",
+                "suggestion"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "overall_status": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "risk",
+              "unknown",
+              "fail"
+            ]
+          },
+          "safety_unknowns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "report_id",
+          "artifact_id",
+          "material",
+          "method",
+          "width_mm",
+          "height_mm",
+          "polarity",
+          "orientation",
+          "coupon_id",
+          "tools",
+          "critical_features",
+          "overall_status",
+          "safety_unknowns",
+          "limitations"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "report_id": "DEMO-SCALE",
+        "artifact_id": "demo-candidate",
+        "material": "glass - exact material unverified",
+        "method": "rotary engraving (illustrative)",
+        "width_mm": 101.6,
+        "height_mm": null,
+        "polarity": "unconfirmed",
+        "orientation": "unconfirmed",
+        "coupon_id": null,
+        "tools": [
+          "reported nominal 0.5 mm tapered diamond burr"
+        ],
+        "critical_features": [
+          {
+            "region": {
+              "image_id": "demo-candidate",
+              "orientation": "display_normalized",
+              "coordinate_space": "normalized_xyxy",
+              "bbox": [
+                0.24,
+                0.37,
+                0.38,
+                0.51
+              ],
+              "label": "eye gap"
+            },
+            "feature_type": "gap",
+            "width_px": 5,
+            "estimated_width_mm": 0.212,
+            "risk": "unknown",
+            "evidence": "Example 2400 px width printed at 101.6 mm. No physical coupon.",
+            "suggestion": "Measure actual-size proof and use suitable matching coupon; consider robust branch."
+          }
+        ],
+        "overall_status": "unknown",
+        "safety_unknowns": [
+          "Actual glass suitability and equipment approval not verified."
+        ],
+        "limitations": [
+          "Burr nominal diameter is not effective feature width.",
+          "No physical work performed."
+        ]
+      },
+      "semantic_checks": [
+        "Compute scale using actual mapped proof dimensions and confirm print calibration.",
+        "No guaranteed feasibility without appropriate material/process evidence.",
+        "Safety and polarity unknowns must be disclosed."
+      ]
+    },
+    {
+      "contract_id": "user_preference",
+      "status": "proposed_not_implemented",
+      "purpose": "Scoped consented local preference data",
+      "chapter_refs": [
+        177,
+        222,
+        224,
+        230
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "preference_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "user_phrase": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "object",
+            "properties": {
+              "project_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "style_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "subject_category": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "material": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "project_id",
+              "style_id",
+              "subject_category",
+              "material"
+            ],
+            "additionalProperties": false
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "one_time",
+              "tentative",
+              "confirmed",
+              "revoked"
+            ]
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recorded_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "allowed_use": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "preference_id",
+          "user_phrase",
+          "scope",
+          "status",
+          "provenance",
+          "recorded_at",
+          "allowed_use",
+          "conflicts",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "preference_id": "DEMO-PREF",
+        "user_phrase": "Example only: prefer broader shadow masses for this proof.",
+        "scope": {
+          "project_id": "DEMO-PROJECT",
+          "style_id": "UNDERSTUDY-ICON",
+          "subject_category": null,
+          "material": null
+        },
+        "status": "one_time",
+        "provenance": "Hypothetical teaching example; no actual user preference inferred.",
+        "recorded_at": "illustrative",
+        "allowed_use": [
+          "Example project-specific planning only"
+        ],
+        "conflicts": [],
+        "revision": 1
+      },
+      "semantic_checks": [
+        "Store artist consent and exact context; never generalize a one-time choice silently.",
+        "Allow correction and revocation; retrieval does not authorize execution."
+      ]
+    },
+    {
+      "contract_id": "execution_receipt",
+      "status": "proposed_not_implemented",
+      "purpose": "Observed actual tool status, not fabricated success",
+      "chapter_refs": [
+        152,
+        162,
+        168,
+        169,
+        240,
+        246
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "job_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "actual_capability_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "succeeded",
+              "failed",
+              "cancel_requested",
+              "canceled",
+              "blocked"
+            ]
+          },
+          "actual_settings": {
+            "type": "object",
+            "description": "Validated engine-specific settings only. Key names and ranges must be discovered from actual local capability; not an authorization or contract with an installed engine."
+          },
+          "output": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "width_px": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "height_px": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "source",
+                      "analysis",
+                      "candidate",
+                      "proof",
+                      "mask",
+                      "approved"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "sha256",
+                  "width_px",
+                  "height_px",
+                  "role"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "artifact_validation": {
+            "type": "string",
+            "enum": [
+              "not_checked",
+              "decoded_and_matched",
+              "invalid",
+              "no_artifact"
+            ]
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "message": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "recoverability": {
+                    "type": "string",
+                    "enum": [
+                      "transient",
+                      "permanent",
+                      "unknown"
+                    ]
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "recoverability"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parent_preserved": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "receipt_id",
+          "job_id",
+          "request_id",
+          "actual_capability_id",
+          "status",
+          "actual_settings",
+          "output",
+          "artifact_validation",
+          "error",
+          "observed_at",
+          "parent_preserved"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "failed",
+                    "blocked",
+                    "canceled"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "output": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "artifact_validation": {
+                  "const": "decoded_and_matched"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "status": {
+                  "const": "succeeded"
+                },
+                "output": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "width_px": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "height_px": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "source",
+                        "analysis",
+                        "candidate",
+                        "proof",
+                        "mask",
+                        "approved"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "sha256",
+                    "width_px",
+                    "height_px",
+                    "role"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "example": {
+        "receipt_id": "DEMO-RECEIPT",
+        "job_id": "DEMO-JOB",
+        "request_id": "DEMO-REQ",
+        "actual_capability_id": "DEMO_UNVERIFIED",
+        "status": "blocked",
+        "actual_settings": {},
+        "output": null,
+        "artifact_validation": "no_artifact",
+        "error": {
+          "code": "EXAMPLE_UNAVAILABLE",
+          "message": "Illustrative blocked engine; no actual execution performed.",
+          "recoverability": "unknown"
+        },
+        "observed_at": "illustrative",
+        "parent_preserved": null
+      },
+      "semantic_checks": [
+        "Record from real adapter/tool invocation or preflight evidence only.",
+        "Succeeding process alone is not artifact verification.",
+        "Never fabricate timestamps, errors, hashes, completion or parent preservation."
+      ]
+    },
+    {
+      "contract_id": "error_recovery",
+      "status": "proposed_not_implemented",
+      "purpose": "Evidence-based failure classification and next action",
+      "chapter_refs": [
+        145,
+        172,
+        238,
+        240
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "recovery_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "receipt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "failure_class": {
+            "type": "string",
+            "enum": [
+              "transient",
+              "dependency",
+              "incompatibility",
+              "resource",
+              "invalid_input",
+              "corrupt_output",
+              "artistic_defect",
+              "canceled",
+              "unknown"
+            ]
+          },
+          "observed_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "cause_hypothesis": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cause_confidence": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "unknowns": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "assessment_type": {
+                "type": "string",
+                "enum": [
+                  "observation",
+                  "measurement",
+                  "hypothesis",
+                  "judgment"
+                ]
+              }
+            },
+            "required": [
+              "level",
+              "evidence",
+              "unknowns",
+              "assessment_type"
+            ],
+            "additionalProperties": false
+          },
+          "prior_request_signature": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next_action": {
+            "type": "string",
+            "enum": [
+              "retry_after_transient",
+              "change_hypothesis",
+              "repair_prerequisite",
+              "use_verified_alternative",
+              "request_approval",
+              "request_evidence",
+              "stop"
+            ]
+          },
+          "changed_condition": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "retry_budget_remaining": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "preserve_parent": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "recovery_id",
+          "receipt_id",
+          "failure_class",
+          "observed_evidence",
+          "cause_hypothesis",
+          "cause_confidence",
+          "prior_request_signature",
+          "next_action",
+          "changed_condition",
+          "retry_budget_remaining",
+          "preserve_parent"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "recovery_id": "DEMO-REC",
+        "receipt_id": "DEMO-RECEIPT",
+        "failure_class": "dependency",
+        "observed_evidence": [
+          "Illustrative unavailable engine status."
+        ],
+        "cause_hypothesis": "Dependency or workflow may be missing; actual logs needed.",
+        "cause_confidence": {
+          "level": "low",
+          "evidence": [
+            "Illustrative example only; actual source must be inspected."
+          ],
+          "unknowns": [
+            "Actual source visual evidence not supplied in this textbook example."
+          ],
+          "assessment_type": "hypothesis"
+        },
+        "prior_request_signature": null,
+        "next_action": "request_evidence",
+        "changed_condition": null,
+        "retry_budget_remaining": 0,
+        "preserve_parent": true
+      },
+      "semantic_checks": [
+        "Retry only if budget and reason permit; identical semantic failure needs changed hypothesis.",
+        "No unapproved dependency install or escalation."
+      ]
+    },
+    {
+      "contract_id": "confidence_uncertainty",
+      "status": "proposed_not_implemented",
+      "purpose": "Explicit separation of observed facts, hypothesis and unknown details",
+      "chapter_refs": [
+        2,
+        19,
+        122,
+        195
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "assessment_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_or_artifact_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "image_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                  },
+                  "orientation": {
+                    "type": "string",
+                    "enum": [
+                      "display_normalized"
+                    ]
+                  },
+                  "coordinate_space": {
+                    "type": "string",
+                    "enum": [
+                      "normalized_xyxy"
+                    ]
+                  },
+                  "bbox": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "minItems": 4,
+                    "maxItems": 4
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Viewer-relative region label."
+                  }
+                },
+                "required": [
+                  "image_id",
+                  "orientation",
+                  "coordinate_space",
+                  "bbox",
+                  "label"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confidence": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              },
+              "unknowns": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0
+              },
+              "assessment_type": {
+                "type": "string",
+                "enum": [
+                  "observation",
+                  "measurement",
+                  "hypothesis",
+                  "judgment"
+                ]
+              }
+            },
+            "required": [
+              "level",
+              "evidence",
+              "unknowns",
+              "assessment_type"
+            ],
+            "additionalProperties": false
+          },
+          "consequential": {
+            "type": "boolean"
+          },
+          "next_evidence_needed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "assessment_id",
+          "statement",
+          "source_or_artifact_id",
+          "region",
+          "confidence",
+          "consequential",
+          "next_evidence_needed"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "assessment_id": "DEMO-CONF",
+        "statement": "Actual moustache curvature cannot be verified from text brief alone.",
+        "source_or_artifact_id": null,
+        "region": null,
+        "confidence": {
+          "level": "low",
+          "evidence": [
+            "Illustrative example only; actual source must be inspected."
+          ],
+          "unknowns": [
+            "Actual source visual evidence not supplied in this textbook example."
+          ],
+          "assessment_type": "observation"
+        },
+        "consequential": true,
+        "next_evidence_needed": [
+          "Actual source photo or verified aligned crop."
+        ]
+      },
+      "semantic_checks": [
+        "Avoid numerical probabilities without calibration.",
+        "Ask for evidence or approval when uncertainty affects consequential action."
+      ]
+    },
+    {
+      "contract_id": "human_approval",
+      "status": "proposed_not_implemented",
+      "purpose": "Project, revision and action scoped approval record",
+      "chapter_refs": [
+        152,
+        167,
+        174,
+        248
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "approval_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "project_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "parent_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "permitted_action": {
+            "type": "string",
+            "enum": [
+              "advise",
+              "prepare",
+              "generate_candidate",
+              "regional_edit",
+              "export",
+              "promote",
+              "configure",
+              "train"
+            ]
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "image_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+                },
+                "orientation": {
+                  "type": "string",
+                  "enum": [
+                    "display_normalized"
+                  ]
+                },
+                "coordinate_space": {
+                  "type": "string",
+                  "enum": [
+                    "normalized_xyxy"
+                  ]
+                },
+                "bbox": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Viewer-relative region label."
+                }
+              },
+              "required": [
+                "image_id",
+                "orientation",
+                "coordinate_space",
+                "bbox",
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "requested",
+              "granted",
+              "denied",
+              "stale",
+              "revoked"
+            ]
+          },
+          "scope_notes": {
+            "type": "string",
+            "minLength": 1
+          },
+          "consequential_changes_require_confirmation": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "approval_id",
+          "project_id",
+          "source_id",
+          "parent_id",
+          "permitted_action",
+          "regions",
+          "status",
+          "scope_notes",
+          "consequential_changes_require_confirmation"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "approval_id": "DEMO-APPROVAL",
+        "project_id": "DEMO-PROJECT",
+        "source_id": "demo-source",
+        "parent_id": "demo-parent",
+        "permitted_action": "regional_edit",
+        "regions": [],
+        "status": "requested",
+        "scope_notes": "Proposed example; not actual authorization. New candidate only; preserve parent.",
+        "consequential_changes_require_confirmation": true
+      },
+      "semantic_checks": [
+        "Only actual user/application approval may grant; sample requested record is not approval.",
+        "Stale source, parent or changed scope invalidates approval.",
+        "Policy and tool capability remain independent checks."
+      ]
+    },
+    {
+      "contract_id": "capability_manifest",
+      "status": "proposed_not_implemented",
+      "purpose": "Registry record for proposed deployment adapter",
+      "chapter_refs": [
+        119,
+        151,
+        166,
+        236
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "capability_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+          },
+          "department": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "adapter_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "readiness": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "unavailable",
+              "unknown"
+            ]
+          },
+          "verified_test_receipt_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "Stable local identifier; examples are fictitious, not application API identifiers."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "supports_masks": {
+            "type": "boolean"
+          },
+          "mask_polarity": {
+            "type": "string",
+            "enum": [
+              "white_edits",
+              "black_edits",
+              "not_applicable",
+              "unknown"
+            ]
+          },
+          "supports_pixel_lock": {
+            "type": "boolean"
+          },
+          "local_only": {
+            "type": "boolean"
+          },
+          "supported_parameter_schema": {
+            "type": "object",
+            "description": "Validated engine-specific settings only. Key names and ranges must be discovered from actual local capability; not an authorization or contract with an installed engine."
+          },
+          "limits": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "runtime_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "capability_id",
+          "department",
+          "operation",
+          "adapter_version",
+          "readiness",
+          "verified_test_receipt_id",
+          "supports_masks",
+          "mask_polarity",
+          "supports_pixel_lock",
+          "local_only",
+          "supported_parameter_schema",
+          "limits",
+          "runtime_evidence"
+        ],
+        "additionalProperties": false
+      },
+      "example": {
+        "capability_id": "DEMO_UNVERIFIED",
+        "department": "Backstage",
+        "operation": "regional edit",
+        "adapter_version": "not mapped to real installation",
+        "readiness": "unknown",
+        "verified_test_receipt_id": null,
+        "supports_masks": false,
+        "mask_polarity": "unknown",
+        "supports_pixel_lock": false,
+        "local_only": true,
+        "supported_parameter_schema": {},
+        "limits": [
+          "No actual implementation inspected."
+        ],
+        "runtime_evidence": []
+      },
+      "semantic_checks": [
+        "Registration is not verification: actual runtime test and receipt required.",
+        "Parameter schema must reflect verified adapter behavior; deny unknown fields."
+      ]
+    }
+  ]
+}

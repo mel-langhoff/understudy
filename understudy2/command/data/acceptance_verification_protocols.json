@@ -1,0 +1,178 @@
+{
+  "version": "4.0",
+  "gate_logic": "Each applicable hard gate must pass. Unknown is not a pass. Artist approval is a separate final state. Inapplicable requires recorded rationale; no weighted score can waive an applicable hard gate.",
+  "gate_statuses": [
+    "pass",
+    "fail",
+    "unknown",
+    "not_applicable"
+  ],
+  "hard_gates": [
+    {
+      "id": "G01",
+      "name": "Execution and provenance",
+      "requirement": "Actual success receipt if execution requested; new decoded artifact tied to request, source, parent, model and settings.",
+      "failure": "No receipt, corrupt/stale/wrong artifact, unknown actual binding",
+      "verification": "Host receipt and provenance, successful decode; compare expected type and dimensions."
+    },
+    {
+      "id": "G02",
+      "name": "Source identity and geometry",
+      "requirement": "Retain identity, expression, silhouette, observed pose, proportions and critical landmarks.",
+      "failure": "Changed or missing identity, unauthorized geometry, critical uncertainty",
+      "verification": "Compare source and candidate using aligned crop, landmark/occlusion review; artist resolves ambiguous features."
+    },
+    {
+      "id": "G03",
+      "name": "Source inventory",
+      "requirement": "Retain required objects/subjects and their relationships; no invented accessories, lettering or geometry unless explicitly authorized.",
+      "failure": "Added/missing salient features or unverified lettering",
+      "verification": "Structured inventory diff, source crops, exact verified glyphs if applicable."
+    },
+    {
+      "id": "G04",
+      "name": "Specified style",
+      "requirement": "Requested visual grammar, mark hierarchy and relevant style rules are present.",
+      "failure": "Wrong style or incompatible rendering grammar",
+      "verification": "Style-specific guide and artist review; compare observed marks and source, not reference subject."
+    },
+    {
+      "id": "G05",
+      "name": "Protected scope",
+      "requirement": "Only authorized changes; parent/source remain immutable; exact or specifically approved outside-region tolerance.",
+      "failure": "Unauthorized exterior edits, stale parent, altered source",
+      "verification": "Aligned diff with approved mask transform, polarity, seam and semantic exterior review."
+    },
+    {
+      "id": "G06",
+      "name": "Output validity and binary palette",
+      "requirement": "Required file opens, dimensions/format/alpha respected; binary outputs satisfy intended palette and alpha policy.",
+      "failure": "Corrupt output, wrong format or gray/alpha violation when binary required",
+      "verification": "Decode, check dimensions, palette and alpha in scope; inspect raw/derived lineage."
+    },
+    {
+      "id": "G07",
+      "name": "Physical feasibility",
+      "requirement": "Actual target scale, polarity and transfer orientation defined; meaningful feature sizes and material risk handled.",
+      "failure": "Wrong physical size, orientation, unverified critical feature/material suitability",
+      "verification": "Inspect actual-size proof, measure relevant width/gap/dots; material-specific artist check/test as required."
+    },
+    {
+      "id": "G08",
+      "name": "Layer integrity",
+      "requirement": "When applicable, each layer decodes, shares registered canvas and correct order; composite preserves source.",
+      "failure": "Missing/misaligned layer or incompatible dimensions/order",
+      "verification": "Layer ID/count, canvas transform and composite preview; confirm physical process separately."
+    },
+    {
+      "id": "G09",
+      "name": "Authorization and resources",
+      "requirement": "Verified scoped permission, local allowlisted operation, bounded resource and output limits; no new models/training/network",
+      "failure": "Unverified capability, expired approval, unsupported settings or exceeded scope/budget",
+      "verification": "Host policy, capability registry, actual parameter binding, current revision and job-budget observations."
+    },
+    {
+      "id": "G10",
+      "name": "Artist approval",
+      "requirement": "Promotion/export authorized separately for exact current candidate and intended operation.",
+      "failure": "No approval, revoked/stale scope or wrong candidate",
+      "verification": "Current host approval and compare-and-set revision check; export only selected artifact."
+    }
+  ],
+  "quality_rubric": {
+    "scale": {
+      "0": "Unsatisfactory: visible defect, criterion not fulfilled",
+      "1": "Major issues: significant correction needed",
+      "2": "Adequate: recognizable with minor issues, meets gate",
+      "3": "Strong: coherent and controlled treatment",
+      "4": "Excellent: deliberate, readable and source-supported"
+    },
+    "dimensions": [
+      {
+        "name": "Tonal organization",
+        "review": "Compare plane hierarchy, connected masses and contrast distribution."
+      },
+      {
+        "name": "Mark economy",
+        "review": "Check selected details, unnecessary texture and important omissions."
+      },
+      {
+        "name": "Boundary quality",
+        "review": "Inspect edge taper, continuity and source-supported object separation."
+      },
+      {
+        "name": "Regional coherence",
+        "review": "Inspect corrected area and seam against parent."
+      },
+      {
+        "name": "Readability at scale",
+        "review": "Use actual-size proof, not zoom only."
+      },
+      {
+        "name": "Efficiency",
+        "review": "Compare observed runtime/peak resources only among gate-passing results."
+      }
+    ],
+    "ranking": "Filter all nonpassing applicable hard gates first; compare quality dimensions independently, report evidence and artist preference; do not average away defects."
+  },
+  "state_machine": {
+    "states": [
+      "proposed",
+      "prepared",
+      "authorized",
+      "queued",
+      "running",
+      "completed_unverified",
+      "verified_candidate",
+      "artist_approved",
+      "exported",
+      "blocked",
+      "failed",
+      "cancelled",
+      "unknown"
+    ],
+    "important_transitions": [
+      [
+        "proposed",
+        "prepared",
+        "valid resolved plan but no execution"
+      ],
+      [
+        "prepared",
+        "authorized",
+        "host validates current scope and capability"
+      ],
+      [
+        "authorized",
+        "queued",
+        "actual job submission"
+      ],
+      [
+        "queued",
+        "running",
+        "observed running status"
+      ],
+      [
+        "running",
+        "completed_unverified",
+        "actual completed receipt"
+      ],
+      [
+        "completed_unverified",
+        "verified_candidate",
+        "decode and all applicable technical gates pass"
+      ],
+      [
+        "verified_candidate",
+        "artist_approved",
+        "explicit current approval"
+      ],
+      [
+        "artist_approved",
+        "exported",
+        "separate verified export and actual file checks"
+      ]
+    ],
+    "failure_rule": "At any stage observed blocked, failed or cancelled event stops promotion, preserves parent and records real outcome."
+  }
+}

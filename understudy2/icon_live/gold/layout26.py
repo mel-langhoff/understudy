@@ -120,7 +120,7 @@ def rebuild(host):
     for w in items.values():w.setParent(host)
     _clear(old,set(items.values()))
     old.setContentsMargins(10,8,10,8);old.setSpacing(8)
-    host.setWindowTitle("Icon Gold 29.1 · Stencil Studio")
+    host.setWindowTitle("Icon Gold 29.1 · Alphonse Art Direction 30.1")
 
     menu=QMenuBar(host);menu.setNativeMenuBar(False)
     host._menus26=[]
@@ -254,6 +254,31 @@ def rebuild(host):
                     getattr(buddy,signal).connect(lambda *_,l=lab,b=buddy:l.setToolTip(b.toolTip()))
     from .ui27 import attach as attach27
     attach27(host,prep,style,faces,advanced,menu)
+    try:
+        from .direction30_ui import attach as attach30
+        attach30(host,prep,menu)
+    except Exception as exc:
+        # An unavailable optional director must never prevent the original Gold dialog.
+        from PySide6.QtWidgets import QMessageBox
+        QMessageBox.warning(host,"Optional Art Direction unavailable",str(exc))
+    try:
+        from .direction33_ui import attach as attach33
+        attach33(host,prep,menu)
+    except Exception as exc:
+        from PySide6.QtWidgets import QMessageBox
+        QMessageBox.warning(host,"Optional Icon 33 unavailable",str(exc))
+    try:
+        from .unchained34_ui import attach as attach34
+        attach34(host,prep,menu)
+    except Exception as exc:
+        from PySide6.QtWidgets import QMessageBox
+        QMessageBox.warning(host,"Optional Icon 34 unavailable",str(exc))
+    try:
+        from .director343_ui import attach as attach343
+        attach343(host,prep,menu)
+    except Exception as exc:
+        from PySide6.QtWidgets import QMessageBox
+        QMessageBox.warning(host,"Optional Icon Director unavailable",str(exc))
     host.setMinimumSize(0,0)
 
 def subject_display(host):

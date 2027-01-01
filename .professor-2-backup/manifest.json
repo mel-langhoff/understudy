@@ -1,0 +1,22 @@
+[
+  {
+    "path": "understudy2/auditor/memory.py",
+    "before": "219c9e024ab6441d09c43320a31c05f75979ccd37da054eef77f8202f2d152e3",
+    "after": "e02d96b654c7ea915647b4c4e5444ed9e4f20445498b72ef5a1e72e4fa5ba92a"
+  },
+  {
+    "path": "understudy2/icon_live/gold/director343_ui.py",
+    "before": "02c63c98e571fab900e340168de97e1fda0346b529d3c60c59fa8eb270a0e04d",
+    "after": "9e82336cff4f2b3b899f182e773754921e665f6a16ac82858663236351ff0821"
+  },
+  {
+    "path": "understudy2/professor/__init__.py",
+    "before": null,
+    "after": "eff78a73a4d3530209396849d09a62c673e1010c370405fe756350c34c8c7426"
+  },
+  {
+    "path": "understudy2/professor/__main__.py",
+    "before": null,
+    "after": "89355bf49d2d9c3fff69d5602faf911bc852c7e695ac64c71a1cf300c5460d52"
+  }
+]

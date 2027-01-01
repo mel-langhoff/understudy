@@ -1,0 +1,2996 @@
+{
+  "schema_version": "1.0.0",
+  "implementation_status": "proposed_design_not_runtime_verified",
+  "receipt_schema": {
+    "$id": "receipt.v1",
+    "type": "object",
+    "properties": {
+      "receipt_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "run_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "job_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "tool_id": {
+        "enum": [
+          "tool.discover_capabilities",
+          "tool.probe_model",
+          "tool.inspect_source",
+          "tool.inspect_project",
+          "tool.create_plan",
+          "tool.review_authority",
+          "tool.select_strategy",
+          "tool.list_styles",
+          "tool.check_adapter",
+          "tool.snapshot_resources",
+          "tool.prepare_job",
+          "tool.dispatch_job",
+          "tool.poll_job",
+          "tool.read_receipt",
+          "tool.inspect_candidate",
+          "tool.compare_artifacts",
+          "tool.select_region",
+          "tool.create_mask",
+          "tool.refine_mask",
+          "tool.isolate_background",
+          "tool.apply_tone",
+          "tool.apply_threshold",
+          "tool.apply_morphology",
+          "tool.generate_candidate",
+          "tool.edit_region",
+          "tool.composite_protected",
+          "tool.verify_protected",
+          "tool.generate_alternatives",
+          "tool.plan_layers",
+          "tool.compose_layers",
+          "tool.render_material_preview",
+          "tool.assess_engraving",
+          "tool.export_proof",
+          "tool.promote_artwork",
+          "tool.record_feedback",
+          "tool.cancel_job",
+          "tool.restore_version",
+          "tool.retrieve_memory",
+          "tool.evaluate_dataset_pair",
+          "tool.load_unload_model"
+        ]
+      },
+      "spec_hash": {
+        "type": "string",
+        "minLength": 1
+      },
+      "status": {
+        "enum": [
+          "queued",
+          "running",
+          "succeeded",
+          "failed",
+          "cancel_pending",
+          "canceled",
+          "unknown",
+          "unsupported",
+          "denied"
+        ]
+      },
+      "started_at": {
+        "type": "string",
+        "minLength": 1
+      },
+      "finished_at": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "artifact_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "artifact_id",
+            "sha256",
+            "role"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "errors": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "minLength": 1
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1
+            },
+            "retryable": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "retryable"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "executor_version": {
+        "type": "string",
+        "minLength": 1
+      },
+      "grant_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "idempotency_key": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "receipt_id",
+      "run_id",
+      "job_id",
+      "tool_id",
+      "spec_hash",
+      "status",
+      "started_at",
+      "finished_at",
+      "outputs",
+      "errors",
+      "executor_version",
+      "grant_id",
+      "idempotency_key"
+    ],
+    "additionalProperties": false
+  },
+  "notes": [
+    "All contracts are proposed; actual interfaces and implementations must be discovered and wired by a developer.",
+    "Schemas validate structural fields; host must enforce semantic conditions, kind checks, coordinates, version, hash and authorization.",
+    "dispatch_job is orchestration; it invokes a registered production action exactly once. That action receipt is not a second submission."
+  ],
+  "contracts": [
+    {
+      "id": "tool.discover_capabilities",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "stage_manager",
+      "purpose": "Enumerate registered callable adapters and modes, not UI labels.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "capabilities": {
+            "type": "array"
+          },
+          "registry_version": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "capabilities",
+          "registry_version"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Adapter registry initialized.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only cache of runtime probe result.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Registry missing",
+        "timeout",
+        "incompatible schema."
+      ],
+      "verification_procedure": "Validate unique tool IDs, version, availability and source.",
+      "recovery_procedure": "Disable dispatch until registry is reachable.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.probe_model",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "stage_manager",
+      "purpose": "Check a specific model and adapter against verified local configuration.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "model_id",
+          "required_features"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "model_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "available",
+          "model_hash",
+          "features",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Model ID resolved through live registry.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only local file and configuration inspection.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Missing model",
+        "incompatible adapter",
+        "feature unsupported."
+      ],
+      "verification_procedure": "Match model hash and required features; do not treat name as proof.",
+      "recovery_procedure": "Offer verified compatible model or advisory plan.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.inspect_source",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "studio",
+      "purpose": "Read native media metadata and visual observations for an artifact.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_hash": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "artifact_id",
+          "expected_hash"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "dimensions": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "mode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observations": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "dimensions",
+          "mode",
+          "artifact_hash",
+          "observations"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Artifact registered and readable.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only decode and metadata inspection.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Missing",
+        "corrupt",
+        "unsupported image."
+      ],
+      "verification_procedure": "Independently decode and confirm artifact hash and dimensions.",
+      "recovery_procedure": "Request readable source or restore known original.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.inspect_project",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "director",
+      "purpose": "Read active project, current artifact version and authorization state.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "active_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grants": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "revision",
+          "artifact_ids",
+          "active_id",
+          "grants"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Project exists and caller has scope.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only project state snapshot.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Unknown project",
+        "stale manifest."
+      ],
+      "verification_procedure": "Compare current manifest revision against snapshot.",
+      "recovery_procedure": "Refresh state; pause if conflicted.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.create_plan",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "director",
+      "purpose": "Prepare dependency-ordered plan with acceptance and stopping criteria.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "intent": {
+            "type": "string",
+            "minLength": 1
+          },
+          "constraints": {
+            "type": "object"
+          },
+          "budget": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "project_id",
+          "intent",
+          "constraints",
+          "budget"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "steps": {
+            "type": "array"
+          },
+          "gates": {
+            "type": "array"
+          },
+          "uncertainties": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "plan_id",
+          "steps",
+          "gates",
+          "uncertainties"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Intent and project snapshots available.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Create draft plan record only; no image write.",
+      "effect_class": "draft",
+      "authorization_requirements": "Advisory draft or approved Collaborative/Executive plan scope; do not execute.",
+      "failure_conditions": [
+        "Missing required dimensions",
+        "contradictory constraints."
+      ],
+      "verification_procedure": "Validate tool IDs, dependencies, permissions, hard gates and budget.",
+      "recovery_procedure": "Resolve ambiguities, revise or keep advisory.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.review_authority",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "director",
+      "purpose": "Evaluate whether an action is inside the active authorization grant.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tool_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "project_id",
+          "tool_id",
+          "grant_id",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grant_revision": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "allowed",
+          "reason",
+          "grant_revision"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Known action and current grant state.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only check; audit decision.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Grant expired",
+        "scope denied",
+        "budget exhausted."
+      ],
+      "verification_procedure": "Require same project, tool, effect, revision, remaining budget.",
+      "recovery_procedure": "Request explicit approval for additional action; do not retry blindly.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.select_strategy",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "director",
+      "purpose": "Choose least destructive feasible production strategy.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capabilities": {
+            "type": "array"
+          },
+          "constraints": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "plan_id",
+          "capabilities",
+          "constraints"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "strategy_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tool_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fallbacks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "strategy_id",
+          "tool_ids",
+          "reason",
+          "fallbacks"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Validated plan and live capability snapshot.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Create draft strategy decision.",
+      "effect_class": "draft",
+      "authorization_requirements": "Advisory draft or approved Collaborative/Executive plan scope; do not execute.",
+      "failure_conditions": [
+        "No compatible capability",
+        "unresolved intent."
+      ],
+      "verification_procedure": "Cross-check hard gates and tool availability; verify fallback conditions.",
+      "recovery_procedure": "Escalate or produce advisory strategy.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.list_styles",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "babies",
+      "purpose": "List actual style IDs and metadata from installed catalog.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "styles": {
+            "type": "array"
+          },
+          "catalog_version": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "styles",
+          "catalog_version"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Catalog adapter available.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only catalog listing.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Catalog absent",
+        "invalid metadata."
+      ],
+      "verification_procedure": "Validate unique IDs and declared model compatibility.",
+      "recovery_procedure": "Ask artist for supported alternative without inventing styles.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.check_adapter",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "costume",
+      "purpose": "Verify adapter/base model compatibility and source conditioning options.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "adapter_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "model_id",
+          "adapter_id",
+          "required_features"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "compatible": {
+            "type": "boolean"
+          },
+          "adapter_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "compatible",
+          "adapter_hash",
+          "features",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Known model and adapter IDs.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only compatibility probe.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Wrong architecture",
+        "missing file",
+        "unsupported feature."
+      ],
+      "verification_procedure": "Check actual model family, version, adapter hash and capabilities.",
+      "recovery_procedure": "Select verified alternative or omit adapter with review.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.snapshot_resources",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "stage_manager",
+      "purpose": "Sample actual local memory and active job telemetry.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "gpu": {
+            "type": "object"
+          },
+          "ram": {
+            "type": "object"
+          },
+          "cpu": {
+            "type": "object"
+          },
+          "active_jobs": {
+            "type": "array"
+          },
+          "observed_at": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "gpu",
+          "ram",
+          "cpu",
+          "active_jobs",
+          "observed_at"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Telemetry adapter present.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only runtime probe.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "GPU query unavailable",
+        "incomplete telemetry."
+      ],
+      "verification_procedure": "Check units, time and total vs free memory.",
+      "recovery_procedure": "Mark unknown; use conservative known strategy or ask.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.prepare_job",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "stage_manager",
+      "purpose": "Validate production inputs and construct immutable job specification.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tool_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "parameters": {
+            "type": "object"
+          },
+          "grant_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "plan_id",
+          "tool_id",
+          "input_ids",
+          "parameters",
+          "grant_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "job_spec_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "spec_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_resources": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "job_spec_id",
+          "spec_hash",
+          "required_resources"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Current verified artifacts, supported parameters and valid authority.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Write a staged job spec, no execution.",
+      "effect_class": "draft",
+      "authorization_requirements": "Advisory draft or approved Collaborative/Executive plan scope; do not execute.",
+      "failure_conditions": [
+        "Invalid schema",
+        "stale input",
+        "absent model",
+        "missing grant."
+      ],
+      "verification_procedure": "Validate graph hash, input hashes, resource feasibility and tool allowlist.",
+      "recovery_procedure": "Fix spec; recheck authorization and resources.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.dispatch_job",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "stage_manager",
+      "purpose": "Submit a validated job specification once to adapter.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_spec_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "idempotency_key": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_spec_id",
+          "grant_id",
+          "idempotency_key"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dispatch_status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id",
+          "dispatch_status",
+          "receipt_id"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Prepared spec, active grant and available reservation.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Start computation; may create isolated staged outputs.",
+      "effect_class": "execute",
+      "authorization_requirements": "Collaborative: approve exact action. Executive: explicit workflow grant covering tool, inputs, engine, job budget and desired effect.",
+      "failure_conditions": [
+        "Denied grant",
+        "resource unavailable",
+        "unknown submission status."
+      ],
+      "verification_procedure": "Reconcile by idempotency key and validate submitted spec hash.",
+      "recovery_procedure": "Query job before retry; release resources on confirmed rejection.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.poll_job",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "stage_manager",
+      "purpose": "Read current job lifecycle and progress.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "progress": {
+            "type": "object"
+          },
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "partial_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "state",
+          "progress",
+          "receipt_id",
+          "partial_ids"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Known job ID.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only status; no artifact promotion.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Lost worker",
+        "unknown job",
+        "timeout."
+      ],
+      "verification_procedure": "Validate state transition and job correlation ID.",
+      "recovery_procedure": "Reconcile via adapter logs; quarantine partials.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.read_receipt",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "stage_manager",
+      "purpose": "Fetch typed terminal or nonterminal execution evidence.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "receipt_id",
+          "job_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "error": {
+            "type": "object"
+          },
+          "receipt_hash": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "status",
+          "artifact_ids",
+          "error",
+          "receipt_hash"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Receipt reference and matching run scope.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only receipt retrieval.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Receipt missing",
+        "hash mismatch",
+        "mismatched job."
+      ],
+      "verification_procedure": "Verify correlation, status, timestamps and expected outputs.",
+      "recovery_procedure": "Query job and independently verify artifacts; never invent receipt.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.inspect_candidate",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "critic",
+      "purpose": "Decode and examine candidate at native dimensions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_hash": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "artifact_id",
+          "expected_hash"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dimensions": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "mode": {
+            "type": "string",
+            "minLength": 1
+          },
+          "findings": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "artifact_hash",
+          "dimensions",
+          "mode",
+          "findings"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Candidate registered, readable and authorized.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only candidate inspection.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Corrupt output",
+        "wrong dimensions",
+        "missing file."
+      ],
+      "verification_procedure": "Decode from finalized file; compare hash and expected image mode.",
+      "recovery_procedure": "Quarantine failed candidate, retain parent, identify cause.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.compare_artifacts",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "critic",
+      "purpose": "Compare source and proof or before/after against requested criteria.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "reference_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "criteria": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "reference_id",
+          "candidate_id",
+          "criteria"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "findings": {
+            "type": "array"
+          },
+          "hard_gate_failures": {
+            "type": "array"
+          },
+          "uncertainties": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "findings",
+          "hard_gate_failures",
+          "uncertainties"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Both verified artifacts, known comparison criteria.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only comparison report.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Wrong artifact",
+        "missing scale/criteria",
+        "uncertain match."
+      ],
+      "verification_procedure": "Review crops/overlays, identify evidence per finding; no unsupported metric claims.",
+      "recovery_procedure": "Request missing reference or clarify criterion.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.select_region",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "makeup",
+      "purpose": "Define a native coordinate region for an approved edit.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bounds": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "artifact_id",
+          "bounds",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "region_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bounds": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "required": [
+          "region_id",
+          "source_hash",
+          "bounds"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Known parent and editable coordinates.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Create region manifest, no artwork mutation.",
+      "effect_class": "draft",
+      "authorization_requirements": "Advisory draft or approved Collaborative/Executive plan scope; do not execute.",
+      "failure_conditions": [
+        "Stale source hash",
+        "out-of-bounds coordinates."
+      ],
+      "verification_procedure": "Check region overlay, native coordinate origin and containment.",
+      "recovery_procedure": "Re-select on current candidate.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.create_mask",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "makeup",
+      "purpose": "Construct explicit editable mask aligned with parent artwork.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "region_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protected_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "artifact_id",
+          "region_id",
+          "method",
+          "protected_ids"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "mask_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dimensions": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "polarity": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "mask_id",
+          "mask_hash",
+          "dimensions",
+          "polarity"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Valid native region and scoped mask creation permission.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Write isolated mask artifact.",
+      "effect_class": "candidate",
+      "authorization_requirements": "Collaborative: approve this edit. Executive: explicit candidate-write grant, scoped artifact, mask and remaining budget.",
+      "failure_conditions": [
+        "Dimension mismatch",
+        "wrong polarity",
+        "protected overlap."
+      ],
+      "verification_procedure": "Inspect overlay and pixel support, validate binary mask and parent hash.",
+      "recovery_procedure": "Correct mask, reject invalid, request region review.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.refine_mask",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "makeup",
+      "purpose": "Adjust mask while respecting declared protection bounds.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "mask_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "allowed_region_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parameters": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "mask_id",
+          "allowed_region_id",
+          "method",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "mask_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "changed_bounds": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "required": [
+          "mask_id",
+          "mask_hash",
+          "changed_bounds"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Validated parent mask, allowed region and authorization.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Write new mask version; no parent change.",
+      "effect_class": "candidate",
+      "authorization_requirements": "Collaborative: approve this edit. Executive: explicit candidate-write grant, scoped artifact, mask and remaining budget.",
+      "failure_conditions": [
+        "Leakage",
+        "mask dimension mismatch",
+        "invalid parameters."
+      ],
+      "verification_procedure": "Verify allowed support, polarity and protected inverse.",
+      "recovery_procedure": "Discard new mask, restore previous version, reselect.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.isolate_background",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "makeup",
+      "purpose": "Propose subject isolation using an approved mask or verified segmentation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "background": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "artifact_id",
+          "mask_id",
+          "background"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "artifact_id",
+          "artifact_hash",
+          "mask_id"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Verified mask, candidate destination, permitted edit.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Write sibling candidate with isolated background.",
+      "effect_class": "candidate",
+      "authorization_requirements": "Collaborative: approve this edit. Executive: explicit candidate-write grant, scoped artifact, mask and remaining budget.",
+      "failure_conditions": [
+        "Foreground loss",
+        "halo",
+        "wrong selection",
+        "unsupported background."
+      ],
+      "verification_procedure": "Compare silhouettes, important objects and boundary; verify protected pixels.",
+      "recovery_procedure": "Refine mask or keep parent; ask before removing meaningful context.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.apply_tone",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "makeup",
+      "purpose": "Apply scoped deterministic levels or contrast transform.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transform": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "mask_id",
+          "transform"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "transform_hash": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "artifact_id",
+          "artifact_hash",
+          "transform_hash"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Supported transform, parent and allowed mask.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Write versioned transformed candidate.",
+      "effect_class": "candidate",
+      "authorization_requirements": "Collaborative: approve this edit. Executive: explicit candidate-write grant, scoped artifact, mask and remaining budget.",
+      "failure_conditions": [
+        "Invalid range",
+        "clipping",
+        "dimensions mismatch."
+      ],
+      "verification_procedure": "Check tonal separation and protected pixel equality.",
+      "recovery_procedure": "Revert by selecting parent; adjust one transform parameter.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.apply_threshold",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "makeup",
+      "purpose": "Create binary proof with explicit threshold and foreground convention.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "method": {
+            "type": "string",
+            "minLength": 1
+          },
+          "settings": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "mask_id",
+          "method",
+          "settings"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "artifact_id",
+          "artifact_hash",
+          "values"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Readable tonal parent and allowed output scope.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Write binary candidate, retain tonal parent.",
+      "effect_class": "candidate",
+      "authorization_requirements": "Collaborative: approve this edit. Executive: explicit candidate-write grant, scoped artifact, mask and remaining budget.",
+      "failure_conditions": [
+        "Polarity wrong",
+        "merge/loss of features",
+        "invalid settings."
+      ],
+      "verification_procedure": "Check exact values, gap continuity and source features.",
+      "recovery_procedure": "Select parent; use localized threshold or adjust levels.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.apply_morphology",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "makeup",
+      "purpose": "Apply scoped binary shape cleanup.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kernel": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "mask_id",
+          "operation",
+          "kernel"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "component_stats": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "artifact_hash",
+          "component_stats"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Binary parent and declared foreground polarity.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Write sibling candidate only.",
+      "effect_class": "candidate",
+      "authorization_requirements": "Collaborative: approve this edit. Executive: explicit candidate-write grant, scoped artifact, mask and remaining budget.",
+      "failure_conditions": [
+        "Unexpected bridges",
+        "lost stipples",
+        "invalid kernel."
+      ],
+      "verification_procedure": "Compare components, gaps, edges and protection equality.",
+      "recovery_procedure": "Revert, restrict region, choose smaller validated kernel.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.generate_candidate",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "studio",
+      "purpose": "Execute approved conditioned or global generation via discovered adapter.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_spec_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "model_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "parameters": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "job_spec_id",
+          "source_ids",
+          "model_id",
+          "parameters"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "artifact_id",
+          "artifact_hash",
+          "receipt_id"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Compatible model, job grant, available resource, verified source.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Produce immutable candidate under isolated run ID.",
+      "effect_class": "execute",
+      "authorization_requirements": "Collaborative: approve exact action. Executive: explicit workflow grant covering tool, inputs, engine, job budget and desired effect.",
+      "failure_conditions": [
+        "OOM",
+        "engine unavailable",
+        "bad input",
+        "corrupt output",
+        "style drift."
+      ],
+      "verification_procedure": "Reconcile receipt, independently decode, compare against hard criteria.",
+      "recovery_procedure": "Retain source/parent; correct diagnosed failure, change method or escalate.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.edit_region",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "studio",
+      "purpose": "Generate or deterministically repair a specific authorized region.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "job_spec_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "correction": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "mask_id",
+          "job_spec_id",
+          "correction"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "artifact_id",
+          "artifact_hash",
+          "receipt_id"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Verified parent and mask, supported scoped editing and grant.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Write isolated edited candidate; never overwrite parent.",
+      "effect_class": "execute",
+      "authorization_requirements": "Collaborative: approve exact action. Executive: explicit workflow grant covering tool, inputs, engine, job budget and desired effect.",
+      "failure_conditions": [
+        "Engine alters protected area",
+        "crop mismatch",
+        "local regression."
+      ],
+      "verification_procedure": "Composite if necessary; compare exact protected pixels and intended region.",
+      "recovery_procedure": "Discard, restore parent, revise mask or strategy.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.composite_protected",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "backstage",
+      "purpose": "Compose edited pixels onto parent while enforcing allowed mask.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "parent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "edit_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alpha_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "parent_id",
+          "edit_id",
+          "mask_id",
+          "alpha_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "protected_equal": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "artifact_hash",
+          "protected_equal"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Aligned immutable inputs and alpha zero outside allowed mask.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Write lossless candidate preserving protected pixels.",
+      "effect_class": "candidate",
+      "authorization_requirements": "Collaborative: approve this edit. Executive: explicit candidate-write grant, scoped artifact, mask and remaining budget.",
+      "failure_conditions": [
+        "Array shape/mode mismatch",
+        "alpha leakage",
+        "color conversion."
+      ],
+      "verification_procedure": "Reopen output and use exact decoded equality outside mask.",
+      "recovery_procedure": "Reject candidate, align inputs, constrain soft alpha.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.verify_protected",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "critic",
+      "purpose": "Verify pixel equality of protected regions between parent and result.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "parent_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mask_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "parent_id",
+          "candidate_id",
+          "mask_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "equal": {
+            "type": "boolean"
+          },
+          "changed_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "bounds": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "required": [
+          "equal",
+          "changed_count",
+          "bounds"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Aligned decoded inputs and verified mask polarity.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only protection report.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Missing mask",
+        "wrong dimensions",
+        "changed protected pixels."
+      ],
+      "verification_procedure": "Use exact array equality outside allowed mask, report differences.",
+      "recovery_procedure": "Reject and re-composite with verified mask or revert.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.generate_alternatives",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "studio",
+      "purpose": "Produce bounded sibling proofs varying approved parameters only.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_spec_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "variant_specs": {
+            "type": "array"
+          },
+          "grant_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_spec_id",
+          "variant_specs",
+          "grant_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "candidate_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "receipt_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "variant_labels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "candidate_ids",
+          "receipt_ids",
+          "variant_labels"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Authorized variant count, same parent and scoped differences.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Create sibling candidates within approved budget.",
+      "effect_class": "execute",
+      "authorization_requirements": "Collaborative: approve exact action. Executive: explicit workflow grant covering tool, inputs, engine, job budget and desired effect.",
+      "failure_conditions": [
+        "Budget exceeded",
+        "uncontrolled variation",
+        "failed generation."
+      ],
+      "verification_procedure": "Compare each with parent and cross-check variant metadata.",
+      "recovery_procedure": "Present verified subset, record failures, do not select automatically.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.plan_layers",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "backstage",
+      "purpose": "Design layered art structure with ordered artifact/mask references.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer_intent": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "source_id",
+          "layer_intent"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "layer_plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layers": {
+            "type": "array"
+          },
+          "alignment": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "layer_plan_id",
+          "layers",
+          "alignment"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Known source, composition and intended layer purpose.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Write draft layer plan only.",
+      "effect_class": "draft",
+      "authorization_requirements": "Advisory draft or approved Collaborative/Executive plan scope; do not execute.",
+      "failure_conditions": [
+        "Missing depth evidence",
+        "overlapping masks",
+        "ambiguous order."
+      ],
+      "verification_procedure": "Validate layer roles, coordinates and source evidence.",
+      "recovery_procedure": "Ask artist or use manually defined planes.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.compose_layers",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "backstage",
+      "purpose": "Build proof from aligned, ordered, authorized layers.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "layer_plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blend_spec": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "layer_plan_id",
+          "layer_ids",
+          "blend_spec"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "layer_manifest": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "artifact_hash",
+          "layer_manifest"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Verified layer files, order, dimensions and grant.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Create composited preview plus lineage.",
+      "effect_class": "candidate",
+      "authorization_requirements": "Collaborative: approve this edit. Executive: explicit candidate-write grant, scoped artifact, mask and remaining budget.",
+      "failure_conditions": [
+        "Misregistration",
+        "alpha mismatch",
+        "unsupported blend."
+      ],
+      "verification_procedure": "Check alignment, occlusion, dimensions and independent decode.",
+      "recovery_procedure": "Reorder or repair layer; restore prior proof.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.render_material_preview",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "fourth_wall",
+      "purpose": "Create material-context preview with declared projection and dimensions.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "material": {
+            "type": "object"
+          },
+          "placement": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "material",
+          "placement"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "preview_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "assumptions": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "preview_id",
+          "artifact_hash",
+          "assumptions"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Valid candidate, scale and material context.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Write preview separate from stencil.",
+      "effect_class": "candidate",
+      "authorization_requirements": "Collaborative: approve this edit. Executive: explicit candidate-write grant, scoped artifact, mask and remaining budget.",
+      "failure_conditions": [
+        "Unknown dimensions",
+        "distorted crop",
+        "unsupported renderer."
+      ],
+      "verification_procedure": "Check intended source, scale and projection assumptions.",
+      "recovery_procedure": "Use flat proof, state limitations, ask for dimensions.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.assess_engraving",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "bench",
+      "purpose": "Assess feasibility at physical scale using tool/material evidence.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dimensions": {
+            "type": "object"
+          },
+          "material": {
+            "type": "object"
+          },
+          "tool_info": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "dimensions",
+          "material",
+          "tool_info"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "findings": {
+            "type": "array"
+          },
+          "uncertainties": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "report_id",
+          "findings",
+          "uncertainties"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Candidate, known dimensions, appropriate material context.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only assessment report; no physical guarantee.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Missing physical scale",
+        "unknown tool limits."
+      ],
+      "verification_procedure": "Review line/gap measures and scaled proof; mark uncertainty.",
+      "recovery_procedure": "Ask for measurements, offer test coupon or risk report.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.export_proof",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "bench",
+      "purpose": "Write print or transfer proof with declared size and polarity.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dimensions": {
+            "type": "object"
+          },
+          "format": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "dimensions",
+          "format",
+          "options"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_hash": {
+            "type": "string",
+            "minLength": 1
+          },
+          "export_meta": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "artifact_id",
+          "artifact_hash",
+          "export_meta"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Verified candidate and scoped destination; approved export options.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Create new export, no overwrite of approved files.",
+      "effect_class": "candidate",
+      "authorization_requirements": "Collaborative: approve this edit. Executive: explicit candidate-write grant, scoped artifact, mask and remaining budget.",
+      "failure_conditions": [
+        "Clipping",
+        "unsupported format",
+        "file lock",
+        "wrong scale."
+      ],
+      "verification_procedure": "Reopen proof, measure page/layout, compare polarity and unit conversion.",
+      "recovery_procedure": "Write unique sibling output, revise layout, retain parent.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.promote_artwork",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "studio",
+      "purpose": "Set approved candidate as project active version without overwriting history.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_revision": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "project_id",
+          "candidate_id",
+          "grant_id",
+          "expected_revision"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "active_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "new_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "active_id",
+          "new_revision",
+          "receipt_id"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "All hard gates passed, explicit promotion authorization, verified artifact.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Atomically update active pointer and ledger.",
+      "effect_class": "promote",
+      "authorization_requirements": "Explicit project/version promotion or restoration grant; never infer from generation permission.",
+      "failure_conditions": [
+        "Stale revision",
+        "denied grant",
+        "failed gates",
+        "missing candidate."
+      ],
+      "verification_procedure": "Re-read active pointer, confirm artifact hash and ledger entry.",
+      "recovery_procedure": "Reconcile transaction; leave previous approved version active.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.record_feedback",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "director",
+      "purpose": "Record scoped user decision or feedback with provenance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "feedback": {
+            "type": "object"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "project_id",
+          "artifact_id",
+          "feedback",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "memory_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "memory_id",
+          "revision"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Feedback and retention scope known; durable storage authorized if needed.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Append scoped memory record; no training.",
+      "effect_class": "memory",
+      "authorization_requirements": "Project-only notes as authorized; explicit durable retention scope for persistent preferences. No autonomous training.",
+      "failure_conditions": [
+        "Scope unknown",
+        "conflicting preference",
+        "retention denied."
+      ],
+      "verification_procedure": "Read record and verify provenance, scope and explicit approval status.",
+      "recovery_procedure": "Keep project-only note or request permission; do not generalize.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.cancel_job",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "stage_manager",
+      "purpose": "Request cancellation of known active job and enter reconciliation.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "job_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "job_id",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "state": {
+            "type": "string",
+            "minLength": 1
+          },
+          "cancel_requested": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "receipt_id",
+          "state",
+          "cancel_requested"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Job known and caller authorized for project cancellation.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Signal stop; partial output may remain quarantined.",
+      "effect_class": "cancel",
+      "authorization_requirements": "Project owner or authorized operator may request cancellation; cancellation does not imply terminal status.",
+      "failure_conditions": [
+        "Already terminal",
+        "worker unreachable",
+        "cancellation pending."
+      ],
+      "verification_procedure": "Poll until terminal or report unresolved; ensure no promotion.",
+      "recovery_procedure": "Reconcile state and isolate partial outputs; never assume cancellation completed.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.restore_version",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "studio",
+      "purpose": "Select existing verified artwork as new active version without deleting newer candidates.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "artifact_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_revision": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "project_id",
+          "artifact_id",
+          "grant_id",
+          "expected_revision"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "active_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "new_revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "active_id",
+          "new_revision",
+          "receipt_id"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Registered verified prior version and explicit restore authorization.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Update active pointer and ledger; keep history.",
+      "effect_class": "promote",
+      "authorization_requirements": "Explicit project/version promotion or restoration grant; never infer from generation permission.",
+      "failure_conditions": [
+        "Missing artifact",
+        "hash mismatch",
+        "stale revision."
+      ],
+      "verification_procedure": "Re-read pointer and verify restored hash exactly.",
+      "recovery_procedure": "Abort transaction, locate verified version or ask user.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.retrieve_memory",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "director",
+      "purpose": "Retrieve relevant local scoped records with provenance.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "query": {
+            "type": "object"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "project_id",
+          "query",
+          "limit"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "records": {
+            "type": "array"
+          },
+          "excluded_reasons": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "records",
+          "excluded_reasons"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "Authorized scope and local memory available.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only retrieval.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "No compatible records",
+        "stale version",
+        "cross-project denial."
+      ],
+      "verification_procedure": "Check applicability, origin, approval and current constraints.",
+      "recovery_procedure": "Proceed without memory or ask about conflicting preference.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.evaluate_dataset_pair",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "rehearsal",
+      "purpose": "Assess source/target training pair suitability without changing weights.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "style_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "provenance": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "source_id",
+          "target_id",
+          "style_id",
+          "provenance"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "eligible": {
+            "type": "boolean"
+          },
+          "findings": {
+            "type": "array"
+          },
+          "pair_hash": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "eligible",
+          "findings",
+          "pair_hash"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "User-authorized dataset evaluation and readable pair.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Read-only report; no training or dataset insertion.",
+      "effect_class": "read",
+      "authorization_requirements": "Advisory, Collaborative or Executive, with project read scope; no artwork mutation.",
+      "failure_conditions": [
+        "Mismatch",
+        "duplicate risk",
+        "insufficient provenance",
+        "style error."
+      ],
+      "verification_procedure": "Compare pose and identity, style, exact source lineage and split risk.",
+      "recovery_procedure": "Quarantine recommendation; request provenance and correct pair.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    },
+    {
+      "id": "tool.load_unload_model",
+      "contract_version": "1.0.0",
+      "implementation_status": "proposed_design_not_runtime_verified",
+      "department": "stage_manager",
+      "purpose": "Request verified supported model lifecycle change with resource coordination.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "grant_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "model_id",
+          "action",
+          "grant_id"
+        ],
+        "additionalProperties": false
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "active_models": {
+            "type": "array"
+          },
+          "resource_snapshot": {
+            "type": "object"
+          },
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "active_models",
+          "resource_snapshot",
+          "receipt_id"
+        ],
+        "additionalProperties": false
+      },
+      "preconditions": [
+        "No conflicting active jobs; action permitted and adapter supports it.",
+        "Resolve and validate artifact handles, current revision and authorization before invoking."
+      ],
+      "expected_side_effects": "Load/unload model, potentially change memory use.",
+      "effect_class": "execute",
+      "authorization_requirements": "Collaborative: approve exact action. Executive: explicit workflow grant covering tool, inputs, engine, job budget and desired effect.",
+      "failure_conditions": [
+        "Busy model",
+        "missing file",
+        "OOM",
+        "adapter error."
+      ],
+      "verification_procedure": "Confirm actual active model state and telemetry independently.",
+      "recovery_procedure": "Release safe reservation, recheck worker; do not force install or kill.",
+      "receipt_schema_ref": "receipt.v1",
+      "dispatch_policy": "host adapter only; unimplemented contracts must return UNSUPPORTED without side effects"
+    }
+  ]
+}

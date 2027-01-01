@@ -1,0 +1,17 @@
+[
+  {
+    "path": "understudy2/greenroom/supervisor.py",
+    "before": "75cc076bfcd0de2f18fcb6a25516859842e6ff90cf18e756bc9397bec0514fce",
+    "after": "c5110c0fea4148518bb354591c207550547436025f86fcfd286b4eeb6f09d690"
+  },
+  {
+    "path": "understudy2/interpreter/inspector.py",
+    "before": null,
+    "after": "27fc411b0e9cd3d565e3d779f82a49060407f0bb2b07b3ee7a4a05404a389094"
+  },
+  {
+    "path": "understudy2/interpreter/__init__.py",
+    "before": "e5f6b24fccbb6dcf2aab2066ad82e513472e38546d8eecc386dffb223b248547",
+    "after": "5e3ccd44b3393630889a1565051b8257e1e435a925f62325475f628eba910006"
+  }
+]

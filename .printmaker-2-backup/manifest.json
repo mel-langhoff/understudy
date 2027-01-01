@@ -1,0 +1,17 @@
+[
+  {
+    "path": "understudy2/printmaker/guided.py",
+    "before": null,
+    "after": "ffba6b01067cef8fa803606ba3483db6c1bd46facb0a6027058517fe7faab74f"
+  },
+  {
+    "path": "understudy2/printmaker/__init__.py",
+    "before": "bbefc11504fab5bdf38eeb03c5288d3e9274a9442eff0f602e0b730555ca43a2",
+    "after": "d9921603ece82fbc24ef7b2e8fdf1d6923d4eae157e36ca72c085d95e98e01be"
+  },
+  {
+    "path": "understudy2/printmaker/__main__.py",
+    "before": "c1c81c6c8255582130f3785f8c3bb2f46704cb66435913c349a91119b73a8c1c",
+    "after": "74cd5538a91f116a5de4871dd1fcdf19eacbf54725854557278dc1707c3e0485"
+  }
+]

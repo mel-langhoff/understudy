@@ -1,0 +1,11 @@
+{
+  "repo": "C:\\Users\\mlang\\Documents\\coding_projects\\understudy",
+  "before": {
+    "lounge_animation.py": "83ac889a4ab804616ba5a5b2ea4fcc4fd8827add4999e5d0810f0944a81b70f6",
+    "assets/alphonse-illustrated.png": null
+  },
+  "after": {
+    "lounge_animation.py": "6a55250c7c5c8908faa7c075ff57612cc6dd87618c4907f9f7ca28216ee50a8e",
+    "assets/alphonse-illustrated.png": "3f5ec7a9f2638c3133a08bce5d604047824415f70e7ca3c7ac17379219f304e3"
+  }
+}

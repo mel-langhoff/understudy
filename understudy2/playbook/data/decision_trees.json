@@ -1,0 +1,1913 @@
+{
+  "schema_version": "1.0.0",
+  "implementation_status": "proposed_design_not_runtime_verified",
+  "trees": [
+    {
+      "id": "DT-LIK",
+      "title": "Lost likeness resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Key relative feature positions differ from visible reference?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.compare_artifacts"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Restrict editing to the feature and re-composite from accepted parent?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Restrict editing to the feature and re-composite from accepted parent",
+          "correction_id": "CS-LIK-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Reconsider conditioning before a full generation only if global drift is measured",
+          "correction_id": "CS-LIK-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Compare expression and geometry; preserve every unrelated pixel?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.compare_artifacts",
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.edit_region",
+            "tool.composite_protected",
+            "tool.verify_protected"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-ANAT",
+      "title": "Anatomical error resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Visible joint, pose or limb relation mismatches source?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.compare_artifacts"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Restore visible region with reference evidence?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Restore visible region with reference evidence",
+          "correction_id": "CS-ANAT-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "If source occlusion is ambiguous, stop and ask for clarification",
+          "correction_id": "CS-ANAT-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Count and compare visible limbs/contacts; no additions?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.compare_artifacts",
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.edit_region",
+            "tool.composite_protected",
+            "tool.verify_protected"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-MISSING",
+      "title": "Missing required object resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Required visible source element absent from proof?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.compare_artifacts"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Restore object only within allowed mask?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Restore object only within allowed mask",
+          "correction_id": "CS-MISSING-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Where alignment permits, deterministic compositing from a verified derived image",
+          "correction_id": "CS-MISSING-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Object exists with matching placement, surrounding regions unchanged?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.compare_artifacts",
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.edit_region",
+            "tool.composite_protected",
+            "tool.verify_protected"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-EXTRA",
+      "title": "Invented element resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Unexpected object absent from source and not authorized?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.compare_artifacts"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Remove artificial object within precise mask?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Remove artificial object within precise mask",
+          "correction_id": "CS-EXTRA-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Deterministic fill if surrounding field is simple and known",
+          "correction_id": "CS-EXTRA-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Object absent; no new artifacts or subject changes?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.compare_artifacts",
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.edit_region",
+            "tool.composite_protected",
+            "tool.verify_protected"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-BLACK",
+      "title": "Excessive shadow masses resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Distinct source features merge into one black region?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.select_region"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Local levels to separate critical planes?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Local levels to separate critical planes",
+          "correction_id": "CS-BLACK-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Localized threshold on tonal parent with protected contour",
+          "correction_id": "CS-BLACK-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Readable negative gaps, source shape intact?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.apply_tone",
+            "tool.apply_threshold",
+            "tool.compare_artifacts"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-LOWCON",
+      "title": "Low contrast resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Important edges lack adequate visual separation?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.select_region"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Increase local tonal separation without clipping?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Increase local tonal separation without clipping",
+          "correction_id": "CS-LOWCON-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Strengthen only known edge pixels using compatible deterministic processing",
+          "correction_id": "CS-LOWCON-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Line/edge continuity and no merged adjacent gaps?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.apply_tone",
+            "tool.compare_artifacts",
+            "tool.assess_engraving"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-SHADOW",
+      "title": "Unnatural shadow resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Shadow placement contradicts observed form or lighting?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.compare_artifacts"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Re-map local shadow values while preserving geometry?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Re-map local shadow values while preserving geometry",
+          "correction_id": "CS-SHADOW-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Reference-conditioned regional revision if geometry itself is defective",
+          "correction_id": "CS-SHADOW-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Shadow supports form, silhouette and landmarks unchanged?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.compare_artifacts",
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.apply_tone",
+            "tool.composite_protected",
+            "tool.verify_protected"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-FINE",
+      "title": "Lost fine detail resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: A high-priority visible detail disappears at native scale?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.select_region"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Restore visible mark through regional tonal or edge adjustment?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Restore visible mark through regional tonal or edge adjustment",
+          "correction_id": "CS-FINE-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Use scoped reference repair only with sufficient source evidence",
+          "correction_id": "CS-FINE-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Detail present and feasible at material scale?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.apply_tone",
+            "tool.edit_region",
+            "tool.compare_artifacts"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-STYLE",
+      "title": "Inconsistent style resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Selected style traits are uneven or absent?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.list_styles"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Verify active adapter and compatible model settings?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Verify active adapter and compatible model settings",
+          "correction_id": "CS-STYLE-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Adjust one relevant style parameter after recording baseline",
+          "correction_id": "CS-STYLE-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Consistent style without hard gate regression?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.list_styles",
+            "tool.check_adapter",
+            "tool.compare_artifacts",
+            "tool.select_strategy"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-HALO",
+      "title": "Background halo resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Unwanted fringe surrounds subject boundary?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.select_region"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Refine edge mask and preserve fine foreground?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Refine edge mask and preserve fine foreground",
+          "correction_id": "CS-HALO-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Use deterministic boundary cleanup on candidate",
+          "correction_id": "CS-HALO-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: No halo, silhouette/whiskers intact?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.refine_mask",
+            "tool.isolate_background",
+            "tool.verify_protected"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-LEAK",
+      "title": "Protected region changed resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Exact comparison finds pixels changed outside allowed mask?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.verify_protected"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Re-composite only editable pixels onto parent?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Re-composite only editable pixels onto parent",
+          "correction_id": "CS-LEAK-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Reject incompatible image dimensions and regenerate aligned intermediate if authorized",
+          "correction_id": "CS-LEAK-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Zero changed protected pixels after lossless reopen?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.verify_protected",
+            "tool.composite_protected",
+            "tool.inspect_candidate"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-SIMPLE",
+      "title": "Excessive simplification resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Distinctive structure lost through cleanup?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.compare_artifacts"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Restore high-priority visible geometry only?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Restore high-priority visible geometry only",
+          "correction_id": "CS-SIMPLE-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Undo overly broad filter and use targeted lower-impact cleanup",
+          "correction_id": "CS-SIMPLE-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Identity/structure preserved and no impractical density?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.compare_artifacts",
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.edit_region",
+            "tool.assess_engraving"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-SCALE",
+      "title": "Unworkable detail density resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Actual size proof has tiny gaps or lines beyond tested tool capability?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.assess_engraving"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Selectively reduce low-priority texture?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Selectively reduce low-priority texture",
+          "correction_id": "CS-SCALE-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Ask for larger target size or test coupon before further alteration",
+          "correction_id": "CS-SCALE-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Confirmed scale and artist-validated tolerance or marked uncertainty?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.assess_engraving",
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.apply_morphology",
+            "tool.export_proof"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-MASK",
+      "title": "Mask polarity or alignment error resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Mask overlay highlights wrong pixels or different dimensions?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.select_region"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Rebuild mask against correct parent and polarity?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Rebuild mask against correct parent and polarity",
+          "correction_id": "CS-MASK-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Reject stale region, reselect native coordinates",
+          "correction_id": "CS-MASK-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Correct shape, intended support, valid inverse protection?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.refine_mask",
+            "tool.verify_protected"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-GEOM",
+      "title": "Composition drift resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Important locations, angles or size relations differ?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.compare_artifacts"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Prefer source-conditioned strategy and retain crop?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Prefer source-conditioned strategy and retain crop",
+          "correction_id": "CS-GEOM-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Reject global drift and preserve accepted candidate, local repair if limited",
+          "correction_id": "CS-GEOM-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Major source anchors align to user constraints?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.compare_artifacts",
+            "tool.select_strategy",
+            "tool.plan_layers"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-TYPO",
+      "title": "Distorted lettering resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Supplied lettering or symbols differ unintentionally?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.select_region"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Protect and recomposite exact original region when aligned?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Protect and recomposite exact original region when aligned",
+          "correction_id": "CS-TYPO-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Use user-approved deterministic typography edit only if requested",
+          "correction_id": "CS-TYPO-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Exact lettering and layout or explicitly approved change?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.select_region",
+            "tool.create_mask",
+            "tool.composite_protected",
+            "tool.verify_protected"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-OOM",
+      "title": "Local memory failure resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Engine reports resource allocation failure?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.snapshot_resources"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Reconcile job and release unused verified model safely?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Reconcile job and release unused verified model safely",
+          "correction_id": "CS-OOM-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Use supported offload or targeted method, preserve quality and ask before compromise",
+          "correction_id": "CS-OOM-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: New resource probe and verified result, no duplicate job?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.snapshot_resources",
+            "tool.poll_job",
+            "tool.load_unload_model",
+            "tool.select_strategy"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-UNAV",
+      "title": "Engine unavailable resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Capability/model probe reports missing or unsupported mode?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Select available compatible adapter with required features?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Select available compatible adapter with required features",
+          "correction_id": "CS-UNAV-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Remain advisory and report missing capability",
+          "correction_id": "CS-UNAV-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Verified runtime probe and accepted alternative?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.discover_capabilities",
+            "tool.probe_model",
+            "tool.check_adapter",
+            "tool.select_strategy"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-CORRUPT",
+      "title": "Corrupted image output resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Receipt says success but independent decode fails?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.read_receipt"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Quarantine invalid output, verify previous parent?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Quarantine invalid output, verify previous parent",
+          "correction_id": "CS-CORRUPT-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Investigate writer/disk/file completion then bounded retry",
+          "correction_id": "CS-CORRUPT-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Reopened lossless image and matching receipt/hash?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.read_receipt",
+            "tool.inspect_candidate",
+            "tool.inspect_project"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-TIMEOUT",
+      "title": "Unknown job state resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Submission or polling timed out without terminal evidence?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.poll_job"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Query existing correlation ID before retry?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Query existing correlation ID before retry",
+          "correction_id": "CS-TIMEOUT-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Stop and escalate if state cannot be reconciled",
+          "correction_id": "CS-TIMEOUT-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: No duplicate submission, terminal status or labeled uncertainty?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.poll_job",
+            "tool.read_receipt",
+            "tool.snapshot_resources"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-LOCK",
+      "title": "Windows file lock resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Output writer cannot finalize due to permission/sharing error?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.inspect_project"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Create unique authorized sibling export rather than replacing locked file?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Create unique authorized sibling export rather than replacing locked file",
+          "correction_id": "CS-LOCK-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Request close of locking application; bounded retry only",
+          "correction_id": "CS-LOCK-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Decode export and verify dimensions and new path?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.inspect_project",
+            "tool.export_proof",
+            "tool.inspect_candidate"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-DRIFT",
+      "title": "Incorrect reproduction resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Same nominal seed produces different result?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.inspect_candidate"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Compare graph, input and model provenance?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Compare graph, input and model provenance",
+          "correction_id": "CS-DRIFT-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Restore verified stored artifact instead of relying on rerender",
+          "correction_id": "CS-DRIFT-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Confirmed hash for restoration or explicitly nonidentical proof?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.inspect_candidate",
+            "tool.compare_artifacts",
+            "tool.probe_model",
+            "tool.check_adapter"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-LAYER",
+      "title": "Layer misregistration resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Visible seams, offset or incorrect occlusion?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.plan_layers"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Correct layer transform/order with aligned inputs?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Correct layer transform/order with aligned inputs",
+          "correction_id": "CS-LAYER-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Rebuild faulty layer only, preserve valid layers",
+          "correction_id": "CS-LAYER-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Registered dimensions, alignment landmarks and approved order?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.plan_layers",
+            "tool.compose_layers",
+            "tool.compare_artifacts"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-MEM",
+      "title": "Preference contamination resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Recipe retrieved despite incompatible project context?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.retrieve_memory"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Filter by project, subject, style and material; remove incompatible records from prompt?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Filter by project, subject, style and material; remove incompatible records from prompt",
+          "correction_id": "CS-MEM-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Ask explicit choice when relevant current preference conflicts",
+          "correction_id": "CS-MEM-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Plan follows current stated constraints and record provenance?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.retrieve_memory",
+            "tool.create_plan"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    },
+    {
+      "id": "DT-AUTH",
+      "title": "Unauthorized scope resolution",
+      "root": "n1",
+      "nodes": [
+        {
+          "id": "n1",
+          "question": "Is this symptom supported by independent evidence: Requested operation exceeds grant or edits approved files?",
+          "yes": "n2",
+          "no": "observe",
+          "tool_ids": [
+            "tool.review_authority"
+          ]
+        },
+        {
+          "id": "observe",
+          "terminal": true,
+          "action": "Collect missing evidence; do not claim failure or execute."
+        },
+        {
+          "id": "n2",
+          "question": "Is current grant, compatible capability, protected scope and remaining budget verified?",
+          "yes": "n3",
+          "no": "pause",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.discover_capabilities"
+          ]
+        },
+        {
+          "id": "pause",
+          "terminal": true,
+          "action": "Use advisory mode or request exact decision/authorization."
+        },
+        {
+          "id": "n3",
+          "question": "Is the primary scoped strategy feasible: Pause and request specific approval for scope, budget or action?",
+          "yes": "primary",
+          "no": "alternate"
+        },
+        {
+          "id": "primary",
+          "action": "Pause and request specific approval for scope, budget or action",
+          "correction_id": "CS-AUTH-A",
+          "next": "verify"
+        },
+        {
+          "id": "alternate",
+          "action": "Provide read-only advisory option",
+          "correction_id": "CS-AUTH-B",
+          "next": "verify"
+        },
+        {
+          "id": "verify",
+          "question": "Does validation pass: Valid grant at dispatch, no side effects while denied?",
+          "yes": "keep",
+          "no": "reject",
+          "tool_ids": [
+            "tool.review_authority",
+            "tool.inspect_project",
+            "tool.create_plan"
+          ]
+        },
+        {
+          "id": "keep",
+          "terminal": true,
+          "action": "Retain verified candidate or report verified operational result; separate promotion authority."
+        },
+        {
+          "id": "reject",
+          "terminal": true,
+          "action": "Keep best previous proof; diagnose new cause or stop at budget."
+        }
+      ]
+    }
+  ]
+}

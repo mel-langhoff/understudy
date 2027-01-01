@@ -1,0 +1,42 @@
+[
+  {
+    "path": "understudy2/icon_live/gold/director341.py",
+    "before": "c5031ac03003ea142ce4bed5e0a69fc72815af28cbd43d877a4a79ba5d456f47",
+    "after": "5f77fd12b16ee690703112d84e1a510c322d72e8cf5add9a0bc3063b00b9128f"
+  },
+  {
+    "path": "understudy2/icon_live/gold/director343_ui.py",
+    "before": "9e82336cff4f2b3b899f182e773754921e665f6a16ac82858663236351ff0821",
+    "after": "b527ee3b30e03fd05af992f992fa293ad8bdf2730060725bee489fa78548c405"
+  },
+  {
+    "path": "understudy2/auditor/__init__.py",
+    "before": "cd4d17c66611760418be460e8856f425720e976b1da4eaeeacc88a78eac0b675",
+    "after": "6e0142803f6e5e37a69694c7f369e84142db8b6499fe01f066d49d690d247156"
+  },
+  {
+    "path": "understudy2/auditor/__main__.py",
+    "before": "cfc142b4c3714767c80eecb0f318fdb8bb386bcffe3e47f1bab817bed86643de",
+    "after": "b81b8ecce8688957bb71d64ff5cfacc078014dd3e065b3ad26986ac4695f1d54"
+  },
+  {
+    "path": "understudy2/professor/__init__.py",
+    "before": "eff78a73a4d3530209396849d09a62c673e1010c370405fe756350c34c8c7426",
+    "after": "f3ac3b100a2b40c559e497e72b854bfe99a5a4b1e2a8d5d04e758df471bd9250"
+  },
+  {
+    "path": "understudy2/auditor/artist.py",
+    "before": null,
+    "after": "64e31e3617d06224c377b81abd97645b70cebd3e9703c0b286ebf89bb4a15b05"
+  },
+  {
+    "path": "understudy2/auditor/cli.py",
+    "before": null,
+    "after": "184db7d099633e8eda283226ab5d737bfb3534f296548137859c49b84c097c61"
+  },
+  {
+    "path": "understudy2/auditor/critical.py",
+    "before": null,
+    "after": "cef6b7e488dbc0a8cc75ebbc13c75ccb524163b6aa223bb949c3fafaa70436b8"
+  }
+]

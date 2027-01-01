@@ -1,0 +1,17 @@
+{
+  "understudy2/greenroom/__init__.py": {
+    "before": "8f7bcbeacf6bd4f088a068c22d38cb61cd730c365834f83b0ed3898f55eceb8f",
+    "after": "4c79c74f2b1e24cbf2159d9204b41e3c257dc14a75a1b61f82dfaa895d677cd4",
+    "backup": "0.bak"
+  },
+  "understudy2/themes/alphonse_live_chat.py": {
+    "before": "1d1b8336bf75b8c35da618bbf1e982a0e7a945151bf5c347621a3b0e1f5463a5",
+    "after": "c212fb02b94246dc32e003e5526f1f550397623c61c9e725ea58f91b23132d03",
+    "backup": "1.bak"
+  },
+  "understudy2/greenroom/local_clock.py": {
+    "before": null,
+    "after": "b39b8f5437310295e552f976bdf903705fc2b8346631b4fbfe2d65241662eab8",
+    "backup": "2.bak"
+  }
+}

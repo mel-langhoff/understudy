@@ -1,0 +1,1020 @@
+{
+  "schema_version": "1.0.0",
+  "implementation_status": "proposed_design_not_runtime_verified",
+  "strategies": [
+    {
+      "id": "CS-LIK-A",
+      "diagnostic_family": "LIK",
+      "target_defect": "Lost likeness",
+      "strategy": "Restrict editing to the feature and re-composite from accepted parent",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.edit_region",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Compare expression and geometry; preserve every unrelated pixel",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-LIK-B",
+      "diagnostic_family": "LIK",
+      "target_defect": "Lost likeness",
+      "strategy": "Reconsider conditioning before a full generation only if global drift is measured",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.edit_region",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Compare expression and geometry; preserve every unrelated pixel",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-ANAT-A",
+      "diagnostic_family": "ANAT",
+      "target_defect": "Anatomical error",
+      "strategy": "Restore visible region with reference evidence",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.edit_region",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Count and compare visible limbs/contacts; no additions",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-ANAT-B",
+      "diagnostic_family": "ANAT",
+      "target_defect": "Anatomical error",
+      "strategy": "If source occlusion is ambiguous, stop and ask for clarification",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.edit_region",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Count and compare visible limbs/contacts; no additions",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-MISSING-A",
+      "diagnostic_family": "MISSING",
+      "target_defect": "Missing required object",
+      "strategy": "Restore object only within allowed mask",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.edit_region",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Object exists with matching placement, surrounding regions unchanged",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-MISSING-B",
+      "diagnostic_family": "MISSING",
+      "target_defect": "Missing required object",
+      "strategy": "Where alignment permits, deterministic compositing from a verified derived image",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.edit_region",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Object exists with matching placement, surrounding regions unchanged",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-EXTRA-A",
+      "diagnostic_family": "EXTRA",
+      "target_defect": "Invented element",
+      "strategy": "Remove artificial object within precise mask",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.edit_region",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Object absent; no new artifacts or subject changes",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-EXTRA-B",
+      "diagnostic_family": "EXTRA",
+      "target_defect": "Invented element",
+      "strategy": "Deterministic fill if surrounding field is simple and known",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.edit_region",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Object absent; no new artifacts or subject changes",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-BLACK-A",
+      "diagnostic_family": "BLACK",
+      "target_defect": "Excessive shadow masses",
+      "strategy": "Local levels to separate critical planes",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.apply_tone",
+        "tool.apply_threshold",
+        "tool.compare_artifacts"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Readable negative gaps, source shape intact",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-BLACK-B",
+      "diagnostic_family": "BLACK",
+      "target_defect": "Excessive shadow masses",
+      "strategy": "Localized threshold on tonal parent with protected contour",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.apply_tone",
+        "tool.apply_threshold",
+        "tool.compare_artifacts"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Readable negative gaps, source shape intact",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-LOWCON-A",
+      "diagnostic_family": "LOWCON",
+      "target_defect": "Low contrast",
+      "strategy": "Increase local tonal separation without clipping",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.apply_tone",
+        "tool.compare_artifacts",
+        "tool.assess_engraving"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Line/edge continuity and no merged adjacent gaps",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-LOWCON-B",
+      "diagnostic_family": "LOWCON",
+      "target_defect": "Low contrast",
+      "strategy": "Strengthen only known edge pixels using compatible deterministic processing",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.apply_tone",
+        "tool.compare_artifacts",
+        "tool.assess_engraving"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Line/edge continuity and no merged adjacent gaps",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-SHADOW-A",
+      "diagnostic_family": "SHADOW",
+      "target_defect": "Unnatural shadow",
+      "strategy": "Re-map local shadow values while preserving geometry",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.apply_tone",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Shadow supports form, silhouette and landmarks unchanged",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-SHADOW-B",
+      "diagnostic_family": "SHADOW",
+      "target_defect": "Unnatural shadow",
+      "strategy": "Reference-conditioned regional revision if geometry itself is defective",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.apply_tone",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Shadow supports form, silhouette and landmarks unchanged",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-FINE-A",
+      "diagnostic_family": "FINE",
+      "target_defect": "Lost fine detail",
+      "strategy": "Restore visible mark through regional tonal or edge adjustment",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.apply_tone",
+        "tool.edit_region",
+        "tool.compare_artifacts"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Detail present and feasible at material scale",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-FINE-B",
+      "diagnostic_family": "FINE",
+      "target_defect": "Lost fine detail",
+      "strategy": "Use scoped reference repair only with sufficient source evidence",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.apply_tone",
+        "tool.edit_region",
+        "tool.compare_artifacts"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Detail present and feasible at material scale",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-STYLE-A",
+      "diagnostic_family": "STYLE",
+      "target_defect": "Inconsistent style",
+      "strategy": "Verify active adapter and compatible model settings",
+      "tool_ids": [
+        "tool.list_styles",
+        "tool.check_adapter",
+        "tool.compare_artifacts",
+        "tool.select_strategy"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Consistent style without hard gate regression",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-STYLE-B",
+      "diagnostic_family": "STYLE",
+      "target_defect": "Inconsistent style",
+      "strategy": "Adjust one relevant style parameter after recording baseline",
+      "tool_ids": [
+        "tool.list_styles",
+        "tool.check_adapter",
+        "tool.compare_artifacts",
+        "tool.select_strategy"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Consistent style without hard gate regression",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-HALO-A",
+      "diagnostic_family": "HALO",
+      "target_defect": "Background halo",
+      "strategy": "Refine edge mask and preserve fine foreground",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.refine_mask",
+        "tool.isolate_background",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "No halo, silhouette/whiskers intact",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-HALO-B",
+      "diagnostic_family": "HALO",
+      "target_defect": "Background halo",
+      "strategy": "Use deterministic boundary cleanup on candidate",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.refine_mask",
+        "tool.isolate_background",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "No halo, silhouette/whiskers intact",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-LEAK-A",
+      "diagnostic_family": "LEAK",
+      "target_defect": "Protected region changed",
+      "strategy": "Re-composite only editable pixels onto parent",
+      "tool_ids": [
+        "tool.verify_protected",
+        "tool.composite_protected",
+        "tool.inspect_candidate"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Zero changed protected pixels after lossless reopen",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-LEAK-B",
+      "diagnostic_family": "LEAK",
+      "target_defect": "Protected region changed",
+      "strategy": "Reject incompatible image dimensions and regenerate aligned intermediate if authorized",
+      "tool_ids": [
+        "tool.verify_protected",
+        "tool.composite_protected",
+        "tool.inspect_candidate"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Zero changed protected pixels after lossless reopen",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-SIMPLE-A",
+      "diagnostic_family": "SIMPLE",
+      "target_defect": "Excessive simplification",
+      "strategy": "Restore high-priority visible geometry only",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.edit_region",
+        "tool.assess_engraving"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Identity/structure preserved and no impractical density",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-SIMPLE-B",
+      "diagnostic_family": "SIMPLE",
+      "target_defect": "Excessive simplification",
+      "strategy": "Undo overly broad filter and use targeted lower-impact cleanup",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.edit_region",
+        "tool.assess_engraving"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Identity/structure preserved and no impractical density",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-SCALE-A",
+      "diagnostic_family": "SCALE",
+      "target_defect": "Unworkable detail density",
+      "strategy": "Selectively reduce low-priority texture",
+      "tool_ids": [
+        "tool.assess_engraving",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.apply_morphology",
+        "tool.export_proof"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Confirmed scale and artist-validated tolerance or marked uncertainty",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-SCALE-B",
+      "diagnostic_family": "SCALE",
+      "target_defect": "Unworkable detail density",
+      "strategy": "Ask for larger target size or test coupon before further alteration",
+      "tool_ids": [
+        "tool.assess_engraving",
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.apply_morphology",
+        "tool.export_proof"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Confirmed scale and artist-validated tolerance or marked uncertainty",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-MASK-A",
+      "diagnostic_family": "MASK",
+      "target_defect": "Mask polarity or alignment error",
+      "strategy": "Rebuild mask against correct parent and polarity",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.refine_mask",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Correct shape, intended support, valid inverse protection",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-MASK-B",
+      "diagnostic_family": "MASK",
+      "target_defect": "Mask polarity or alignment error",
+      "strategy": "Reject stale region, reselect native coordinates",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.refine_mask",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Correct shape, intended support, valid inverse protection",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-GEOM-A",
+      "diagnostic_family": "GEOM",
+      "target_defect": "Composition drift",
+      "strategy": "Prefer source-conditioned strategy and retain crop",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_strategy",
+        "tool.plan_layers"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Major source anchors align to user constraints",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-GEOM-B",
+      "diagnostic_family": "GEOM",
+      "target_defect": "Composition drift",
+      "strategy": "Reject global drift and preserve accepted candidate, local repair if limited",
+      "tool_ids": [
+        "tool.compare_artifacts",
+        "tool.select_strategy",
+        "tool.plan_layers"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Major source anchors align to user constraints",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-TYPO-A",
+      "diagnostic_family": "TYPO",
+      "target_defect": "Distorted lettering",
+      "strategy": "Protect and recomposite exact original region when aligned",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Exact lettering and layout or explicitly approved change",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-TYPO-B",
+      "diagnostic_family": "TYPO",
+      "target_defect": "Distorted lettering",
+      "strategy": "Use user-approved deterministic typography edit only if requested",
+      "tool_ids": [
+        "tool.select_region",
+        "tool.create_mask",
+        "tool.composite_protected",
+        "tool.verify_protected"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Exact lettering and layout or explicitly approved change",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-OOM-A",
+      "diagnostic_family": "OOM",
+      "target_defect": "Local memory failure",
+      "strategy": "Reconcile job and release unused verified model safely",
+      "tool_ids": [
+        "tool.snapshot_resources",
+        "tool.poll_job",
+        "tool.load_unload_model",
+        "tool.select_strategy"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "New resource probe and verified result, no duplicate job",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-OOM-B",
+      "diagnostic_family": "OOM",
+      "target_defect": "Local memory failure",
+      "strategy": "Use supported offload or targeted method, preserve quality and ask before compromise",
+      "tool_ids": [
+        "tool.snapshot_resources",
+        "tool.poll_job",
+        "tool.load_unload_model",
+        "tool.select_strategy"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "New resource probe and verified result, no duplicate job",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-UNAV-A",
+      "diagnostic_family": "UNAV",
+      "target_defect": "Engine unavailable",
+      "strategy": "Select available compatible adapter with required features",
+      "tool_ids": [
+        "tool.discover_capabilities",
+        "tool.probe_model",
+        "tool.check_adapter",
+        "tool.select_strategy"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Verified runtime probe and accepted alternative",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-UNAV-B",
+      "diagnostic_family": "UNAV",
+      "target_defect": "Engine unavailable",
+      "strategy": "Remain advisory and report missing capability",
+      "tool_ids": [
+        "tool.discover_capabilities",
+        "tool.probe_model",
+        "tool.check_adapter",
+        "tool.select_strategy"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Verified runtime probe and accepted alternative",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-CORRUPT-A",
+      "diagnostic_family": "CORRUPT",
+      "target_defect": "Corrupted image output",
+      "strategy": "Quarantine invalid output, verify previous parent",
+      "tool_ids": [
+        "tool.read_receipt",
+        "tool.inspect_candidate",
+        "tool.inspect_project"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Reopened lossless image and matching receipt/hash",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-CORRUPT-B",
+      "diagnostic_family": "CORRUPT",
+      "target_defect": "Corrupted image output",
+      "strategy": "Investigate writer/disk/file completion then bounded retry",
+      "tool_ids": [
+        "tool.read_receipt",
+        "tool.inspect_candidate",
+        "tool.inspect_project"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Reopened lossless image and matching receipt/hash",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-TIMEOUT-A",
+      "diagnostic_family": "TIMEOUT",
+      "target_defect": "Unknown job state",
+      "strategy": "Query existing correlation ID before retry",
+      "tool_ids": [
+        "tool.poll_job",
+        "tool.read_receipt",
+        "tool.snapshot_resources"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "No duplicate submission, terminal status or labeled uncertainty",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-TIMEOUT-B",
+      "diagnostic_family": "TIMEOUT",
+      "target_defect": "Unknown job state",
+      "strategy": "Stop and escalate if state cannot be reconciled",
+      "tool_ids": [
+        "tool.poll_job",
+        "tool.read_receipt",
+        "tool.snapshot_resources"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "No duplicate submission, terminal status or labeled uncertainty",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-LOCK-A",
+      "diagnostic_family": "LOCK",
+      "target_defect": "Windows file lock",
+      "strategy": "Create unique authorized sibling export rather than replacing locked file",
+      "tool_ids": [
+        "tool.inspect_project",
+        "tool.export_proof",
+        "tool.inspect_candidate"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Decode export and verify dimensions and new path",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-LOCK-B",
+      "diagnostic_family": "LOCK",
+      "target_defect": "Windows file lock",
+      "strategy": "Request close of locking application; bounded retry only",
+      "tool_ids": [
+        "tool.inspect_project",
+        "tool.export_proof",
+        "tool.inspect_candidate"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Decode export and verify dimensions and new path",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-DRIFT-A",
+      "diagnostic_family": "DRIFT",
+      "target_defect": "Incorrect reproduction",
+      "strategy": "Compare graph, input and model provenance",
+      "tool_ids": [
+        "tool.inspect_candidate",
+        "tool.compare_artifacts",
+        "tool.probe_model",
+        "tool.check_adapter"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Confirmed hash for restoration or explicitly nonidentical proof",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-DRIFT-B",
+      "diagnostic_family": "DRIFT",
+      "target_defect": "Incorrect reproduction",
+      "strategy": "Restore verified stored artifact instead of relying on rerender",
+      "tool_ids": [
+        "tool.inspect_candidate",
+        "tool.compare_artifacts",
+        "tool.probe_model",
+        "tool.check_adapter"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Confirmed hash for restoration or explicitly nonidentical proof",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-LAYER-A",
+      "diagnostic_family": "LAYER",
+      "target_defect": "Layer misregistration",
+      "strategy": "Correct layer transform/order with aligned inputs",
+      "tool_ids": [
+        "tool.plan_layers",
+        "tool.compose_layers",
+        "tool.compare_artifacts"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Registered dimensions, alignment landmarks and approved order",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-LAYER-B",
+      "diagnostic_family": "LAYER",
+      "target_defect": "Layer misregistration",
+      "strategy": "Rebuild faulty layer only, preserve valid layers",
+      "tool_ids": [
+        "tool.plan_layers",
+        "tool.compose_layers",
+        "tool.compare_artifacts"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Registered dimensions, alignment landmarks and approved order",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-MEM-A",
+      "diagnostic_family": "MEM",
+      "target_defect": "Preference contamination",
+      "strategy": "Filter by project, subject, style and material; remove incompatible records from prompt",
+      "tool_ids": [
+        "tool.retrieve_memory",
+        "tool.create_plan"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Plan follows current stated constraints and record provenance",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-MEM-B",
+      "diagnostic_family": "MEM",
+      "target_defect": "Preference contamination",
+      "strategy": "Ask explicit choice when relevant current preference conflicts",
+      "tool_ids": [
+        "tool.retrieve_memory",
+        "tool.create_plan"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Plan follows current stated constraints and record provenance",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-AUTH-A",
+      "diagnostic_family": "AUTH",
+      "target_defect": "Unauthorized scope",
+      "strategy": "Pause and request specific approval for scope, budget or action",
+      "tool_ids": [
+        "tool.review_authority",
+        "tool.inspect_project",
+        "tool.create_plan"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Valid grant at dispatch, no side effects while denied",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    },
+    {
+      "id": "CS-AUTH-B",
+      "diagnostic_family": "AUTH",
+      "target_defect": "Unauthorized scope",
+      "strategy": "Provide read-only advisory option",
+      "tool_ids": [
+        "tool.review_authority",
+        "tool.inspect_project",
+        "tool.create_plan"
+      ],
+      "preconditions": [
+        "Defect supported by evidence and source/parent verified",
+        "Action compatible with discovered capabilities and current authority; candidate lineage preserved"
+      ],
+      "scope": "Smallest verified region or runtime scope; no original or approved file overwrite",
+      "verification": "Valid grant at dispatch, no side effects while denied",
+      "rollback": "Reject unverified result; retain or restore registered previous candidate under approved pointer transaction.",
+      "stop_rule": "Do not repeat without evidence of an improved hypothesis; stop on hard gate regression or budget end."
+    }
+  ]
+}

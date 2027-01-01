@@ -21,6 +21,12 @@ ENCODER="qwen3vl_4b_int8_convrot.safetensors"
 VAE="flux2-vae.safetensors"
 ADAPTER="understudy-57babies-native-36ed2e5309715381.safetensors"
 ADAPTER_SHA="5d72d5f32665cc0577d179344effa1b6e6fe8578d6b3edfb8d0c2769f2109dc6"
+# Opt-in worker-local selection; the original global default is unchanged.
+from contextvars import ContextVar
+_ADAPTER_OVERRIDE=ContextVar("gold_adapter_override",default=None)
+def effective_adapter():
+    return _ADAPTER_OVERRIDE.get() or (ADAPTER,ADAPTER_SHA)
+
 BASE_HEADER="f5241a7a375be3c37a949f1bf76f8fba8ff0ac5882b8c4ae20dd9f547d8244cb"
 PROMPT=("Transform the supplied photograph into an Understudy Icon hand-engraving stencil. "
 "Preserve the same people or animals, expressions, pose, facial proportions and accessories. "
@@ -122,7 +128,8 @@ def digest(path):
 def verify(root):
     models=Path(root)/"ComfyUI_windows_portable/ComfyUI/models"
     base=models/"diffusion_models"/MODEL
-    native=models/"loras"/ADAPTER
+    adapter,adapter_sha=effective_adapter()
+    native=models/"loras"/adapter
     if not base.is_file() or not native.is_file():raise FileNotFoundError("Missing existing approved base or native adapter. Restore files from successful Icon test; this program never downloads or converts.")
     with base.open("rb") as f:
         raw=f.read(8)
@@ -132,8 +139,8 @@ def verify(root):
         data=f.read(n)
         if len(data)!=n:raise ValueError("Truncated base header")
     h=hashlib.sha256(raw+data).hexdigest()
-    if h!=BASE_HEADER or digest(native)!=ADAPTER_SHA:raise ValueError("Installed base or adapter differs from previously successful Icon checkpoint; nothing changed.")
-    return {"base":MODEL,"base_header_sha256":h,"adapter":ADAPTER,"adapter_sha256":ADAPTER_SHA}
+    if h!=BASE_HEADER or digest(native)!=adapter_sha:raise ValueError("Installed base or adapter differs from previously successful Icon checkpoint; nothing changed.")
+    return {"base":MODEL,"base_header_sha256":h,"adapter":adapter,"adapter_sha256":adapter_sha}
 
 def graph(ref,init,size,settings,prefix,schema,validate_graph,style=None,mouth=None):
     settings.validate()
@@ -187,7 +194,7 @@ def graph(ref,init,size,settings,prefix,schema,validate_graph,style=None,mouth=N
         "54":n("LoadImage",image=ref),
         "58":n("CLIPTextEncode",text="",clip=["2",0]),
         "59":n("UNETLoader",unet_name=MODEL,weight_dtype="default"),
-        "60":n("UnderstudyStrictLoraV2",model=["59",0],lora_name=ADAPTER,strength=settings.strength),
+        "60":n("UnderstudyStrictLoraV2",model=["59",0],lora_name=effective_adapter()[0],strength=settings.strength),
         "61":n("LoadImage",image=init),
         "62":n("VAEEncode",pixels=["61",0],vae=["3",0]),
     }

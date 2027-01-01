@@ -1,0 +1,32 @@
+[
+  {
+    "path": "understudy2/librarian/gui.py",
+    "before": "08925115d648baff5f3ffa44970d8f8d84dae6efe02805aeb0bbe5db121c071d",
+    "after": "cdf22cdfff65bbc20b2306277b59313023010bcb4c6fd52466bb4320e901ce3f"
+  },
+  {
+    "path": "understudy2/librarian/__init__.py",
+    "before": "436829a5275b894b7bfc2fba361ca9376b61753977a570d3e52425a65f411652",
+    "after": "9887bd2cd65a053ad72099decc37b558bb8ce725d740846b0877e161fde1740b"
+  },
+  {
+    "path": "understudy2/librarian/__main__.py",
+    "before": "6aac1ea8616b83c97556bd89414966276a2226b1f111a6da28f10c589735e98c",
+    "after": "18c9aeee3918001c1d877cfe3f007c5502a233b3b34e8d4029141f6604360dca"
+  },
+  {
+    "path": "understudy2/knowing/__init__.py",
+    "before": "407a4e4a2d33cab943dcc0624d43ba3ceff19f94010ac77fc0e45f17701aea31",
+    "after": "dff8279a08ca2bd4e77249e0f4ee0bdadb159c4c1cd44b0db4b425982f7c9861"
+  },
+  {
+    "path": "understudy2/interpreter/school.py",
+    "before": "7f7bb898152ec5864c4bf4140949379961086309e4fc0f85d41c74de6badc496",
+    "after": "014119f278fea74989386705b2caee5e67527a1b7604670ad8aaf9e6d4eeeb88"
+  },
+  {
+    "path": "understudy2/librarian/catalog.py",
+    "before": null,
+    "after": "e8b5d64c124b391addc1d93f2987b534b4402fa6c9001ac4b9824c801a8d4df3"
+  }
+]
